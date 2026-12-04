@@ -1,0 +1,77 @@
+# Godot CMake build
+
+This is a parallel CMake build for Godot. SCons remains unchanged and is still
+the reference build.
+
+## Status
+
+Implemented: **LinuxBSD editor**, all default modules and bundled thirdparty.
+
+Not implemented yet: export templates, tests, library builds, and the other
+platforms. Those are tracked as follow-up milestones.
+
+## Configure and build
+
+```sh
+cmake --preset linux-editor
+cmake --build --preset linux-editor --parallel
+./bin/godot.linuxbsd.editor.x86_64 --version
+```
+
+Without presets:
+
+```sh
+cmake -S . -B build/linux-editor -G Ninja -Dplatform=linuxbsd -Dtarget=editor
+cmake --build build/linux-editor --parallel
+```
+
+`CMakePresets.json` also contains `linux-editor-dev` and `linux-editor-clang`.
+Generator and output naming follow SCons: `bin/godot.<platform>.<target>.<arch>`.
+
+## Options
+
+Option names mirror SCons, so existing commands translate directly:
+
+```sh
+-Dplatform=linuxbsd -Dtarget=editor -Darch=x86_64
+-Ddev_build=ON -Dtarget=template_release -Dmodule_mono_enabled=ON
+```
+
+`CC`, `CXX`, `LINK`, and `AR` select the toolchain, and `c_compiler_launcher` /
+`cpp_compiler_launcher` select ccache/sccache.
+
+SCons-only options are accepted for compatibility but map to CMake facilities:
+
+| SCons option | CMake equivalent |
+| --- | --- |
+| `ninja=yes` | `-G Ninja` |
+| `compiledb=yes` | `-Dcompiledb=ON` (sets `CMAKE_EXPORT_COMPILE_COMMANDS`) |
+| `num_jobs=N` | `cmake --build --parallel N` |
+| `verbose=yes` | `-Dverbose=ON` (`CMAKE_VERBOSE_MAKEFILE`) |
+| `cache_path=...` | `-Dc_compiler_launcher=ccache` / `sccache` |
+| `vsproj=yes` | Visual Studio generator |
+| `progress=yes` | no equivalent (generator output) |
+| `redirect_build_objects=yes` | CMake already builds out of tree |
+
+`profile=<file>.py` (`custom.py`) is not parsed. Use a CMake initial-cache file
+(`cmake -C profile.cmake`) or `build_profile=<file>.json`.
+
+## Layout
+
+- `CMakeLists.txt` — top-level options, code generation, component order.
+- `cmake/GodotOptions.cmake` — cache options mirroring `SConstruct`.
+- `cmake/GodotCompiler.cmake` — optimization, warnings, sanitizers, LTO.
+- `cmake/GodotPlatform.cmake` — platform/arch detection and platform defines.
+- `cmake/GodotHelpers.cmake` — static-library and module helpers.
+- `cmake/GenerateFiles.py` — invokes the existing `*_builders.py` generators.
+- `cmake/WaylandProtocols.py` — `wayland-scanner` protocol generation.
+- Per-directory `CMakeLists.txt` files — source lists translated from `SCsub`.
+
+Generated files are written next to their sources, matching the SCons build, and
+are covered by the existing `*.gen.*` ignore rule.
+
+## Adding platforms
+
+The next milestones add Windows, macOS, Android, iOS/visionOS, and Web. Keep the
+same option names and extend `cmake/GodotPlatform.cmake` plus each platform's
+`CMakeLists.txt`.
