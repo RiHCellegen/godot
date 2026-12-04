@@ -5,11 +5,6 @@ godot_add_object_library(godot_module_jsonrpc
         ${GODOT_SOURCE_DIR}/modules/jsonrpc/jsonrpc.cpp
         ${GODOT_SOURCE_DIR}/modules/jsonrpc/register_types.cpp
     DEFINES
-        "TOOLS_ENABLED"
-        "DEBUG_ENABLED"
-        "NDEBUG"
-        "ENGINE_UPDATE_CHECK_ENABLED"
-        "NO_EDITOR_SPLASH"
         "RD_ENABLED"
         "MOBILE_RD_ENABLED"
         "FORWARD_RD_ENABLED"
@@ -37,8 +32,6 @@ godot_add_object_library(godot_module_jsonrpc
         "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
         "MINIZIP_ENABLED"
         "BROTLI_ENABLED"
-        "OVERRIDE_ENABLED"
-        "OVERRIDE_PATH_ENABLED"
         "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
@@ -66,4 +59,11 @@ godot_add_object_library(godot_module_jsonrpc
         "${GODOT_SOURCE_DIR}/platform/linuxbsd"
         "${GODOT_SOURCE_DIR}/."
 )
+
+if(tests)
+    file(GLOB GODOT_JSONRPC_TEST_SOURCES CONFIGURE_DEPENDS
+        "${GODOT_SOURCE_DIR}/modules/jsonrpc/tests/*.cpp"
+    )
+    target_sources(godot_module_jsonrpc PRIVATE ${GODOT_JSONRPC_TEST_SOURCES})
+endif()
 

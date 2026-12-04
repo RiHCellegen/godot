@@ -6,11 +6,6 @@ godot_add_object_library(godot_module_dds
         ${GODOT_SOURCE_DIR}/modules/dds/register_types.cpp
         ${GODOT_SOURCE_DIR}/modules/dds/texture_loader_dds.cpp
     DEFINES
-        "TOOLS_ENABLED"
-        "DEBUG_ENABLED"
-        "NDEBUG"
-        "ENGINE_UPDATE_CHECK_ENABLED"
-        "NO_EDITOR_SPLASH"
         "RD_ENABLED"
         "MOBILE_RD_ENABLED"
         "FORWARD_RD_ENABLED"
@@ -38,8 +33,6 @@ godot_add_object_library(godot_module_dds
         "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
         "MINIZIP_ENABLED"
         "BROTLI_ENABLED"
-        "OVERRIDE_ENABLED"
-        "OVERRIDE_PATH_ENABLED"
         "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"

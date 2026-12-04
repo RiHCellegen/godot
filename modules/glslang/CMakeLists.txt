@@ -43,11 +43,6 @@ godot_add_object_library(godot_module_glslang
         ${GODOT_SOURCE_DIR}/thirdparty/glslang/SPIRV/SpvTools.cpp
         ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/OSDependent/Unix/ossource.cpp
     DEFINES
-        "TOOLS_ENABLED"
-        "DEBUG_ENABLED"
-        "NDEBUG"
-        "ENGINE_UPDATE_CHECK_ENABLED"
-        "NO_EDITOR_SPLASH"
         "RD_ENABLED"
         "MOBILE_RD_ENABLED"
         "FORWARD_RD_ENABLED"
@@ -75,8 +70,6 @@ godot_add_object_library(godot_module_glslang
         "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
         "MINIZIP_ENABLED"
         "BROTLI_ENABLED"
-        "OVERRIDE_ENABLED"
-        "OVERRIDE_PATH_ENABLED"
         "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
@@ -114,11 +107,6 @@ godot_add_object_library(godot_module_glslang_src2
     SOURCES
         ${GODOT_SOURCE_DIR}/modules/glslang/register_types.cpp
     DEFINES
-        "TOOLS_ENABLED"
-        "DEBUG_ENABLED"
-        "NDEBUG"
-        "ENGINE_UPDATE_CHECK_ENABLED"
-        "NO_EDITOR_SPLASH"
         "RD_ENABLED"
         "MOBILE_RD_ENABLED"
         "FORWARD_RD_ENABLED"
@@ -146,8 +134,6 @@ godot_add_object_library(godot_module_glslang_src2
         "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
         "MINIZIP_ENABLED"
         "BROTLI_ENABLED"
-        "OVERRIDE_ENABLED"
-        "OVERRIDE_PATH_ENABLED"
         "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"

@@ -178,11 +178,6 @@ godot_add_object_library(godot_core
         ${GODOT_SOURCE_DIR}/core/error/error_list.cpp
         ${GODOT_SOURCE_DIR}/core/error/error_macros.cpp
     DEFINES
-        "TOOLS_ENABLED"
-        "DEBUG_ENABLED"
-        "NDEBUG"
-        "ENGINE_UPDATE_CHECK_ENABLED"
-        "NO_EDITOR_SPLASH"
         "RD_ENABLED"
         "MOBILE_RD_ENABLED"
         "FORWARD_RD_ENABLED"
@@ -210,8 +205,6 @@ godot_add_object_library(godot_core
         "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
         "MINIZIP_ENABLED"
         "BROTLI_ENABLED"
-        "OVERRIDE_ENABLED"
-        "OVERRIDE_PATH_ENABLED"
         "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
@@ -261,11 +254,6 @@ godot_add_object_library(godot_core_src2
         ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_valid_utf.c
         ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_xclass.c
     DEFINES
-        "TOOLS_ENABLED"
-        "DEBUG_ENABLED"
-        "NDEBUG"
-        "ENGINE_UPDATE_CHECK_ENABLED"
-        "NO_EDITOR_SPLASH"
         "RD_ENABLED"
         "MOBILE_RD_ENABLED"
         "FORWARD_RD_ENABLED"
@@ -293,8 +281,6 @@ godot_add_object_library(godot_core_src2
         "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
         "MINIZIP_ENABLED"
         "BROTLI_ENABLED"
-        "OVERRIDE_ENABLED"
-        "OVERRIDE_PATH_ENABLED"
         "THREADS_ENABLED"
         "PCRE2_STATIC"
         "HAVE_CONFIG_H"
@@ -342,11 +328,6 @@ godot_add_object_library(godot_core_src3
         ${GODOT_SOURCE_DIR}/thirdparty/zstd/decompress/zstd_decompress.c
         ${GODOT_SOURCE_DIR}/thirdparty/zstd/decompress/huf_decompress_amd64.S
     DEFINES
-        "TOOLS_ENABLED"
-        "DEBUG_ENABLED"
-        "NDEBUG"
-        "ENGINE_UPDATE_CHECK_ENABLED"
-        "NO_EDITOR_SPLASH"
         "RD_ENABLED"
         "MOBILE_RD_ENABLED"
         "FORWARD_RD_ENABLED"
@@ -374,8 +355,6 @@ godot_add_object_library(godot_core_src3
         "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
         "MINIZIP_ENABLED"
         "BROTLI_ENABLED"
-        "OVERRIDE_ENABLED"
-        "OVERRIDE_PATH_ENABLED"
         "THREADS_ENABLED"
         "PCRE2_STATIC"
         "HAVE_CONFIG_H"
@@ -415,11 +394,6 @@ godot_add_object_library(godot_core_src4
         ${GODOT_SOURCE_DIR}/thirdparty/minizip/unzip.c
         ${GODOT_SOURCE_DIR}/thirdparty/minizip/zip.c
     DEFINES
-        "TOOLS_ENABLED"
-        "DEBUG_ENABLED"
-        "NDEBUG"
-        "ENGINE_UPDATE_CHECK_ENABLED"
-        "NO_EDITOR_SPLASH"
         "RD_ENABLED"
         "MOBILE_RD_ENABLED"
         "FORWARD_RD_ENABLED"
@@ -447,8 +421,6 @@ godot_add_object_library(godot_core_src4
         "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
         "MINIZIP_ENABLED"
         "BROTLI_ENABLED"
-        "OVERRIDE_ENABLED"
-        "OVERRIDE_PATH_ENABLED"
         "THREADS_ENABLED"
         "PCRE2_STATIC"
         "HAVE_CONFIG_H"
@@ -484,11 +456,6 @@ godot_add_object_library(godot_core_src5
         ${GODOT_SOURCE_DIR}/thirdparty/brotli/dec/state.c
         ${GODOT_SOURCE_DIR}/thirdparty/brotli/dec/static_init.c
     DEFINES
-        "TOOLS_ENABLED"
-        "DEBUG_ENABLED"
-        "NDEBUG"
-        "ENGINE_UPDATE_CHECK_ENABLED"
-        "NO_EDITOR_SPLASH"
         "RD_ENABLED"
         "MOBILE_RD_ENABLED"
         "FORWARD_RD_ENABLED"
@@ -516,8 +483,6 @@ godot_add_object_library(godot_core_src5
         "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
         "MINIZIP_ENABLED"
         "BROTLI_ENABLED"
-        "OVERRIDE_ENABLED"
-        "OVERRIDE_PATH_ENABLED"
         "THREADS_ENABLED"
     INCLUDES
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
@@ -538,11 +503,6 @@ godot_add_object_library(godot_core_src6
         ${GODOT_SOURCE_DIR}/thirdparty/misc/polypartition.cpp
         ${GODOT_SOURCE_DIR}/thirdparty/misc/smolv.cpp
     DEFINES
-        "TOOLS_ENABLED"
-        "DEBUG_ENABLED"
-        "NDEBUG"
-        "ENGINE_UPDATE_CHECK_ENABLED"
-        "NO_EDITOR_SPLASH"
         "RD_ENABLED"
         "MOBILE_RD_ENABLED"
         "FORWARD_RD_ENABLED"
@@ -570,8 +530,6 @@ godot_add_object_library(godot_core_src6
         "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
         "MINIZIP_ENABLED"
         "BROTLI_ENABLED"
-        "OVERRIDE_ENABLED"
-        "OVERRIDE_PATH_ENABLED"
         "THREADS_ENABLED"
     INCLUDES
         "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/libdecor-0"
@@ -591,11 +549,6 @@ godot_add_object_library(godot_core_src7
         ${GODOT_SOURCE_DIR}/core/crypto/crypto_resource_format.cpp
         ${GODOT_SOURCE_DIR}/core/crypto/hashing_context.cpp
     DEFINES
-        "TOOLS_ENABLED"
-        "DEBUG_ENABLED"
-        "NDEBUG"
-        "ENGINE_UPDATE_CHECK_ENABLED"
-        "NO_EDITOR_SPLASH"
         "RD_ENABLED"
         "MOBILE_RD_ENABLED"
         "FORWARD_RD_ENABLED"
@@ -623,8 +576,6 @@ godot_add_object_library(godot_core_src7
         "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
         "MINIZIP_ENABLED"
         "BROTLI_ENABLED"
-        "OVERRIDE_ENABLED"
-        "OVERRIDE_PATH_ENABLED"
         "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
@@ -652,11 +603,6 @@ godot_add_object_library(godot_core_src8
         ${GODOT_SOURCE_DIR}/thirdparty/clipper2/src/clipper.offset.cpp
         ${GODOT_SOURCE_DIR}/thirdparty/clipper2/src/clipper.rectclip.cpp
     DEFINES
-        "TOOLS_ENABLED"
-        "DEBUG_ENABLED"
-        "NDEBUG"
-        "ENGINE_UPDATE_CHECK_ENABLED"
-        "NO_EDITOR_SPLASH"
         "RD_ENABLED"
         "MOBILE_RD_ENABLED"
         "FORWARD_RD_ENABLED"
@@ -684,8 +630,6 @@ godot_add_object_library(godot_core_src8
         "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
         "MINIZIP_ENABLED"
         "BROTLI_ENABLED"
-        "OVERRIDE_ENABLED"
-        "OVERRIDE_PATH_ENABLED"
         "THREADS_ENABLED"
         "PCRE2_STATIC"
         "HAVE_CONFIG_H"

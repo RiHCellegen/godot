@@ -47,11 +47,6 @@ godot_add_object_library(godot_module_raycast
         ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_intersector1_bvh4.cpp
         ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_intersector_hybrid4_bvh4.cpp
     DEFINES
-        "TOOLS_ENABLED"
-        "DEBUG_ENABLED"
-        "NDEBUG"
-        "ENGINE_UPDATE_CHECK_ENABLED"
-        "NO_EDITOR_SPLASH"
         "RD_ENABLED"
         "MOBILE_RD_ENABLED"
         "FORWARD_RD_ENABLED"
@@ -79,8 +74,6 @@ godot_add_object_library(godot_module_raycast
         "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
         "MINIZIP_ENABLED"
         "BROTLI_ENABLED"
-        "OVERRIDE_ENABLED"
-        "OVERRIDE_PATH_ENABLED"
         "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
@@ -122,11 +115,6 @@ godot_add_object_library(godot_module_raycast_src2
         ${GODOT_SOURCE_DIR}/modules/raycast/register_types.cpp
         ${GODOT_SOURCE_DIR}/modules/raycast/static_raycaster_embree.cpp
     DEFINES
-        "TOOLS_ENABLED"
-        "DEBUG_ENABLED"
-        "NDEBUG"
-        "ENGINE_UPDATE_CHECK_ENABLED"
-        "NO_EDITOR_SPLASH"
         "RD_ENABLED"
         "MOBILE_RD_ENABLED"
         "FORWARD_RD_ENABLED"
@@ -154,8 +142,6 @@ godot_add_object_library(godot_module_raycast_src2
         "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
         "MINIZIP_ENABLED"
         "BROTLI_ENABLED"
-        "OVERRIDE_ENABLED"
-        "OVERRIDE_PATH_ENABLED"
         "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"

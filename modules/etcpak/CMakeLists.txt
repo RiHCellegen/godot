@@ -8,11 +8,6 @@ godot_add_object_library(godot_module_etcpak
         ${GODOT_SOURCE_DIR}/thirdparty/etcpak/ProcessRGB.cpp
         ${GODOT_SOURCE_DIR}/thirdparty/etcpak/Tables.cpp
     DEFINES
-        "TOOLS_ENABLED"
-        "DEBUG_ENABLED"
-        "NDEBUG"
-        "ENGINE_UPDATE_CHECK_ENABLED"
-        "NO_EDITOR_SPLASH"
         "RD_ENABLED"
         "MOBILE_RD_ENABLED"
         "FORWARD_RD_ENABLED"
@@ -40,8 +35,6 @@ godot_add_object_library(godot_module_etcpak
         "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
         "MINIZIP_ENABLED"
         "BROTLI_ENABLED"
-        "OVERRIDE_ENABLED"
-        "OVERRIDE_PATH_ENABLED"
         "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
@@ -53,6 +46,7 @@ godot_add_object_library(godot_module_etcpak
         "EGL_ENABLED"
         "GLAD_GLES2"
         "GODOT_MODULE"
+        "$<$<BOOL:${editor_build}>:ETCPAK_COMPRESS_ENABLED>"
     INCLUDES
         "${GODOT_SOURCE_DIR}/thirdparty/etcpak"
         "${GODOT_SOURCE_DIR}/thirdparty/libpng"
@@ -78,11 +72,6 @@ godot_add_object_library(godot_module_etcpak_src2
         ${GODOT_SOURCE_DIR}/modules/etcpak/image_decompress_etcpak.cpp
         ${GODOT_SOURCE_DIR}/modules/etcpak/register_types.cpp
     DEFINES
-        "TOOLS_ENABLED"
-        "DEBUG_ENABLED"
-        "NDEBUG"
-        "ENGINE_UPDATE_CHECK_ENABLED"
-        "NO_EDITOR_SPLASH"
         "RD_ENABLED"
         "MOBILE_RD_ENABLED"
         "FORWARD_RD_ENABLED"
@@ -110,8 +99,6 @@ godot_add_object_library(godot_module_etcpak_src2
         "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
         "MINIZIP_ENABLED"
         "BROTLI_ENABLED"
-        "OVERRIDE_ENABLED"
-        "OVERRIDE_PATH_ENABLED"
         "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
@@ -123,7 +110,7 @@ godot_add_object_library(godot_module_etcpak_src2
         "EGL_ENABLED"
         "GLAD_GLES2"
         "GODOT_MODULE"
-        "ETCPAK_COMPRESS_ENABLED"
+        "$<$<BOOL:${editor_build}>:ETCPAK_COMPRESS_ENABLED>"
     INCLUDES
         "${GODOT_SOURCE_DIR}/thirdparty/etcpak"
         "${GODOT_SOURCE_DIR}/thirdparty/libpng"

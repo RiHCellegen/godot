@@ -22,11 +22,6 @@ godot_add_object_library(godot_module_ktx
         ${GODOT_SOURCE_DIR}/thirdparty/libktx/external/dfdutils/queries.c
         ${GODOT_SOURCE_DIR}/thirdparty/libktx/external/dfdutils/vk2dfd.c
     DEFINES
-        "TOOLS_ENABLED"
-        "DEBUG_ENABLED"
-        "NDEBUG"
-        "ENGINE_UPDATE_CHECK_ENABLED"
-        "NO_EDITOR_SPLASH"
         "RD_ENABLED"
         "MOBILE_RD_ENABLED"
         "FORWARD_RD_ENABLED"
@@ -54,8 +49,6 @@ godot_add_object_library(godot_module_ktx
         "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
         "MINIZIP_ENABLED"
         "BROTLI_ENABLED"
-        "OVERRIDE_ENABLED"
-        "OVERRIDE_PATH_ENABLED"
         "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
@@ -67,8 +60,8 @@ godot_add_object_library(godot_module_ktx
         "EGL_ENABLED"
         "GLAD_GLES2"
         "GODOT_MODULE"
-        "MINIZ_HEADER_FILE_ONLY"
         "KHRONOS_STATIC=1"
+        "$<$<BOOL:${editor_build}>:MINIZ_HEADER_FILE_ONLY>"
     INCLUDES
         "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
         "${GODOT_SOURCE_DIR}/thirdparty/basis_universal"
@@ -98,11 +91,6 @@ godot_add_object_library(godot_module_ktx_src2
         ${GODOT_SOURCE_DIR}/modules/ktx/register_types.cpp
         ${GODOT_SOURCE_DIR}/modules/ktx/texture_loader_ktx.cpp
     DEFINES
-        "TOOLS_ENABLED"
-        "DEBUG_ENABLED"
-        "NDEBUG"
-        "ENGINE_UPDATE_CHECK_ENABLED"
-        "NO_EDITOR_SPLASH"
         "RD_ENABLED"
         "MOBILE_RD_ENABLED"
         "FORWARD_RD_ENABLED"
@@ -130,8 +118,6 @@ godot_add_object_library(godot_module_ktx_src2
         "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
         "MINIZIP_ENABLED"
         "BROTLI_ENABLED"
-        "OVERRIDE_ENABLED"
-        "OVERRIDE_PATH_ENABLED"
         "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
@@ -143,8 +129,8 @@ godot_add_object_library(godot_module_ktx_src2
         "EGL_ENABLED"
         "GLAD_GLES2"
         "GODOT_MODULE"
-        "MINIZ_HEADER_FILE_ONLY"
         "KHRONOS_STATIC=1"
+        "$<$<BOOL:${editor_build}>:MINIZ_HEADER_FILE_ONLY>"
     INCLUDES
         "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
         "${GODOT_SOURCE_DIR}/thirdparty/basis_universal"

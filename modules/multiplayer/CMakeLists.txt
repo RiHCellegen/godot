@@ -11,15 +11,7 @@ godot_add_object_library(godot_module_multiplayer
         ${GODOT_SOURCE_DIR}/modules/multiplayer/scene_replication_config.cpp
         ${GODOT_SOURCE_DIR}/modules/multiplayer/scene_replication_interface.cpp
         ${GODOT_SOURCE_DIR}/modules/multiplayer/scene_rpc_interface.cpp
-        ${GODOT_SOURCE_DIR}/modules/multiplayer/editor/editor_network_profiler.cpp
-        ${GODOT_SOURCE_DIR}/modules/multiplayer/editor/multiplayer_editor_plugin.cpp
-        ${GODOT_SOURCE_DIR}/modules/multiplayer/editor/replication_editor.cpp
     DEFINES
-        "TOOLS_ENABLED"
-        "DEBUG_ENABLED"
-        "NDEBUG"
-        "ENGINE_UPDATE_CHECK_ENABLED"
-        "NO_EDITOR_SPLASH"
         "RD_ENABLED"
         "MOBILE_RD_ENABLED"
         "FORWARD_RD_ENABLED"
@@ -47,8 +39,6 @@ godot_add_object_library(godot_module_multiplayer
         "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
         "MINIZIP_ENABLED"
         "BROTLI_ENABLED"
-        "OVERRIDE_ENABLED"
-        "OVERRIDE_PATH_ENABLED"
         "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
@@ -76,4 +66,75 @@ godot_add_object_library(godot_module_multiplayer
         "${GODOT_SOURCE_DIR}/platform/linuxbsd"
         "${GODOT_SOURCE_DIR}/."
 )
+
+if(editor_build)
+godot_add_object_library(godot_module_multiplayer_editor
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/multiplayer/editor/editor_network_profiler.cpp
+        ${GODOT_SOURCE_DIR}/modules/multiplayer/editor/multiplayer_editor_plugin.cpp
+        ${GODOT_SOURCE_DIR}/modules/multiplayer/editor/replication_editor.cpp
+    DEFINES
+        "RD_ENABLED"
+        "MOBILE_RD_ENABLED"
+        "FORWARD_RD_ENABLED"
+        "SOWRAP_ENABLED"
+        "TOUCH_ENABLED"
+        "FONTCONFIG_ENABLED"
+        "ALSA_ENABLED"
+        "ALSAMIDI_ENABLED"
+        "PULSEAUDIO_ENABLED"
+        "_REENTRANT"
+        "DBUS_ENABLED"
+        "SPEECHD_ENABLED"
+        "XKB_ENABLED"
+        "UDEV_ENABLED"
+        "SDL_ENABLED"
+        "LINUXBSD_ENABLED"
+        "UNIX_ENABLED"
+        "_FILE_OFFSET_BITS=64"
+        "X11_ENABLED"
+        "LIBDECOR_ENABLED"
+        "WAYLAND_ENABLED"
+        "VULKAN_ENABLED"
+        "GLES3_ENABLED"
+        "CRASH_HANDLER_ENABLED"
+        "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
+        "MINIZIP_ENABLED"
+        "BROTLI_ENABLED"
+        "THREADS_ENABLED"
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "USE_VOLK"
+        "VK_USE_PLATFORM_XLIB_KHR"
+        "VK_USE_PLATFORM_WAYLAND_KHR"
+        "VMA_EXTERNAL_MEMORY_WIN32=0"
+        "GLAD_ENABLED"
+        "EGL_ENABLED"
+        "GLAD_GLES2"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/libdecor-0"
+        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/wayland"
+        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers"
+        "${GODOT_SOURCE_DIR}/platform/linuxbsd"
+        "${GODOT_SOURCE_DIR}/."
+)
+
+endif()
+
+if(tests)
+    file(GLOB GODOT_MULTIPLAYER_TEST_SOURCES CONFIGURE_DEPENDS
+        "${GODOT_SOURCE_DIR}/modules/multiplayer/tests/*.cpp"
+    )
+    target_sources(godot_module_multiplayer PRIVATE ${GODOT_MULTIPLAYER_TEST_SOURCES})
+endif()
 

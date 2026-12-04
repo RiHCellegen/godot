@@ -66,22 +66,7 @@ godot_add_object_library(godot_module_openxr
         ${GODOT_SOURCE_DIR}/modules/openxr/scene/openxr_render_model.cpp
         ${GODOT_SOURCE_DIR}/modules/openxr/scene/openxr_render_model_manager.cpp
         ${GODOT_SOURCE_DIR}/modules/openxr/scene/openxr_visibility_mask.cpp
-        ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_action_editor.cpp
-        ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_action_map_editor.cpp
-        ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_action_set_editor.cpp
-        ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_binding_modifier_editor.cpp
-        ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_binding_modifiers_dialog.cpp
-        ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_editor_plugin.cpp
-        ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_interaction_profile_editor.cpp
-        ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_select_action_dialog.cpp
-        ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_select_interaction_profile_dialog.cpp
-        ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_select_runtime.cpp
     DEFINES
-        "TOOLS_ENABLED"
-        "DEBUG_ENABLED"
-        "NDEBUG"
-        "ENGINE_UPDATE_CHECK_ENABLED"
-        "NO_EDITOR_SPLASH"
         "RD_ENABLED"
         "MOBILE_RD_ENABLED"
         "FORWARD_RD_ENABLED"
@@ -109,8 +94,6 @@ godot_add_object_library(godot_module_openxr
         "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
         "MINIZIP_ENABLED"
         "BROTLI_ENABLED"
-        "OVERRIDE_ENABLED"
-        "OVERRIDE_PATH_ENABLED"
         "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
@@ -167,11 +150,6 @@ godot_add_object_library(godot_module_openxr_src2
         ${GODOT_SOURCE_DIR}/thirdparty/openxr/src/external/jsoncpp/src/lib_json/json_value.cpp
         ${GODOT_SOURCE_DIR}/thirdparty/openxr/src/external/jsoncpp/src/lib_json/json_writer.cpp
     DEFINES
-        "TOOLS_ENABLED"
-        "DEBUG_ENABLED"
-        "NDEBUG"
-        "ENGINE_UPDATE_CHECK_ENABLED"
-        "NO_EDITOR_SPLASH"
         "RD_ENABLED"
         "MOBILE_RD_ENABLED"
         "FORWARD_RD_ENABLED"
@@ -199,8 +177,6 @@ godot_add_object_library(godot_module_openxr_src2
         "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
         "MINIZIP_ENABLED"
         "BROTLI_ENABLED"
-        "OVERRIDE_ENABLED"
-        "OVERRIDE_PATH_ENABLED"
         "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
@@ -243,4 +219,85 @@ godot_add_object_library(godot_module_openxr_src2
         "${GODOT_SOURCE_DIR}/thirdparty/openxr/src/loader"
     WARNINGS OFF
 )
+
+if(editor_build)
+godot_add_object_library(godot_module_openxr_editor
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_action_editor.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_action_map_editor.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_action_set_editor.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_binding_modifier_editor.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_binding_modifiers_dialog.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_editor_plugin.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_interaction_profile_editor.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_select_action_dialog.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_select_interaction_profile_dialog.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_select_runtime.cpp
+    DEFINES
+        "RD_ENABLED"
+        "MOBILE_RD_ENABLED"
+        "FORWARD_RD_ENABLED"
+        "SOWRAP_ENABLED"
+        "TOUCH_ENABLED"
+        "FONTCONFIG_ENABLED"
+        "ALSA_ENABLED"
+        "ALSAMIDI_ENABLED"
+        "PULSEAUDIO_ENABLED"
+        "_REENTRANT"
+        "DBUS_ENABLED"
+        "SPEECHD_ENABLED"
+        "XKB_ENABLED"
+        "UDEV_ENABLED"
+        "SDL_ENABLED"
+        "LINUXBSD_ENABLED"
+        "UNIX_ENABLED"
+        "_FILE_OFFSET_BITS=64"
+        "X11_ENABLED"
+        "LIBDECOR_ENABLED"
+        "WAYLAND_ENABLED"
+        "VULKAN_ENABLED"
+        "GLES3_ENABLED"
+        "CRASH_HANDLER_ENABLED"
+        "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
+        "MINIZIP_ENABLED"
+        "BROTLI_ENABLED"
+        "THREADS_ENABLED"
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "USE_VOLK"
+        "VK_USE_PLATFORM_XLIB_KHR"
+        "VK_USE_PLATFORM_WAYLAND_KHR"
+        "VMA_EXTERNAL_MEMORY_WIN32=0"
+        "GLAD_ENABLED"
+        "EGL_ENABLED"
+        "GLAD_GLES2"
+        "GODOT_MODULE"
+        "XR_OS_LINUX"
+        "XR_USE_PLATFORM_XLIB"
+        "XR_USE_PLATFORM_EGL"
+        "XRDEPENDENCIES_USE_GLAD"
+        "HAVE_SECURE_GETENV"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/openxr"
+        "${GODOT_SOURCE_DIR}/thirdparty/openxr/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/openxr/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/openxr/src/common"
+        "${GODOT_SOURCE_DIR}/thirdparty/openxr/src/external/jsoncpp/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/libdecor-0"
+        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/wayland"
+        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers"
+        "${GODOT_SOURCE_DIR}/platform/linuxbsd"
+        "${GODOT_SOURCE_DIR}/."
+)
+
+endif()
 

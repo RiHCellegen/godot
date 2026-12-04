@@ -38,7 +38,7 @@ def load_module(name: str, relative_path: str):
 def read_config(path: Path) -> dict:
     config = {}
     for line in path.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
+        line = line.strip().lstrip(";").strip()
         if not line or line.startswith("#"):
             continue
         key, _, value = line.partition("=")
@@ -113,6 +113,7 @@ def generate(config: dict) -> None:
     text_server_adv_builders = load_module(
         "text_server_adv_builders", "modules/text_server_adv/text_server_adv_builders.py"
     )
+    test_builders = load_module("test_builders", "tests/test_builders.py")
     make_ltc_lut = load_module("make_ltc_lut", "servers/rendering/storage/make_ltc_lut.py")
     make_virtuals = load_module("make_virtuals", "core/object/make_virtuals.py")
     make_wrappers = load_module("make_wrappers", "core/extension/make_wrappers.py")
@@ -263,6 +264,22 @@ def generate(config: dict) -> None:
             [Node(ROOT / "main/splash_editor.png")])
     run(main_builders.make_app_icon, "main/app_icon.gen.h", [Node(ROOT / "main/app_icon.png")])
 
+    # ----------------------------------------------------------------- tests
+    if cfg_bool(config, "tests", False):
+        test_sources = sorted(
+            p for p in (ROOT / "tests").rglob("*.cpp")
+            if p.parent != ROOT / "tests"
+            and ".scu" not in p.parts
+            and not p.name.endswith(".gen.cpp")
+        )
+        run(test_builders.force_link_builder, "tests/force_link.gen.h",
+            [ValueNode([os.path.relpath(p, ROOT / "tests") for p in test_sources])])
+        test_headers = []
+        for module in sorted(enabled_modules):
+            test_headers.extend(sorted((ROOT / "modules" / module / "tests").glob("*.h")))
+        run(modules_builders.modules_tests_builder, "modules/modules_tests.gen.h",
+            [Node(p) for p in test_headers])
+
     # --------------------------------------------------------------- shaders
     generated += generate_shaders(gles3_builders, glsl_builders, env)
 
@@ -380,13 +397,49 @@ def generate_shaders(gles3_builders, glsl_builders, env) -> int:
     return count
 
 
+def generate_scu(config: dict, binary_dir: Path) -> None:
+    import scu_builders
+
+    max_includes = 8
+    if cfg_bool(config, "dev_build", False):
+        max_includes = 1024
+    scu_limit = int(cfg(config, "scu_limit", "0"))
+    if scu_limit > 0:
+        max_includes = max(0, min(scu_limit, 1024))
+
+    cwd = os.getcwd()
+    os.chdir(ROOT)
+    try:
+        folders = scu_builders.generate_scu_files(max_includes)
+    finally:
+        os.chdir(cwd)
+
+    if cfg_bool(config, "tests", False):
+        # modules/gltf/tests/test_gltf_images.h includes primitive_meshes.cpp,
+        # so test_main already compiles those definitions. Keep the file out of
+        # the SCU unit to avoid duplicate symbols when tests are enabled.
+        scu_dir = ROOT / "scene/resources/3d/.scu"
+        excluded = '#include "scene/resources/3d/primitive_meshes.cpp"'
+        for unit in scu_dir.glob("scu_*.gen.cpp"):
+            lines = [line for line in unit.read_text(encoding="utf-8").splitlines()
+                     if line.strip() != excluded]
+            unit.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+
+    (binary_dir / "godot_scu_dirs.txt").write_text(
+        "\n".join(sorted(folders)) + "\n", encoding="utf-8"
+    )
+
+
 def main() -> int:
     import argparse
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", required=True, type=Path)
     args = parser.parse_args()
-    generate(read_config(args.config))
+    config = read_config(args.config)
+    generate(config)
+    if cfg_bool(config, "scu_build", False):
+        generate_scu(config, args.config.parent)
     return 0
 
 

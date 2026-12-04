@@ -5,10 +5,13 @@ the reference build.
 
 ## Status
 
-Implemented: **LinuxBSD editor**, all default modules and bundled thirdparty.
+Implemented for **LinuxBSD**: editor, `template_debug`, `template_release`,
+tests, `library_type` (static/shared), SCU, double precision, sanitizers, LTO,
+feature build profiles, separate debug symbols, and ccache/compiledb. All
+default modules and bundled thirdparty are built.
 
-Not implemented yet: export templates, tests, library builds, and the other
-platforms. Those are tracked as follow-up milestones.
+Not implemented yet: the other platforms, custom modules, and system-library
+variants (`builtin_*=OFF`). Those are tracked as follow-up milestones.
 
 ## Configure and build
 

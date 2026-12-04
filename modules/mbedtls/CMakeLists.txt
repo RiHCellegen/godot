@@ -80,11 +80,6 @@ godot_add_object_library(godot_module_mbedtls
         ${GODOT_SOURCE_DIR}/thirdparty/mbedtls/tf-psa-crypto/core/tf_psa_crypto_version.c
         ${GODOT_SOURCE_DIR}/thirdparty/mbedtls/tf-psa-crypto/core/psa_crypto_driver_wrappers_no_static.c
     DEFINES
-        "TOOLS_ENABLED"
-        "DEBUG_ENABLED"
-        "NDEBUG"
-        "ENGINE_UPDATE_CHECK_ENABLED"
-        "NO_EDITOR_SPLASH"
         "RD_ENABLED"
         "MOBILE_RD_ENABLED"
         "FORWARD_RD_ENABLED"
@@ -112,8 +107,6 @@ godot_add_object_library(godot_module_mbedtls
         "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
         "MINIZIP_ENABLED"
         "BROTLI_ENABLED"
-        "OVERRIDE_ENABLED"
-        "OVERRIDE_PATH_ENABLED"
         "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
@@ -191,11 +184,6 @@ godot_add_object_library(godot_module_mbedtls_src2
         ${GODOT_SOURCE_DIR}/thirdparty/mbedtls/library/version.c
         ${GODOT_SOURCE_DIR}/thirdparty/mbedtls/library/version_features.c
     DEFINES
-        "TOOLS_ENABLED"
-        "DEBUG_ENABLED"
-        "NDEBUG"
-        "ENGINE_UPDATE_CHECK_ENABLED"
-        "NO_EDITOR_SPLASH"
         "RD_ENABLED"
         "MOBILE_RD_ENABLED"
         "FORWARD_RD_ENABLED"
@@ -223,8 +211,6 @@ godot_add_object_library(godot_module_mbedtls_src2
         "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
         "MINIZIP_ENABLED"
         "BROTLI_ENABLED"
-        "OVERRIDE_ENABLED"
-        "OVERRIDE_PATH_ENABLED"
         "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
@@ -277,11 +263,6 @@ godot_add_object_library(godot_module_mbedtls_src3
         ${GODOT_SOURCE_DIR}/modules/mbedtls/tls_context_mbedtls.cpp
         ${GODOT_SOURCE_DIR}/modules/mbedtls/mbedtls_cpp_compat.c
     DEFINES
-        "TOOLS_ENABLED"
-        "DEBUG_ENABLED"
-        "NDEBUG"
-        "ENGINE_UPDATE_CHECK_ENABLED"
-        "NO_EDITOR_SPLASH"
         "RD_ENABLED"
         "MOBILE_RD_ENABLED"
         "FORWARD_RD_ENABLED"
@@ -309,8 +290,6 @@ godot_add_object_library(godot_module_mbedtls_src3
         "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
         "MINIZIP_ENABLED"
         "BROTLI_ENABLED"
-        "OVERRIDE_ENABLED"
-        "OVERRIDE_PATH_ENABLED"
         "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
@@ -344,4 +323,11 @@ godot_add_object_library(godot_module_mbedtls_src3
         "${GODOT_SOURCE_DIR}/platform/linuxbsd"
         "${GODOT_SOURCE_DIR}/."
 )
+
+if(tests)
+    file(GLOB GODOT_MBEDTLS_TEST_SOURCES CONFIGURE_DEPENDS
+        "${GODOT_SOURCE_DIR}/modules/mbedtls/tests/*.cpp"
+    )
+    target_sources(godot_module_mbedtls PRIVATE ${GODOT_MBEDTLS_TEST_SOURCES})
+endif()
 

@@ -122,11 +122,25 @@ set(GODOT_DEFAULT_MODULES
     zip
 )
 
+set(GODOT_EDITOR_ONLY_MODULES
+    betsy
+    cvtt
+    lightmapper_rd
+    objectdb_profiler
+    xatlas_unwrap
+)
+
 foreach(module IN LISTS GODOT_ALL_MODULES)
     if(module IN_LIST GODOT_DEFAULT_MODULES)
         set(_godot_module_default ON)
     else()
         set(_godot_module_default OFF)
+    endif()
+    if(module IN_LIST GODOT_EDITOR_ONLY_MODULES AND NOT target STREQUAL "editor")
+        set(_godot_module_default OFF)
+    endif()
+    if(module STREQUAL "betsy" AND betsy_export_templates)
+        set(_godot_module_default ON)
     endif()
     godot_option_bool(module_${module}_enabled ${_godot_module_default} "Enable module '${module}'")
 endforeach()

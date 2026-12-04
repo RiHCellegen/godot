@@ -14,6 +14,32 @@ set(GODOT_BINARY_DIR "${CMAKE_CURRENT_BINARY_DIR}")
 list(APPEND CMAKE_MODULE_PATH "${GODOT_SOURCE_DIR}/cmake")
 
 include(GodotOptions)
+
+# Feature build profile: applies disabled_build_options overrides before any
+# derived option or platform default is read. Mirrors SConstruct.
+if(build_profile)
+    if(NOT IS_ABSOLUTE "${build_profile}")
+        set(build_profile "${GODOT_SOURCE_DIR}/${build_profile}" CACHE STRING "" FORCE)
+    endif()
+    if(NOT EXISTS "${build_profile}")
+        message(FATAL_ERROR "Feature build profile not found: ${build_profile}")
+    endif()
+    file(READ "${build_profile}" _godot_profile_json)
+    string(JSON _godot_profile_count ERROR_VARIABLE _godot_profile_error
+        LENGTH "${_godot_profile_json}" "disabled_build_options")
+    if(NOT _godot_profile_error)
+        math(EXPR _godot_profile_last "${_godot_profile_count} - 1")
+        foreach(_godot_profile_index RANGE ${_godot_profile_last})
+            string(JSON _godot_profile_key MEMBER "${_godot_profile_json}"
+                "disabled_build_options" ${_godot_profile_index})
+            string(JSON _godot_profile_value GET "${_godot_profile_json}"
+                "disabled_build_options" "${_godot_profile_key}")
+            set(${_godot_profile_key} "${_godot_profile_value}" CACHE STRING
+                "Overridden by build profile" FORCE)
+        endforeach()
+    endif()
+endif()
+
 include(GodotPlatform)
 
 project(godot VERSION 4.8 LANGUAGES C CXX ASM)
@@ -54,23 +80,27 @@ if(dev_mode)
 endif()
 if(production)
     set(debug_symbols OFF CACHE BOOL "" FORCE)
-    if(lto STREQUAL "auto")
-        if(use_llvm)
-            set(lto thin)
-        else()
-            set(lto full)
-        endif()
-    endif()
 endif()
 
-if(NOT library_type STREQUAL "executable")
-    message(FATAL_ERROR "library_type=${library_type} is added in the build-variants milestone.")
+if(NOT library_type STREQUAL "executable" AND NOT platform STREQUAL "linuxbsd")
+    message(FATAL_ERROR "Library builds for platform '${platform}' are not implemented yet.")
+endif()
+
+if(verbose)
+    set(CMAKE_VERBOSE_MAKEFILE ON)
 endif()
 
 find_package(Python3 3.10 COMPONENTS Interpreter REQUIRED)
 
 godot_configure_languages()
 godot_configure_compiler()
+
+if(c_compiler_launcher)
+    set(CMAKE_C_COMPILER_LAUNCHER "${c_compiler_launcher}")
+endif()
+if(cpp_compiler_launcher)
+    set(CMAKE_CXX_COMPILER_LAUNCHER "${cpp_compiler_launcher}")
+endif()
 
 add_library(godot_common INTERFACE)
 target_include_directories(godot_common INTERFACE
@@ -102,30 +132,38 @@ string(APPEND GODOT_PROGRAM_SUFFIX ".${arch}")
 if(NOT threads)
     string(APPEND GODOT_PROGRAM_SUFFIX ".nothreads")
 endif()
+if(use_llvm)
+    string(APPEND GODOT_PROGRAM_SUFFIX ".llvm")
+endif()
 if(NOT extra_suffix STREQUAL "")
     string(APPEND GODOT_PROGRAM_SUFFIX ".${extra_suffix}")
 endif()
+if(use_ubsan OR use_asan OR use_lsan OR use_tsan OR use_msan)
+    string(APPEND GODOT_PROGRAM_SUFFIX ".san")
+endif()
 
 # Code generation configuration consumed by cmake/GenerateFiles.py.
-set(GODOT_GENERATION_CONFIG
-    "platform=${platform}\n"
-    "target=${target}\n"
-    "editor_build=${editor_build}\n"
-    "dev_build=${dev_build}\n"
-    "production=${production}\n"
-    "precision=${precision}\n"
-    "no_editor_splash=${no_editor_splash}\n"
-    "builtin_certs=${builtin_certs}\n"
-    "builtin_icu4c=${builtin_icu4c}\n"
-    "wayland=${wayland}\n"
-    "use_sowrap=${use_sowrap}\n"
-    "system_certs_path=${system_certs_path}\n"
-    "build_profile=${build_profile}\n"
-    "profiler=${profiler}\n"
-    "profiler_sample_callstack=${profiler_sample_callstack}\n"
-    "profiler_track_memory=${profiler_track_memory}\n"
-    "profiler_record_on_demand=${profiler_record_on_demand}\n"
-)
+set(GODOT_GENERATION_CONFIG "")
+string(APPEND GODOT_GENERATION_CONFIG "platform=${platform}\n")
+string(APPEND GODOT_GENERATION_CONFIG "target=${target}\n")
+string(APPEND GODOT_GENERATION_CONFIG "editor_build=${editor_build}\n")
+string(APPEND GODOT_GENERATION_CONFIG "dev_build=${dev_build}\n")
+string(APPEND GODOT_GENERATION_CONFIG "production=${production}\n")
+string(APPEND GODOT_GENERATION_CONFIG "precision=${precision}\n")
+string(APPEND GODOT_GENERATION_CONFIG "no_editor_splash=${no_editor_splash}\n")
+string(APPEND GODOT_GENERATION_CONFIG "builtin_certs=${builtin_certs}\n")
+string(APPEND GODOT_GENERATION_CONFIG "builtin_icu4c=${builtin_icu4c}\n")
+string(APPEND GODOT_GENERATION_CONFIG "wayland=${wayland}\n")
+string(APPEND GODOT_GENERATION_CONFIG "use_sowrap=${use_sowrap}\n")
+string(APPEND GODOT_GENERATION_CONFIG "system_certs_path=${system_certs_path}\n")
+string(APPEND GODOT_GENERATION_CONFIG "build_profile=${build_profile}\n")
+string(APPEND GODOT_GENERATION_CONFIG "profiler=${profiler}\n")
+string(APPEND GODOT_GENERATION_CONFIG "profiler_sample_callstack=${profiler_sample_callstack}\n")
+string(APPEND GODOT_GENERATION_CONFIG "profiler_track_memory=${profiler_track_memory}\n")
+string(APPEND GODOT_GENERATION_CONFIG "profiler_record_on_demand=${profiler_record_on_demand}\n")
+string(APPEND GODOT_GENERATION_CONFIG "tests=${tests}\n")
+string(APPEND GODOT_GENERATION_CONFIG "scu_build=${scu_build}\n")
+string(APPEND GODOT_GENERATION_CONFIG "scu_limit=${scu_limit}\n")
 foreach(module IN LISTS GODOT_ENABLED_MODULES)
     string(APPEND GODOT_GENERATION_CONFIG "module=${module}\n")
 endforeach()
@@ -146,6 +184,10 @@ if(NOT GODOT_GENERATION_RESULT EQUAL 0)
 endif()
 message(STATUS "${GODOT_GENERATION_OUTPUT}")
 
+if(scu_build)
+    file(STRINGS "${GODOT_BINARY_DIR}/godot_scu_dirs.txt" GODOT_SCU_DIRS)
+endif()
+
 if(compiledb)
     set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 endif()
@@ -160,7 +202,7 @@ add_subdirectory(drivers)
 add_subdirectory(platform)
 add_subdirectory(modules)
 if(tests)
-    message(STATUS "tests=ON is added in the build-variants milestone; skipping tests for now.")
+    add_subdirectory(tests)
 endif()
 add_subdirectory(main)
 add_subdirectory("platform/${platform}")

@@ -1,12 +1,11 @@
 # Generated from platform/linuxbsd/SCsub. Update this file when source lists change.
 
-add_executable(godot
+set(GODOT_PLATFORM_SOURCES
     ${GODOT_SOURCE_DIR}/platform/linuxbsd/crash_handler_linuxbsd.cpp
     ${GODOT_SOURCE_DIR}/platform/linuxbsd/os_linuxbsd.cpp
     ${GODOT_SOURCE_DIR}/platform/linuxbsd/freedesktop_portal_desktop.cpp
     ${GODOT_SOURCE_DIR}/platform/linuxbsd/freedesktop_screensaver.cpp
     ${GODOT_SOURCE_DIR}/platform/linuxbsd/freedesktop_at_spi_monitor.cpp
-    ${GODOT_SOURCE_DIR}/platform/linuxbsd/godot_linuxbsd.cpp
     ${GODOT_SOURCE_DIR}/platform/linuxbsd/xkbcommon-so_wrap.c
     ${GODOT_SOURCE_DIR}/platform/linuxbsd/x11/display_server_x11.cpp
     ${GODOT_SOURCE_DIR}/platform/linuxbsd/x11/key_mapping_x11.cpp
@@ -68,14 +67,25 @@ add_executable(godot
     ${GODOT_SOURCE_DIR}/platform/linuxbsd/wayland/protocol/godot_embedding_compositor.gen.c
 )
 
+if(library_type STREQUAL "executable")
+    list(APPEND GODOT_PLATFORM_SOURCES "${GODOT_SOURCE_DIR}/platform/linuxbsd/godot_linuxbsd.cpp")
+    add_executable(godot ${GODOT_PLATFORM_SOURCES})
+    set(GODOT_LIBRARY_SUFFIX "${GODOT_PROGRAM_SUFFIX}")
+else()
+    list(APPEND GODOT_PLATFORM_SOURCES "${GODOT_SOURCE_DIR}/platform/linuxbsd/libgodot_linuxbsd.cpp")
+    if(library_type STREQUAL "static_library")
+        add_library(godot STATIC ${GODOT_PLATFORM_SOURCES})
+        set(GODOT_LIBRARY_SUFFIX "${GODOT_PROGRAM_SUFFIX}.a")
+    else()
+        add_library(godot SHARED ${GODOT_PLATFORM_SOURCES})
+        set(GODOT_LIBRARY_SUFFIX "${GODOT_PROGRAM_SUFFIX}.so")
+    endif()
+    set_target_properties(godot PROPERTIES POSITION_INDEPENDENT_CODE ON)
+endif()
+
 godot_link_object_libraries(godot)
 target_link_libraries(godot PRIVATE ${GODOT_PLATFORM_LINK_LIBS})
 target_compile_definitions(godot PRIVATE
-    "TOOLS_ENABLED"
-    "DEBUG_ENABLED"
-    "NDEBUG"
-    "ENGINE_UPDATE_CHECK_ENABLED"
-    "NO_EDITOR_SPLASH"
     "RD_ENABLED"
     "MOBILE_RD_ENABLED"
     "FORWARD_RD_ENABLED"
@@ -103,8 +113,6 @@ target_compile_definitions(godot PRIVATE
     "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
     "MINIZIP_ENABLED"
     "BROTLI_ENABLED"
-    "OVERRIDE_ENABLED"
-    "OVERRIDE_PATH_ENABLED"
     "THREADS_ENABLED"
     "CLIPPER2_ENABLED"
     "ZSTD_STATIC_LINKING_ONLY"
@@ -136,6 +144,17 @@ target_include_directories(godot PRIVATE
 )
 set_target_properties(godot PROPERTIES
     OUTPUT_NAME godot
-    SUFFIX "${GODOT_PROGRAM_SUFFIX}"
+    SUFFIX "${GODOT_LIBRARY_SUFFIX}"
     RUNTIME_OUTPUT_DIRECTORY "${GODOT_SOURCE_DIR}/bin"
+    LIBRARY_OUTPUT_DIRECTORY "${GODOT_SOURCE_DIR}/bin"
+    ARCHIVE_OUTPUT_DIRECTORY "${GODOT_SOURCE_DIR}/bin"
 )
+
+if(debug_symbols AND separate_debug_symbols)
+    add_custom_command(TARGET godot POST_BUILD
+        COMMAND "${CMAKE_OBJCOPY}" --only-keep-debug "$<TARGET_FILE:godot>" "$<TARGET_FILE:godot>.debugsymbols"
+        COMMAND "${CMAKE_STRIP}" --strip-debug --strip-unneeded "$<TARGET_FILE:godot>"
+        COMMAND "${CMAKE_OBJCOPY}" "--add-gnu-debuglink=$<TARGET_FILE:godot>.debugsymbols" "$<TARGET_FILE:godot>"
+        VERBATIM
+    )
+endif()

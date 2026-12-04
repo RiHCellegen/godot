@@ -2,34 +2,8 @@
 
 godot_add_object_library(godot_module_basis_universal
     SOURCES
-        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/3rdparty/android_astc_decomp.cpp
-        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_astc_hdr_6x6_enc.cpp
-        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_astc_hdr_common.cpp
-        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_backend.cpp
-        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_basis_file.cpp
-        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_bc7enc.cpp
-        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_comp.cpp
-        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_enc.cpp
-        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_etc.cpp
-        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_frontend.cpp
-        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_gpu_texture.cpp
-        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_kernels_sse.cpp
-        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_opencl.cpp
-        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_pvrtc1_4.cpp
-        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_resample_filters.cpp
-        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_resampler.cpp
-        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_ssim.cpp
-        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_uastc_enc.cpp
-        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_uastc_hdr_4x4_enc.cpp
-        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/jpgd.cpp
-        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/pvpngreader.cpp
         ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/transcoder/basisu_transcoder.cpp
     DEFINES
-        "TOOLS_ENABLED"
-        "DEBUG_ENABLED"
-        "NDEBUG"
-        "ENGINE_UPDATE_CHECK_ENABLED"
-        "NO_EDITOR_SPLASH"
         "RD_ENABLED"
         "MOBILE_RD_ENABLED"
         "FORWARD_RD_ENABLED"
@@ -57,8 +31,6 @@ godot_add_object_library(godot_module_basis_universal
         "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
         "MINIZIP_ENABLED"
         "BROTLI_ENABLED"
-        "OVERRIDE_ENABLED"
-        "OVERRIDE_PATH_ENABLED"
         "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
@@ -100,11 +72,6 @@ godot_add_object_library(godot_module_basis_universal_src2
         ${GODOT_SOURCE_DIR}/modules/basis_universal/image_compress_basisu.cpp
         ${GODOT_SOURCE_DIR}/modules/basis_universal/register_types.cpp
     DEFINES
-        "TOOLS_ENABLED"
-        "DEBUG_ENABLED"
-        "NDEBUG"
-        "ENGINE_UPDATE_CHECK_ENABLED"
-        "NO_EDITOR_SPLASH"
         "RD_ENABLED"
         "MOBILE_RD_ENABLED"
         "FORWARD_RD_ENABLED"
@@ -132,8 +99,6 @@ godot_add_object_library(godot_module_basis_universal_src2
         "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
         "MINIZIP_ENABLED"
         "BROTLI_ENABLED"
-        "OVERRIDE_ENABLED"
-        "OVERRIDE_PATH_ENABLED"
         "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
@@ -163,4 +128,94 @@ godot_add_object_library(godot_module_basis_universal_src2
         "${GODOT_SOURCE_DIR}/platform/linuxbsd"
         "${GODOT_SOURCE_DIR}/."
 )
+
+if(editor_build)
+godot_add_object_library(godot_module_basis_universal_editor
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/3rdparty/android_astc_decomp.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_astc_hdr_6x6_enc.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_astc_hdr_common.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_backend.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_basis_file.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_bc7enc.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_comp.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_enc.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_etc.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_frontend.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_gpu_texture.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_kernels_sse.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_opencl.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_pvrtc1_4.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_resample_filters.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_resampler.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_ssim.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_uastc_enc.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_uastc_hdr_4x4_enc.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/jpgd.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/pvpngreader.cpp
+    DEFINES
+        "RD_ENABLED"
+        "MOBILE_RD_ENABLED"
+        "FORWARD_RD_ENABLED"
+        "SOWRAP_ENABLED"
+        "TOUCH_ENABLED"
+        "FONTCONFIG_ENABLED"
+        "ALSA_ENABLED"
+        "ALSAMIDI_ENABLED"
+        "PULSEAUDIO_ENABLED"
+        "_REENTRANT"
+        "DBUS_ENABLED"
+        "SPEECHD_ENABLED"
+        "XKB_ENABLED"
+        "UDEV_ENABLED"
+        "SDL_ENABLED"
+        "LINUXBSD_ENABLED"
+        "UNIX_ENABLED"
+        "_FILE_OFFSET_BITS=64"
+        "X11_ENABLED"
+        "LIBDECOR_ENABLED"
+        "WAYLAND_ENABLED"
+        "VULKAN_ENABLED"
+        "GLES3_ENABLED"
+        "CRASH_HANDLER_ENABLED"
+        "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
+        "MINIZIP_ENABLED"
+        "BROTLI_ENABLED"
+        "THREADS_ENABLED"
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "USE_VOLK"
+        "VK_USE_PLATFORM_XLIB_KHR"
+        "VK_USE_PLATFORM_WAYLAND_KHR"
+        "VMA_EXTERNAL_MEMORY_WIN32=0"
+        "GLAD_ENABLED"
+        "EGL_ENABLED"
+        "GLAD_GLES2"
+        "GODOT_MODULE"
+        "BASISD_SUPPORT_KTX2_ZSTD=1"
+        "BASISD_SUPPORT_ATC=0"
+        "BASISD_SUPPORT_FXT1=0"
+        "BASISD_SUPPORT_PVRTC1=0"
+        "BASISD_SUPPORT_PVRTC2=0"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/tinyexr"
+        "${GODOT_SOURCE_DIR}/thirdparty/basis_universal"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/libdecor-0"
+        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/wayland"
+        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers"
+        "${GODOT_SOURCE_DIR}/platform/linuxbsd"
+        "${GODOT_SOURCE_DIR}/."
+    WARNINGS OFF
+)
+
+endif()
 

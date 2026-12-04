@@ -7,11 +7,6 @@ godot_add_object_library(godot_module_text_server_adv
         ${GODOT_SOURCE_DIR}/modules/text_server_adv/text_server_adv.cpp
         ${GODOT_SOURCE_DIR}/modules/text_server_adv/thorvg_svg_in_ot.cpp
     DEFINES
-        "TOOLS_ENABLED"
-        "DEBUG_ENABLED"
-        "NDEBUG"
-        "ENGINE_UPDATE_CHECK_ENABLED"
-        "NO_EDITOR_SPLASH"
         "RD_ENABLED"
         "MOBILE_RD_ENABLED"
         "FORWARD_RD_ENABLED"
@@ -39,8 +34,6 @@ godot_add_object_library(godot_module_text_server_adv
         "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
         "MINIZIP_ENABLED"
         "BROTLI_ENABLED"
-        "OVERRIDE_ENABLED"
-        "OVERRIDE_PATH_ENABLED"
         "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
@@ -57,9 +50,9 @@ godot_add_object_library(godot_module_text_server_adv
         "U_STATIC_IMPLEMENTATION"
         "U_HAVE_LIB_SUFFIX=1"
         "U_LIB_SUFFIX_C_NAME=_godot"
-        "ICU_STATIC_DATA"
         "MSDFGEN_PUBLIC="
         "FT_CONFIG_OPTION_USE_BROTLI"
+        "$<$<BOOL:${editor_build}>:ICU_STATIC_DATA>"
     INCLUDES
         "${GODOT_SOURCE_DIR}/thirdparty/graphite/include"
         "${GODOT_SOURCE_DIR}/thirdparty/freetype/include"
@@ -158,11 +151,6 @@ godot_add_object_library(godot_harfbuzz_builtin
         ${GODOT_SOURCE_DIR}/thirdparty/harfbuzz/src/hb-ft.cc
         ${GODOT_SOURCE_DIR}/thirdparty/harfbuzz/src/hb-graphite2.cc
     DEFINES
-        "TOOLS_ENABLED"
-        "DEBUG_ENABLED"
-        "NDEBUG"
-        "ENGINE_UPDATE_CHECK_ENABLED"
-        "NO_EDITOR_SPLASH"
         "RD_ENABLED"
         "MOBILE_RD_ENABLED"
         "FORWARD_RD_ENABLED"
@@ -190,8 +178,6 @@ godot_add_object_library(godot_harfbuzz_builtin
         "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
         "MINIZIP_ENABLED"
         "BROTLI_ENABLED"
-        "OVERRIDE_ENABLED"
-        "OVERRIDE_PATH_ENABLED"
         "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
@@ -270,11 +256,6 @@ godot_add_object_library(godot_graphite_builtin
         ${GODOT_SOURCE_DIR}/thirdparty/graphite/src/json.cpp
         ${GODOT_SOURCE_DIR}/thirdparty/graphite/src/direct_machine.cpp
     DEFINES
-        "TOOLS_ENABLED"
-        "DEBUG_ENABLED"
-        "NDEBUG"
-        "ENGINE_UPDATE_CHECK_ENABLED"
-        "NO_EDITOR_SPLASH"
         "RD_ENABLED"
         "MOBILE_RD_ENABLED"
         "FORWARD_RD_ENABLED"
@@ -302,8 +283,6 @@ godot_add_object_library(godot_graphite_builtin
         "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
         "MINIZIP_ENABLED"
         "BROTLI_ENABLED"
-        "OVERRIDE_ENABLED"
-        "OVERRIDE_PATH_ENABLED"
         "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
@@ -546,11 +525,6 @@ godot_add_object_library(godot_icu_builtin
         ${GODOT_SOURCE_DIR}/thirdparty/icu4c/i18n/uspoof.cpp
         ${GODOT_SOURCE_DIR}/thirdparty/icu4c/i18n/uspoof_impl.cpp
     DEFINES
-        "TOOLS_ENABLED"
-        "DEBUG_ENABLED"
-        "NDEBUG"
-        "ENGINE_UPDATE_CHECK_ENABLED"
-        "NO_EDITOR_SPLASH"
         "RD_ENABLED"
         "MOBILE_RD_ENABLED"
         "FORWARD_RD_ENABLED"
@@ -578,8 +552,6 @@ godot_add_object_library(godot_icu_builtin
         "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
         "MINIZIP_ENABLED"
         "BROTLI_ENABLED"
-        "OVERRIDE_ENABLED"
-        "OVERRIDE_PATH_ENABLED"
         "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
@@ -624,4 +596,10 @@ godot_add_object_library(godot_icu_builtin
         "${GODOT_SOURCE_DIR}/."
     WARNINGS OFF
 )
+
+if(NOT editor_build)
+    target_sources(godot_module_text_server_adv PRIVATE
+        "${GODOT_SOURCE_DIR}/modules/text_server_adv/icu_data/icudata_stub.cpp"
+    )
+endif()
 

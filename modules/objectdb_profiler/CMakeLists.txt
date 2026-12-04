@@ -15,11 +15,6 @@ godot_add_object_library(godot_module_objectdb_profiler
         ${GODOT_SOURCE_DIR}/modules/objectdb_profiler/editor/data_viewers/snapshot_view.cpp
         ${GODOT_SOURCE_DIR}/modules/objectdb_profiler/editor/data_viewers/summary_view.cpp
     DEFINES
-        "TOOLS_ENABLED"
-        "DEBUG_ENABLED"
-        "NDEBUG"
-        "ENGINE_UPDATE_CHECK_ENABLED"
-        "NO_EDITOR_SPLASH"
         "RD_ENABLED"
         "MOBILE_RD_ENABLED"
         "FORWARD_RD_ENABLED"
@@ -47,8 +42,6 @@ godot_add_object_library(godot_module_objectdb_profiler
         "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
         "MINIZIP_ENABLED"
         "BROTLI_ENABLED"
-        "OVERRIDE_ENABLED"
-        "OVERRIDE_PATH_ENABLED"
         "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
