@@ -30,6 +30,157 @@ godot_add_object_library(godot_drivers
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
 )
 
+if(platform STREQUAL "android")
+godot_add_object_library(godot_drivers_android
+    SOURCES
+        ${GODOT_SOURCE_DIR}/drivers/vulkan/rendering_context_driver_vulkan.cpp
+        ${GODOT_SOURCE_DIR}/drivers/vulkan/rendering_device_driver_vulkan.cpp
+        ${GODOT_SOURCE_DIR}/drivers/vulkan/rendering_shader_container_vulkan.cpp
+        ${GODOT_SOURCE_DIR}/drivers/vulkan/vulkan_hooks.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/rasterizer_canvas_gles3.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/rasterizer_gles3.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/rasterizer_scene_gles3.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/rasterizer_util_gles3.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/shader_gles3.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/config.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/light_storage.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/material_storage.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/mesh_storage.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/particles_storage.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/render_scene_buffers_gles3.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/texture_storage.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/utilities.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/effects/copy_effects.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/effects/cubemap_filter.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/effects/feed_effects.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/effects/glow.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/effects/post_effects.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/environment/fog.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/environment/gi.cpp
+        ${GODOT_SOURCE_DIR}/drivers/egl/egl_manager.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+godot_add_object_library(godot_drivers_android_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/png.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngerror.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngget.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngmem.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngpread.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngread.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngrio.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngrtran.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngrutil.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngset.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngtrans.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngwio.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngwrite.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngwtran.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngwutil.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_drivers_android_src3
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/arm/arm_init.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/arm/filter_neon_intrinsics.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/arm/palette_neon_intrinsics.c
+        ${GODOT_SOURCE_DIR}/drivers/png/image_loader_png.cpp
+        ${GODOT_SOURCE_DIR}/drivers/png/png_driver_common.cpp
+        ${GODOT_SOURCE_DIR}/drivers/png/resource_saver_png.cpp
+        ${GODOT_SOURCE_DIR}/drivers/register_driver_types.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+godot_add_object_library(godot_drivers_android_src4
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/volk/volk.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_drivers_android_src5
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/vulkan/vk_mem_alloc.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "VMA_STATIC_VULKAN_FUNCTIONS=1"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_drivers_android_src6
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/re-spirv/re-spirv.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/spirv-headers/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+endif()
+
 if(platform STREQUAL "linuxbsd")
 godot_add_object_library(godot_drivers_linuxbsd
     SOURCES

@@ -138,6 +138,111 @@ godot_add_object_library(godot_servers
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
 )
 
+if(platform STREQUAL "android")
+godot_add_object_library(godot_servers_android
+    SOURCES
+        ${GODOT_SOURCE_DIR}/servers/rendering/rendering_device.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/rendering_device_binds.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/rendering_device_commons.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/rendering_device_driver.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/rendering_device_graph.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/rendering_shader_container.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/cluster_builder_rd.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/framebuffer_cache_rd.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/pipeline_cache_rd.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/renderer_canvas_render_rd.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/renderer_compositor_rd.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/renderer_scene_render_rd.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/shader_rd.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/uniform_set_cache_rd.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/environment/fog.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/environment/gi.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/environment/sky.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/storage_rd/light_storage.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/storage_rd/material_storage.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/storage_rd/mesh_storage.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/storage_rd/particles_storage.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/storage_rd/render_scene_buffers_rd.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/storage_rd/render_scene_data_rd.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/storage_rd/texture_storage.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/storage_rd/utilities.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/forward_mobile/render_forward_mobile.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/forward_mobile/scene_shader_forward_mobile.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+godot_add_object_library(godot_servers_android_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/effects/bokeh_dof.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/effects/copy_effects.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/effects/debug_effects.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/effects/fsr.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/effects/fsr2.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/effects/luminance.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/effects/metal_fx.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/effects/motion_vectors_store.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/effects/resolve.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/effects/roughness_limiter.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/effects/smaa.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/effects/sort_effects.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/effects/ss_effects.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/effects/taa.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/effects/tone_mapper.cpp
+        ${GODOT_SOURCE_DIR}/servers/rendering/renderer_rd/effects/vrs.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "FFX_GCC"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/amd-fsr2"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+godot_add_object_library(godot_servers_android_src3
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/amd-fsr2/ffx_assert.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/amd-fsr2/ffx_fsr2.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "FFX_GCC"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/amd-fsr2"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_servers_android_src4
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/spirv-reflect/spirv_reflect.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+endif()
+
 if(platform STREQUAL "linuxbsd")
 godot_add_object_library(godot_servers_linuxbsd
     SOURCES

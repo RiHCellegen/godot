@@ -20,8 +20,12 @@ Implemented for **Web** with Emscripten 6.x: editor, `template_debug`, and
 automatically. The build produces `.js` and `.wasm`; web template zips and the
 engine JS wrapper are not generated yet.
 
+Implemented for **Android** with NDK 29: editor and export templates for
+arm64/arm32, producing `libgodot.android.<target>.<arch>.so`. APK/AAB packaging
+through Gradle is not wired into CMake yet.
+
 Not implemented yet: MSVC (and therefore the Windows CI runner), macOS, iOS,
-visionOS, Android, web template packaging, custom modules, and system-library
+visionOS, web/Android template packaging, custom modules, and system-library
 variants (`builtin_*=OFF`). Those are tracked as follow-up milestones.
 
 ## Configure and build

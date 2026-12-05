@@ -1,5 +1,92 @@
 # Generated from modules/glslang/SCsub. Update this file when source lists change.
 
+if(platform STREQUAL "android")
+godot_add_object_library(godot_module_glslang_android
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/GenericCodeGen/CodeGen.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/GenericCodeGen/Link.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/MachineIndependent/attribute.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/MachineIndependent/Constant.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/MachineIndependent/glslang_tab.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/MachineIndependent/InfoSink.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/MachineIndependent/Initialize.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/MachineIndependent/Intermediate.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/MachineIndependent/intermOut.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/MachineIndependent/IntermTraverse.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/MachineIndependent/iomapper.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/MachineIndependent/limits.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/MachineIndependent/linkValidate.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/MachineIndependent/parseConst.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/MachineIndependent/ParseContextBase.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/MachineIndependent/ParseHelper.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/MachineIndependent/PoolAlloc.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/MachineIndependent/preprocessor/PpAtom.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/MachineIndependent/preprocessor/PpContext.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/MachineIndependent/preprocessor/Pp.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/MachineIndependent/preprocessor/PpScanner.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/MachineIndependent/preprocessor/PpTokens.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/MachineIndependent/propagateNoContraction.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/MachineIndependent/reflection.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/MachineIndependent/RemoveTree.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/MachineIndependent/Scan.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/MachineIndependent/ShaderLang.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/MachineIndependent/SpirvIntrinsics.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/MachineIndependent/SymbolTable.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/MachineIndependent/Versions.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/ResourceLimits/ResourceLimits.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/SPIRV/disassemble.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/SPIRV/doc.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/SPIRV/GlslangToSpv.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/SPIRV/InReadableOrder.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/SPIRV/Logger.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/SPIRV/SpvBuilder.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/SPIRV/SpvPostProcess.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/SPIRV/SpvTools.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/OSDependent/Unix/ossource.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "ENABLE_OPT=0"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/spirv-headers/include/spirv/unified1"
+        "${GODOT_SOURCE_DIR}/thirdparty/glslang"
+        "${GODOT_SOURCE_DIR}/thirdparty"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_glslang_android_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/glslang/register_types.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "ENABLE_OPT=0"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/spirv-headers/include/spirv/unified1"
+        "${GODOT_SOURCE_DIR}/thirdparty/glslang"
+        "${GODOT_SOURCE_DIR}/thirdparty"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+endif()
+
 if(platform STREQUAL "linuxbsd")
 godot_add_object_library(godot_module_glslang_linuxbsd
     SOURCES

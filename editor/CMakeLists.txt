@@ -349,6 +349,26 @@ godot_add_object_library(godot_editor_editor
 
 endif()
 
+if(platform STREQUAL "android")
+    if(editor_build)
+godot_add_object_library(godot_editor_android_editor
+    SOURCES
+        ${GODOT_SOURCE_DIR}/editor/export/shader_baker/shader_baker_export_plugin.cpp
+        ${GODOT_SOURCE_DIR}/editor/shader/shader_baker/shader_baker_export_plugin_platform_vulkan.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+    endif()
+
+endif()
+
 if(platform STREQUAL "linuxbsd")
     if(editor_build)
 godot_add_object_library(godot_editor_linuxbsd_editor

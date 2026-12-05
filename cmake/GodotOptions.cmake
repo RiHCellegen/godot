@@ -135,6 +135,13 @@ godot_option_string(rcflags "" "Custom Windows resource compiler flags")
 godot_option_string(c_compiler_launcher "" "C compiler launcher (e.g. ccache)")
 godot_option_string(cpp_compiler_launcher "" "C++ compiler launcher (e.g. ccache)")
 
+# Android platform options.
+godot_option_string(ANDROID_HOME "$ENV{ANDROID_HOME}" "Path to the Android SDK")
+godot_option_string(ndk_platform android-24 "Android API level")
+godot_option_bool(store_release OFF "Editor build for Google Play Store")
+godot_option_bool(generate_android_binaries OFF "Generate APK/AAB/AAR after building")
+godot_option_bool(swappy OFF "Use Swappy frame pacing")
+
 # Web platform options.
 godot_option_string(initial_memory 32 "Initial WASM memory (MiB)")
 godot_option_string(stack_size 5120 "WASM stack size (KiB)")

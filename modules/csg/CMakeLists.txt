@@ -1,5 +1,91 @@
 # Generated from modules/csg/SCsub. Update this file when source lists change.
 
+if(platform STREQUAL "android")
+godot_add_object_library(godot_module_csg_android
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/manifold/src/boolean_result.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/manifold/src/boolean3.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/manifold/src/constructors.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/manifold/src/csg_tree.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/manifold/src/edge_op.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/manifold/src/execution_impl.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/manifold/src/face_op.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/manifold/src/impl.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/manifold/src/manifold.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/manifold/src/minkowski.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/manifold/src/polygon.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/manifold/src/properties.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/manifold/src/quickhull.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/manifold/src/sdf.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/manifold/src/smoothing.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/manifold/src/sort.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/manifold/src/subdivision.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/manifold/src/tree2d.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "MANIFOLD_PAR=-1"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/manifold/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_csg_android_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/csg/csg.cpp
+        ${GODOT_SOURCE_DIR}/modules/csg/csg_shape.cpp
+        ${GODOT_SOURCE_DIR}/modules/csg/register_types.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "MANIFOLD_PAR=-1"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/manifold/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+    if(editor_build)
+godot_add_object_library(godot_module_csg_android_editor
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/csg/editor/csg_gizmos.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "MANIFOLD_PAR=-1"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/manifold/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+    endif()
+
+endif()
+
 if(platform STREQUAL "linuxbsd")
 godot_add_object_library(godot_module_csg_linuxbsd
     SOURCES

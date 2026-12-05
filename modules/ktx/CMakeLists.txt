@@ -1,5 +1,80 @@
 # Generated from modules/ktx/SCsub. Update this file when source lists change.
 
+if(platform STREQUAL "android")
+godot_add_object_library(godot_module_ktx_android
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/libktx/lib/basis_transcode.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/libktx/lib/checkheader.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libktx/lib/filestream.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libktx/lib/hashlist.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libktx/lib/memstream.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libktx/lib/miniz_wrapper.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/libktx/lib/swap.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libktx/lib/texture.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libktx/lib/texture1.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libktx/lib/texture2.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libktx/lib/vkformat_check.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libktx/lib/vkformat_check_variant.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libktx/lib/vkformat_typesize.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libktx/external/dfdutils/createdfd.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libktx/external/dfdutils/colourspaces.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libktx/external/dfdutils/interpretdfd.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libktx/external/dfdutils/printdfd.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libktx/external/dfdutils/queries.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libktx/external/dfdutils/vk2dfd.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "KHRONOS_STATIC=1"
+        "$<$<BOOL:${editor_build}>:MINIZ_HEADER_FILE_ONLY>"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/basis_universal"
+        "${GODOT_SOURCE_DIR}/thirdparty/libktx/external"
+        "${GODOT_SOURCE_DIR}/thirdparty/libktx/other_include"
+        "${GODOT_SOURCE_DIR}/thirdparty/libktx/lib"
+        "${GODOT_SOURCE_DIR}/thirdparty/libktx/utils"
+        "${GODOT_SOURCE_DIR}/thirdparty/libktx/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_ktx_android_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/ktx/register_types.cpp
+        ${GODOT_SOURCE_DIR}/modules/ktx/texture_loader_ktx.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "KHRONOS_STATIC=1"
+        "$<$<BOOL:${editor_build}>:MINIZ_HEADER_FILE_ONLY>"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/basis_universal"
+        "${GODOT_SOURCE_DIR}/thirdparty/libktx/external"
+        "${GODOT_SOURCE_DIR}/thirdparty/libktx/other_include"
+        "${GODOT_SOURCE_DIR}/thirdparty/libktx/lib"
+        "${GODOT_SOURCE_DIR}/thirdparty/libktx/utils"
+        "${GODOT_SOURCE_DIR}/thirdparty/libktx/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+endif()
+
 if(platform STREQUAL "linuxbsd")
 godot_add_object_library(godot_module_ktx_linuxbsd
     SOURCES
