@@ -290,3 +290,67 @@ jobs:
         if: matrix.proj-conv
         with:
           bin: ${{ matrix.bin }}
+
+  build-linux-cmake:
+    runs-on: ubuntu-24.04
+    name: CMake editor + template (LinuxBSD)
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Setup dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install ninja-build libwayland-bin
+
+      - name: Configure editor
+        run: cmake -S . -B build-cmake-editor -G Ninja -Dplatform=linuxbsd -Dtarget=editor -Dtests=ON
+
+      - name: Build editor
+        run: cmake --build build-cmake-editor --parallel "$(nproc)"
+
+      - name: Test editor
+        run: |
+          ./bin/godot.linuxbsd.editor.x86_64 --version
+          ./bin/godot.linuxbsd.editor.x86_64 --headless --test --force-colors
+
+      - name: Configure template
+        run: cmake -S . -B build-cmake-template -G Ninja -Dplatform=linuxbsd -Dtarget=template_release
+
+      - name: Build template
+        run: cmake --build build-cmake-template --parallel "$(nproc)"
+
+      - name: Test template
+        run: ./bin/godot.linuxbsd.template_release.x86_64 --version
+
+  build-linux-cmake-windows:
+    runs-on: ubuntu-24.04
+    name: CMake Windows cross-build (MinGW)
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Setup dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install ninja-build mingw-w64
+
+      - name: Configure
+        run: >-
+          cmake -S . -B build-cmake-windows -G Ninja
+          -Dplatform=windows -Dtarget=template_release
+          -Dd3d12=OFF -Dangle=OFF -Daccesskit=OFF
+
+      - name: Build
+        run: cmake --build build-cmake-windows --parallel "$(nproc)"
+
+      - name: Smoke test
+        run: |
+          file bin/godot.windows.template_release.x86_64.exe
+          x86_64-w64-mingw32-objdump -p bin/godot.windows.template_release.x86_64.exe | grep "Subsystem"

@@ -1,0 +1,57 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 24,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "linux-editor",
+      "displayName": "LinuxBSD editor (GCC, Ninja)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/linux-editor",
+      "cacheVariables": {
+        "platform": "linuxbsd",
+        "target": "editor",
+        "scu_build": "ON"
+      }
+    },
+    {
+      "name": "linux-editor-dev",
+      "displayName": "LinuxBSD developer editor (GCC, Ninja)",
+      "inherits": "linux-editor",
+      "binaryDir": "${sourceDir}/build/linux-editor-dev",
+      "cacheVariables": {
+        "dev_build": "ON",
+        "debug_symbols": "ON",
+        "scu_build": "OFF"
+      }
+    },
+    {
+      "name": "linux-editor-clang",
+      "displayName": "LinuxBSD editor (Clang, Ninja)",
+      "inherits": "linux-editor",
+      "binaryDir": "${sourceDir}/build/linux-editor-clang",
+      "cacheVariables": {
+        "CC": "clang",
+        "CXX": "clang++",
+        "use_llvm": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "linux-editor",
+      "configurePreset": "linux-editor"
+    },
+    {
+      "name": "linux-editor-dev",
+      "configurePreset": "linux-editor-dev"
+    },
+    {
+      "name": "linux-editor-clang",
+      "configurePreset": "linux-editor-clang"
+    }
+  ]
+}

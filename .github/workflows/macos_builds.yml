@@ -117,3 +117,29 @@ jobs:
           ${{ matrix.bin }} --version
           ${{ matrix.bin }} --help
           ${{ matrix.bin }} --test --force-colors
+
+  build-macos-cmake:
+    runs-on: macos-26
+    name: CMake template (arch=arm64)
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Setup dependencies
+        run: brew install ninja
+
+      - name: Configure
+        run: >-
+          cmake -S . -B build-cmake-macos -G Ninja
+          -Dplatform=macos -Dtarget=template_release -Darch=arm64
+
+      - name: Build
+        run: cmake --build build-cmake-macos --parallel "$(sysctl -n hw.ncpu)"
+
+      - name: Smoke test
+        run: |
+          file bin/godot.macos.template_release.arm64
+          ./bin/godot.macos.template_release.arm64 --version

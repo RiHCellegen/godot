@@ -1,0 +1,483 @@
+# Generated from modules/svg/SCsub. Update this file when source lists change.
+
+if(platform STREQUAL "android")
+godot_add_object_library(godot_module_svg_android
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/common/tvgCompressor.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/common/tvgMath.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/common/tvgStr.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg/tvgSvgBuilder.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg/tvgSvgCssStyle.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg/tvgSvgLoader.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg/tvgSvgPath.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg/tvgSvgUtil.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg/tvgXmlParser.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/raw/tvgRawLoader.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/external_png/tvgPngLoader.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgAccessor.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgCanvas.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgFill.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgInitializer.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgLoaderMgr.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgPaint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgPicture.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgRender.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgScene.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgTaskScheduler.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgText.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwBlendOp.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwFill.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwImage.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwMemPool.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwPostEffect.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwRaster.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwRasterCore.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwRenderer.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwRle.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwStroke.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwUtil.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/external_webp/tvgWebpLoader.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/external_jpg/tvgJpgLoader.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "THORVG_WEBP_LOADER_SUPPORT"
+        "THORVG_JPG_LOADER_SUPPORT"
+        "TVG_STATIC"
+        "THORVG_FILE_IO_SUPPORT"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/external_jpg"
+        "${GODOT_SOURCE_DIR}/thirdparty/libwebp/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/external_webp"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/common"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/raw"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/external_png"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/inc"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_svg_android_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/svg/image_loader_svg.cpp
+        ${GODOT_SOURCE_DIR}/modules/svg/register_types.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "THORVG_WEBP_LOADER_SUPPORT"
+        "THORVG_JPG_LOADER_SUPPORT"
+        "TVG_STATIC"
+        "THORVG_FILE_IO_SUPPORT"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/inc"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+endif()
+
+if(platform STREQUAL "linuxbsd")
+godot_add_object_library(godot_module_svg_linuxbsd
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/common/tvgCompressor.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/common/tvgMath.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/common/tvgStr.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg/tvgSvgBuilder.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg/tvgSvgCssStyle.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg/tvgSvgLoader.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg/tvgSvgPath.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg/tvgSvgUtil.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg/tvgXmlParser.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/raw/tvgRawLoader.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/external_png/tvgPngLoader.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgAccessor.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgCanvas.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgFill.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgInitializer.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgLoaderMgr.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgPaint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgPicture.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgRender.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgScene.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgTaskScheduler.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgText.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwBlendOp.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwFill.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwImage.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwMemPool.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwPostEffect.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwRaster.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwRasterCore.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwRenderer.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwRle.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwStroke.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwUtil.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/external_webp/tvgWebpLoader.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/external_jpg/tvgJpgLoader.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "THORVG_WEBP_LOADER_SUPPORT"
+        "THORVG_JPG_LOADER_SUPPORT"
+        "TVG_STATIC"
+        "THORVG_FILE_IO_SUPPORT"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/external_jpg"
+        "${GODOT_SOURCE_DIR}/thirdparty/libwebp/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/external_webp"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/common"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/raw"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/external_png"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/inc"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_svg_linuxbsd_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/svg/image_loader_svg.cpp
+        ${GODOT_SOURCE_DIR}/modules/svg/register_types.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "THORVG_WEBP_LOADER_SUPPORT"
+        "THORVG_JPG_LOADER_SUPPORT"
+        "TVG_STATIC"
+        "THORVG_FILE_IO_SUPPORT"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/inc"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+endif()
+
+if(platform STREQUAL "macos")
+godot_add_object_library(godot_module_svg_macos
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/common/tvgCompressor.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/common/tvgMath.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/common/tvgStr.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg/tvgSvgBuilder.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg/tvgSvgCssStyle.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg/tvgSvgLoader.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg/tvgSvgPath.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg/tvgSvgUtil.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg/tvgXmlParser.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/raw/tvgRawLoader.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/external_png/tvgPngLoader.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgAccessor.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgCanvas.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgFill.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgInitializer.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgLoaderMgr.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgPaint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgPicture.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgRender.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgScene.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgTaskScheduler.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgText.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwBlendOp.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwFill.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwImage.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwMemPool.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwPostEffect.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwRaster.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwRasterCore.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwRenderer.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwRle.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwStroke.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwUtil.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/external_webp/tvgWebpLoader.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/external_jpg/tvgJpgLoader.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "THORVG_WEBP_LOADER_SUPPORT"
+        "THORVG_JPG_LOADER_SUPPORT"
+        "TVG_STATIC"
+        "THORVG_FILE_IO_SUPPORT"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/external_jpg"
+        "${GODOT_SOURCE_DIR}/thirdparty/libwebp/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/external_webp"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/common"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/raw"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/external_png"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/inc"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/metal-cpp"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_svg_macos_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/svg/image_loader_svg.cpp
+        ${GODOT_SOURCE_DIR}/modules/svg/register_types.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "THORVG_WEBP_LOADER_SUPPORT"
+        "THORVG_JPG_LOADER_SUPPORT"
+        "TVG_STATIC"
+        "THORVG_FILE_IO_SUPPORT"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/inc"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/metal-cpp"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+endif()
+
+if(platform STREQUAL "web")
+godot_add_object_library(godot_module_svg_web
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/common/tvgCompressor.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/common/tvgMath.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/common/tvgStr.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg/tvgSvgBuilder.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg/tvgSvgCssStyle.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg/tvgSvgLoader.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg/tvgSvgPath.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg/tvgSvgUtil.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg/tvgXmlParser.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/raw/tvgRawLoader.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/external_png/tvgPngLoader.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgAccessor.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgCanvas.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgFill.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgInitializer.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgLoaderMgr.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgPaint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgPicture.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgRender.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgScene.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgTaskScheduler.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgText.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwBlendOp.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwFill.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwImage.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwMemPool.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwPostEffect.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwRaster.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwRasterCore.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwRenderer.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwRle.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwStroke.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwUtil.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/external_webp/tvgWebpLoader.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/external_jpg/tvgJpgLoader.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "THORVG_WEBP_LOADER_SUPPORT"
+        "THORVG_JPG_LOADER_SUPPORT"
+        "TVG_STATIC"
+        "THORVG_FILE_IO_SUPPORT"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/external_jpg"
+        "${GODOT_SOURCE_DIR}/thirdparty/libwebp/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/external_webp"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/common"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/raw"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/external_png"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/inc"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_svg_web_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/svg/image_loader_svg.cpp
+        ${GODOT_SOURCE_DIR}/modules/svg/register_types.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "THORVG_WEBP_LOADER_SUPPORT"
+        "THORVG_JPG_LOADER_SUPPORT"
+        "TVG_STATIC"
+        "THORVG_FILE_IO_SUPPORT"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/inc"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+endif()
+
+if(platform STREQUAL "windows")
+godot_add_object_library(godot_module_svg_windows
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/common/tvgCompressor.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/common/tvgMath.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/common/tvgStr.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg/tvgSvgBuilder.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg/tvgSvgCssStyle.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg/tvgSvgLoader.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg/tvgSvgPath.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg/tvgSvgUtil.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg/tvgXmlParser.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/raw/tvgRawLoader.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/external_png/tvgPngLoader.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgAccessor.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgCanvas.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgFill.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgInitializer.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgLoaderMgr.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgPaint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgPicture.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgRender.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgScene.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgTaskScheduler.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/tvgText.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwBlendOp.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwFill.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwImage.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwMemPool.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwPostEffect.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwRaster.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwRasterCore.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwRenderer.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwRle.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwStroke.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine/tvgSwUtil.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/external_webp/tvgWebpLoader.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/external_jpg/tvgJpgLoader.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "THORVG_WEBP_LOADER_SUPPORT"
+        "THORVG_JPG_LOADER_SUPPORT"
+        "TVG_STATIC"
+        "THORVG_FILE_IO_SUPPORT"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/external_jpg"
+        "${GODOT_SOURCE_DIR}/thirdparty/libwebp/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/external_webp"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/common"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/svg"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/renderer/cpu_engine"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/raw"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/src/loaders/external_png"
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/inc"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_svg_windows_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/svg/image_loader_svg.cpp
+        ${GODOT_SOURCE_DIR}/modules/svg/register_types.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "THORVG_WEBP_LOADER_SUPPORT"
+        "THORVG_JPG_LOADER_SUPPORT"
+        "TVG_STATIC"
+        "THORVG_FILE_IO_SUPPORT"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/thorvg/inc"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+endif()
+

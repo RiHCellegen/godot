@@ -1,0 +1,571 @@
+# Generated from modules/theora/SCsub. Update this file when source lists change.
+
+if(platform STREQUAL "android")
+godot_add_object_library(godot_module_theora_android
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/bitpack.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/decinfo.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/decode.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/dequant.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/fragment.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/huffdec.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/idct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/info.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/internal.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/quant.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/state.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libvorbis"
+        "${GODOT_SOURCE_DIR}/thirdparty/libogg"
+        "${GODOT_SOURCE_DIR}/thirdparty/libtheora"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_theora_android_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/theora/register_types.cpp
+        ${GODOT_SOURCE_DIR}/modules/theora/video_stream_theora.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libvorbis"
+        "${GODOT_SOURCE_DIR}/thirdparty/libogg"
+        "${GODOT_SOURCE_DIR}/thirdparty/libtheora"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+    if(editor_build)
+godot_add_object_library(godot_module_theora_android_editor
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/analyze.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/encfrag.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/encinfo.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/encode.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/enquant.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/fdct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/huffenc.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/mathops.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/mcenc.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/rate.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/tokenize.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libvorbis"
+        "${GODOT_SOURCE_DIR}/thirdparty/libogg"
+        "${GODOT_SOURCE_DIR}/thirdparty/libtheora"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_theora_android_editor_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/theora/editor/movie_writer_ogv.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libvorbis"
+        "${GODOT_SOURCE_DIR}/thirdparty/libogg"
+        "${GODOT_SOURCE_DIR}/thirdparty/libtheora"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+    endif()
+
+endif()
+
+if(platform STREQUAL "linuxbsd")
+godot_add_object_library(godot_module_theora_linuxbsd
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/bitpack.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/decinfo.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/decode.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/dequant.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/fragment.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/huffdec.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/idct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/info.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/internal.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/quant.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/state.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/x86/mmxfrag.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/x86/mmxidct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/x86/mmxstate.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/x86/sse2idct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/x86/x86cpu.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/x86/x86state.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libvorbis"
+        "${GODOT_SOURCE_DIR}/thirdparty/libogg"
+        "${GODOT_SOURCE_DIR}/thirdparty/libtheora"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_theora_linuxbsd_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/theora/register_types.cpp
+        ${GODOT_SOURCE_DIR}/modules/theora/video_stream_theora.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libvorbis"
+        "${GODOT_SOURCE_DIR}/thirdparty/libogg"
+        "${GODOT_SOURCE_DIR}/thirdparty/libtheora"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+    if(editor_build)
+godot_add_object_library(godot_module_theora_linuxbsd_editor
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/analyze.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/encfrag.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/encinfo.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/encode.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/enquant.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/fdct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/huffenc.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/mathops.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/mcenc.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/rate.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/tokenize.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/x86/mmxencfrag.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/x86/mmxfdct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/x86/sse2encfrag.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/x86/sse2fdct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/x86/x86enc.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/x86/x86enquant.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libvorbis"
+        "${GODOT_SOURCE_DIR}/thirdparty/libogg"
+        "${GODOT_SOURCE_DIR}/thirdparty/libtheora"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_theora_linuxbsd_editor_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/theora/editor/movie_writer_ogv.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libvorbis"
+        "${GODOT_SOURCE_DIR}/thirdparty/libogg"
+        "${GODOT_SOURCE_DIR}/thirdparty/libtheora"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+    endif()
+
+endif()
+
+if(platform STREQUAL "macos")
+godot_add_object_library(godot_module_theora_macos
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/bitpack.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/decinfo.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/decode.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/dequant.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/fragment.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/huffdec.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/idct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/info.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/internal.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/quant.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/state.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libvorbis"
+        "${GODOT_SOURCE_DIR}/thirdparty/libogg"
+        "${GODOT_SOURCE_DIR}/thirdparty/libtheora"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/metal-cpp"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_theora_macos_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/theora/register_types.cpp
+        ${GODOT_SOURCE_DIR}/modules/theora/video_stream_theora.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libvorbis"
+        "${GODOT_SOURCE_DIR}/thirdparty/libogg"
+        "${GODOT_SOURCE_DIR}/thirdparty/libtheora"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/metal-cpp"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+    if(editor_build)
+godot_add_object_library(godot_module_theora_macos_editor
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/analyze.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/encfrag.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/encinfo.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/encode.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/enquant.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/fdct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/huffenc.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/mathops.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/mcenc.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/rate.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/tokenize.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libvorbis"
+        "${GODOT_SOURCE_DIR}/thirdparty/libogg"
+        "${GODOT_SOURCE_DIR}/thirdparty/libtheora"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/metal-cpp"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_theora_macos_editor_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/theora/editor/movie_writer_ogv.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libvorbis"
+        "${GODOT_SOURCE_DIR}/thirdparty/libogg"
+        "${GODOT_SOURCE_DIR}/thirdparty/libtheora"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/metal-cpp"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+    endif()
+
+endif()
+
+if(platform STREQUAL "web")
+godot_add_object_library(godot_module_theora_web
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/bitpack.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/decinfo.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/decode.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/dequant.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/fragment.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/huffdec.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/idct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/info.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/internal.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/quant.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/state.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libvorbis"
+        "${GODOT_SOURCE_DIR}/thirdparty/libogg"
+        "${GODOT_SOURCE_DIR}/thirdparty/libtheora"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_theora_web_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/theora/register_types.cpp
+        ${GODOT_SOURCE_DIR}/modules/theora/video_stream_theora.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libvorbis"
+        "${GODOT_SOURCE_DIR}/thirdparty/libogg"
+        "${GODOT_SOURCE_DIR}/thirdparty/libtheora"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+    if(editor_build)
+godot_add_object_library(godot_module_theora_web_editor
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/analyze.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/encfrag.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/encinfo.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/encode.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/enquant.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/fdct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/huffenc.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/mathops.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/mcenc.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/rate.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/tokenize.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libvorbis"
+        "${GODOT_SOURCE_DIR}/thirdparty/libogg"
+        "${GODOT_SOURCE_DIR}/thirdparty/libtheora"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_theora_web_editor_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/theora/editor/movie_writer_ogv.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libvorbis"
+        "${GODOT_SOURCE_DIR}/thirdparty/libogg"
+        "${GODOT_SOURCE_DIR}/thirdparty/libtheora"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+    endif()
+
+endif()
+
+if(platform STREQUAL "windows")
+godot_add_object_library(godot_module_theora_windows
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/bitpack.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/decinfo.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/decode.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/dequant.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/fragment.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/huffdec.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/idct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/info.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/internal.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/quant.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/state.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libvorbis"
+        "${GODOT_SOURCE_DIR}/thirdparty/libogg"
+        "${GODOT_SOURCE_DIR}/thirdparty/libtheora"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_theora_windows_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/theora/register_types.cpp
+        ${GODOT_SOURCE_DIR}/modules/theora/video_stream_theora.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libvorbis"
+        "${GODOT_SOURCE_DIR}/thirdparty/libogg"
+        "${GODOT_SOURCE_DIR}/thirdparty/libtheora"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+    if(editor_build)
+godot_add_object_library(godot_module_theora_windows_editor
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/analyze.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/encfrag.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/encinfo.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/encode.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/enquant.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/fdct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/huffenc.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/mathops.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/mcenc.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/rate.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libtheora/tokenize.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libvorbis"
+        "${GODOT_SOURCE_DIR}/thirdparty/libogg"
+        "${GODOT_SOURCE_DIR}/thirdparty/libtheora"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_theora_windows_editor_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/theora/editor/movie_writer_ogv.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libvorbis"
+        "${GODOT_SOURCE_DIR}/thirdparty/libogg"
+        "${GODOT_SOURCE_DIR}/thirdparty/libtheora"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+    endif()
+
+endif()
+

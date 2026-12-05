@@ -1,0 +1,388 @@
+# Generated from modules/raycast/SCsub. Update this file when source lists change.
+
+if(platform STREQUAL "android")
+godot_add_object_library(godot_module_raycast_android
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/sysinfo.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/alloc.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/estring.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/filename.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/library.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/thread.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/regression.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/mutex.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/condition.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/barrier.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/math/constants.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/simd/sse.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/lexers/stringstream.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/lexers/tokenstream.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/tasking/taskschedulerinternal.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/device.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/stat.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/acceln.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/accelset.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/state.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/rtcore.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/rtcore_builder.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/scene.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/scene_verify.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/alloc.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/geometry.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/scene_triangle_mesh.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/geometry/primitive4.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/builders/primrefgen.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_statistics.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh4_factory.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh8_factory.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_collider.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_rotate.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_refit.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_builder.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_builder_morton.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_builder_sah.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_builder_sah_spatial.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_builder_sah_mb.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_builder_twolevel.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_intersector1_bvh4.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_intersector_hybrid4_bvh4.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "EMBREE_TARGET_SSE2"
+        "EMBREE_LOWEST_ISA"
+        "TASKING_INTERNAL"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/embree"
+        "${GODOT_SOURCE_DIR}/thirdparty/embree/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_raycast_android_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/raycast/lightmap_raycaster_embree.cpp
+        ${GODOT_SOURCE_DIR}/modules/raycast/raycast_occlusion_cull.cpp
+        ${GODOT_SOURCE_DIR}/modules/raycast/register_types.cpp
+        ${GODOT_SOURCE_DIR}/modules/raycast/static_raycaster_embree.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "EMBREE_TARGET_SSE2"
+        "EMBREE_LOWEST_ISA"
+        "TASKING_INTERNAL"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/embree"
+        "${GODOT_SOURCE_DIR}/thirdparty/embree/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+endif()
+
+if(platform STREQUAL "linuxbsd")
+godot_add_object_library(godot_module_raycast_linuxbsd
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/sysinfo.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/alloc.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/estring.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/filename.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/library.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/thread.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/regression.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/mutex.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/condition.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/barrier.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/math/constants.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/simd/sse.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/lexers/stringstream.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/lexers/tokenstream.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/tasking/taskschedulerinternal.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/device.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/stat.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/acceln.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/accelset.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/state.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/rtcore.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/rtcore_builder.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/scene.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/scene_verify.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/alloc.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/geometry.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/scene_triangle_mesh.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/geometry/primitive4.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/builders/primrefgen.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_statistics.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh4_factory.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh8_factory.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_collider.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_rotate.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_refit.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_builder.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_builder_morton.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_builder_sah.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_builder_sah_spatial.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_builder_sah_mb.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_builder_twolevel.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_intersector1_bvh4.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_intersector_hybrid4_bvh4.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "EMBREE_TARGET_SSE2"
+        "EMBREE_LOWEST_ISA"
+        "TASKING_INTERNAL"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/embree"
+        "${GODOT_SOURCE_DIR}/thirdparty/embree/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_raycast_linuxbsd_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/raycast/lightmap_raycaster_embree.cpp
+        ${GODOT_SOURCE_DIR}/modules/raycast/raycast_occlusion_cull.cpp
+        ${GODOT_SOURCE_DIR}/modules/raycast/register_types.cpp
+        ${GODOT_SOURCE_DIR}/modules/raycast/static_raycaster_embree.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "EMBREE_TARGET_SSE2"
+        "EMBREE_LOWEST_ISA"
+        "TASKING_INTERNAL"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/embree"
+        "${GODOT_SOURCE_DIR}/thirdparty/embree/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+endif()
+
+if(platform STREQUAL "macos")
+godot_add_object_library(godot_module_raycast_macos
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/sysinfo.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/alloc.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/estring.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/filename.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/library.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/thread.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/regression.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/mutex.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/condition.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/barrier.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/math/constants.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/simd/sse.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/lexers/stringstream.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/lexers/tokenstream.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/tasking/taskschedulerinternal.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/device.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/stat.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/acceln.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/accelset.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/state.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/rtcore.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/rtcore_builder.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/scene.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/scene_verify.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/alloc.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/geometry.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/scene_triangle_mesh.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/geometry/primitive4.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/builders/primrefgen.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_statistics.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh4_factory.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh8_factory.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_collider.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_rotate.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_refit.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_builder.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_builder_morton.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_builder_sah.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_builder_sah_spatial.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_builder_sah_mb.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_builder_twolevel.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_intersector1_bvh4.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_intersector_hybrid4_bvh4.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "EMBREE_TARGET_SSE2"
+        "EMBREE_LOWEST_ISA"
+        "TASKING_INTERNAL"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/embree"
+        "${GODOT_SOURCE_DIR}/thirdparty/embree/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/metal-cpp"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_raycast_macos_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/raycast/lightmap_raycaster_embree.cpp
+        ${GODOT_SOURCE_DIR}/modules/raycast/raycast_occlusion_cull.cpp
+        ${GODOT_SOURCE_DIR}/modules/raycast/register_types.cpp
+        ${GODOT_SOURCE_DIR}/modules/raycast/static_raycaster_embree.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "EMBREE_TARGET_SSE2"
+        "EMBREE_LOWEST_ISA"
+        "TASKING_INTERNAL"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/embree"
+        "${GODOT_SOURCE_DIR}/thirdparty/embree/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/metal-cpp"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+endif()
+
+if(platform STREQUAL "windows")
+godot_add_object_library(godot_module_raycast_windows
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/sysinfo.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/alloc.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/estring.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/filename.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/library.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/thread.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/regression.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/mutex.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/condition.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/sys/barrier.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/math/constants.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/simd/sse.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/lexers/stringstream.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/lexers/tokenstream.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/common/tasking/taskschedulerinternal.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/device.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/stat.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/acceln.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/accelset.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/state.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/rtcore.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/rtcore_builder.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/scene.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/scene_verify.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/alloc.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/geometry.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/common/scene_triangle_mesh.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/geometry/primitive4.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/builders/primrefgen.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_statistics.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh4_factory.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh8_factory.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_collider.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_rotate.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_refit.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_builder.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_builder_morton.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_builder_sah.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_builder_sah_spatial.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_builder_sah_mb.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_builder_twolevel.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_intersector1_bvh4.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/embree/kernels/bvh/bvh_intersector_hybrid4_bvh4.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "EMBREE_TARGET_SSE2"
+        "EMBREE_LOWEST_ISA"
+        "TASKING_INTERNAL"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/embree"
+        "${GODOT_SOURCE_DIR}/thirdparty/embree/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_raycast_windows_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/raycast/lightmap_raycaster_embree.cpp
+        ${GODOT_SOURCE_DIR}/modules/raycast/raycast_occlusion_cull.cpp
+        ${GODOT_SOURCE_DIR}/modules/raycast/register_types.cpp
+        ${GODOT_SOURCE_DIR}/modules/raycast/static_raycaster_embree.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "EMBREE_TARGET_SSE2"
+        "EMBREE_LOWEST_ISA"
+        "TASKING_INTERNAL"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/embree"
+        "${GODOT_SOURCE_DIR}/thirdparty/embree/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+endif()
+
