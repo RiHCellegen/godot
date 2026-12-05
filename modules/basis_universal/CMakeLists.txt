@@ -201,6 +201,102 @@ godot_add_object_library(godot_module_basis_universal_linuxbsd_editor
 
 endif()
 
+if(platform STREQUAL "macos")
+godot_add_object_library(godot_module_basis_universal_macos
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/transcoder/basisu_transcoder.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "BASISD_SUPPORT_KTX2_ZSTD=1"
+        "BASISD_SUPPORT_ATC=0"
+        "BASISD_SUPPORT_FXT1=0"
+        "BASISD_SUPPORT_PVRTC1=0"
+        "BASISD_SUPPORT_PVRTC2=0"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/tinyexr"
+        "${GODOT_SOURCE_DIR}/thirdparty/basis_universal"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/metal-cpp"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_basis_universal_macos_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/basis_universal/image_compress_basisu.cpp
+        ${GODOT_SOURCE_DIR}/modules/basis_universal/register_types.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/tinyexr"
+        "${GODOT_SOURCE_DIR}/thirdparty/basis_universal"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/metal-cpp"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+    if(editor_build)
+godot_add_object_library(godot_module_basis_universal_macos_editor
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/3rdparty/android_astc_decomp.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_astc_hdr_6x6_enc.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_astc_hdr_common.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_backend.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_basis_file.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_bc7enc.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_comp.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_enc.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_etc.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_frontend.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_gpu_texture.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_kernels_sse.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_opencl.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_pvrtc1_4.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_resample_filters.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_resampler.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_ssim.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_uastc_enc.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/basisu_uastc_hdr_4x4_enc.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/jpgd.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/basis_universal/encoder/pvpngreader.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "BASISD_SUPPORT_KTX2_ZSTD=1"
+        "BASISD_SUPPORT_ATC=0"
+        "BASISD_SUPPORT_FXT1=0"
+        "BASISD_SUPPORT_PVRTC1=0"
+        "BASISD_SUPPORT_PVRTC2=0"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/tinyexr"
+        "${GODOT_SOURCE_DIR}/thirdparty/basis_universal"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/metal-cpp"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+    endif()
+
+endif()
+
 if(platform STREQUAL "web")
 godot_add_object_library(godot_module_basis_universal_web
     SOURCES

@@ -224,6 +224,112 @@ godot_add_object_library(godot_module_vorbis_linuxbsd_editor_src2
 
 endif()
 
+if(platform STREQUAL "macos")
+godot_add_object_library(godot_module_vorbis_macos
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/libvorbis/bitrate.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libvorbis/block.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libvorbis/codebook.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libvorbis/envelope.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libvorbis/floor0.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libvorbis/floor1.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libvorbis/info.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libvorbis/lookup.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libvorbis/lpc.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libvorbis/lsp.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libvorbis/mapping0.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libvorbis/mdct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libvorbis/psy.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libvorbis/registry.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libvorbis/res0.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libvorbis/sharedbook.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libvorbis/smallft.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libvorbis/synthesis.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libvorbis/vorbisfile.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libvorbis/window.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libogg"
+        "${GODOT_SOURCE_DIR}/thirdparty/libvorbis"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/metal-cpp"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_vorbis_macos_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/vorbis/audio_stream_ogg_vorbis.cpp
+        ${GODOT_SOURCE_DIR}/modules/vorbis/register_types.cpp
+        ${GODOT_SOURCE_DIR}/modules/vorbis/resource_importer_ogg_vorbis.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libogg"
+        "${GODOT_SOURCE_DIR}/thirdparty/libvorbis"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/metal-cpp"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+    if(editor_build)
+godot_add_object_library(godot_module_vorbis_macos_editor
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/libvorbis/analysis.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libvorbis/vorbisenc.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libogg"
+        "${GODOT_SOURCE_DIR}/thirdparty/libvorbis"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/metal-cpp"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_vorbis_macos_editor_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/vorbis/editor/audio_stream_ogg_vorbis_editor_plugin.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libogg"
+        "${GODOT_SOURCE_DIR}/thirdparty/libvorbis"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/metal-cpp"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+    endif()
+
+endif()
+
 if(platform STREQUAL "web")
 godot_add_object_library(godot_module_vorbis_web
     SOURCES

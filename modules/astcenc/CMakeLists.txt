@@ -134,6 +134,70 @@ godot_add_object_library(godot_module_astcenc_linuxbsd_src2
 
 endif()
 
+if(platform STREQUAL "macos")
+godot_add_object_library(godot_module_astcenc_macos
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/astcenc/astcenc_averages_and_directions.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/astcenc/astcenc_block_sizes.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/astcenc/astcenc_color_quantize.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/astcenc/astcenc_color_unquantize.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/astcenc/astcenc_compress_symbolic.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/astcenc/astcenc_compute_variance.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/astcenc/astcenc_decompress_symbolic.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/astcenc/astcenc_diagnostic_trace.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/astcenc/astcenc_entry.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/astcenc/astcenc_find_best_partitioning.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/astcenc/astcenc_ideal_endpoints_and_weights.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/astcenc/astcenc_image.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/astcenc/astcenc_integer_sequence.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/astcenc/astcenc_mathlib.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/astcenc/astcenc_mathlib_softfloat.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/astcenc/astcenc_partition_tables.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/astcenc/astcenc_percentile_tables.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/astcenc/astcenc_pick_best_endpoint_format.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/astcenc/astcenc_quantization.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/astcenc/astcenc_symbolic_physical.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/astcenc/astcenc_weight_align.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/astcenc/astcenc_weight_quant_xfer_tables.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "$<$<NOT:$<BOOL:${editor_build}>>:ASTCENC_DECOMPRESS_ONLY>"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/astcenc"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/metal-cpp"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_astcenc_macos_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/astcenc/image_compress_astcenc.cpp
+        ${GODOT_SOURCE_DIR}/modules/astcenc/register_types.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "$<$<NOT:$<BOOL:${editor_build}>>:ASTCENC_DECOMPRESS_ONLY>"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/astcenc"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/metal-cpp"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+endif()
+
 if(platform STREQUAL "web")
 godot_add_object_library(godot_module_astcenc_web
     SOURCES

@@ -181,6 +181,65 @@ set(GODOT_MODULES_linuxbsd
     zip
 )
 
+set(GODOT_MODULES_macos
+    astcenc
+    basis_universal
+    bcdec
+    betsy
+    bmp
+    camera
+    csg
+    cvtt
+    dds
+    enet
+    etcpak
+    fbx
+    freetype
+    gdscript
+    glslang
+    gltf
+    godot_physics_2d
+    godot_physics_3d
+    gridmap
+    hdr
+    interactive_music
+    jolt_physics
+    jpg
+    jsonrpc
+    ktx
+    lightmapper_rd
+    mbedtls
+    meshoptimizer
+    mobile_vr
+    mp3
+    msdfgen
+    multiplayer
+    navigation_2d
+    navigation_3d
+    noise
+    objectdb_profiler
+    ogg
+    openxr
+    raycast
+    svg
+    text_server_adv
+    texture_streaming
+    tga
+    theora
+    tilemap
+    tinyexr
+    upnp
+    vhacd
+    visual_shader
+    vorbis
+    webp
+    webrtc
+    websocket
+    webxr
+    xatlas_unwrap
+    zip
+)
+
 set(GODOT_MODULES_web
     astcenc
     basis_universal
@@ -304,6 +363,8 @@ if(platform STREQUAL "linuxbsd")
     set(GODOT_PLATFORM_MODULES ${GODOT_MODULES_linuxbsd})
 elseif(platform STREQUAL "android")
     set(GODOT_PLATFORM_MODULES ${GODOT_MODULES_android})
+elseif(platform STREQUAL "macos")
+    set(GODOT_PLATFORM_MODULES ${GODOT_MODULES_macos})
 elseif(platform STREQUAL "web")
     set(GODOT_PLATFORM_MODULES ${GODOT_MODULES_web})
 elseif(platform STREQUAL "windows")
@@ -335,6 +396,9 @@ endforeach()
 set(GODOT_ENABLED_MODULES)
 foreach(module IN LISTS GODOT_ALL_MODULES)
     if(NOT module IN_LIST GODOT_PLATFORM_MODULES)
+        set(module_${module}_enabled OFF CACHE BOOL "" FORCE)
+    endif()
+    if(NOT target STREQUAL "editor" AND module IN_LIST GODOT_EDITOR_ONLY_MODULES)
         set(module_${module}_enabled OFF CACHE BOOL "" FORCE)
     endif()
     if(module_${module}_enabled)

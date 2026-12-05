@@ -122,6 +122,64 @@ godot_add_object_library(godot_module_meshoptimizer_linuxbsd_src2
 
 endif()
 
+if(platform STREQUAL "macos")
+godot_add_object_library(godot_module_meshoptimizer_macos
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/meshoptimizer/allocator.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/meshoptimizer/clusterizer.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/meshoptimizer/indexanalyzer.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/meshoptimizer/indexcodec.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/meshoptimizer/indexgenerator.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/meshoptimizer/meshletcodec.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/meshoptimizer/meshletutils.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/meshoptimizer/opacitymap.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/meshoptimizer/overdrawoptimizer.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/meshoptimizer/partition.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/meshoptimizer/quantization.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/meshoptimizer/rasterizer.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/meshoptimizer/remesher.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/meshoptimizer/simplifier.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/meshoptimizer/spatialorder.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/meshoptimizer/stripifier.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/meshoptimizer/tangentspace.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/meshoptimizer/vcacheoptimizer.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/meshoptimizer/vertexcodec.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/meshoptimizer/vertexfilter.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/meshoptimizer/vfetchoptimizer.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/metal-cpp"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_meshoptimizer_macos_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/meshoptimizer/register_types.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/metal-cpp"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+endif()
+
 if(platform STREQUAL "web")
 godot_add_object_library(godot_module_meshoptimizer_web
     SOURCES

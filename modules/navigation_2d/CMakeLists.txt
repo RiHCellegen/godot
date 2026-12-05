@@ -163,6 +163,83 @@ godot_add_object_library(godot_module_navigation_2d_linuxbsd_editor
 
 endif()
 
+if(platform STREQUAL "macos")
+godot_add_object_library(godot_module_navigation_2d_macos
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/navigation_2d/nav_agent_2d.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_2d/nav_link_2d.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_2d/nav_map_2d.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_2d/nav_obstacle_2d.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_2d/nav_region_2d.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_2d/register_types.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_2d/triangle2.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_2d/2d/godot_navigation_server_2d.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_2d/2d/nav_map_builder_2d.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_2d/2d/nav_mesh_generator_2d.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_2d/2d/nav_mesh_queries_2d.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_2d/2d/nav_region_builder_2d.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/rvo2/rvo2_2d"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/metal-cpp"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+godot_add_object_library(godot_module_navigation_2d_macos_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/rvo2/rvo2_2d/Agent2d.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/rvo2/rvo2_2d/Obstacle2d.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/rvo2/rvo2_2d/KdTree2d.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/rvo2/rvo2_2d/RVOSimulator2d.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/rvo2/rvo2_2d"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/metal-cpp"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+    if(editor_build)
+godot_add_object_library(godot_module_navigation_2d_macos_editor
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/navigation_2d/editor/navigation_link_2d_editor_plugin.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_2d/editor/navigation_obstacle_2d_editor_plugin.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_2d/editor/navigation_region_2d_editor_plugin.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/rvo2/rvo2_2d"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/metal-cpp"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+    endif()
+
+endif()
+
 if(platform STREQUAL "web")
 godot_add_object_library(godot_module_navigation_2d_web
     SOURCES

@@ -389,6 +389,26 @@ godot_add_object_library(godot_editor_linuxbsd_editor
 
 endif()
 
+if(platform STREQUAL "macos")
+    if(editor_build)
+godot_add_object_library(godot_editor_macos_editor
+    SOURCES
+        ${GODOT_SOURCE_DIR}/editor/export/shader_baker/shader_baker_export_plugin.cpp
+        ${GODOT_SOURCE_DIR}/editor/shader/shader_baker/shader_baker_export_plugin_platform_metal.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+    endif()
+
+endif()
+
 if(platform STREQUAL "windows")
     if(editor_build)
 godot_add_object_library(godot_editor_windows_editor
