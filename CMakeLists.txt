@@ -4,7 +4,7 @@
 # for the repository; these files mirror its options and source lists.
 #
 #   cmake -S . -B build -G Ninja -Dplatform=linuxbsd -Dtarget=editor
-#   cmake --build build
+#   cmake/build.sh build
 
 cmake_minimum_required(VERSION 3.24)
 
@@ -111,6 +111,16 @@ if(c_compiler_launcher)
 endif()
 if(cpp_compiler_launcher)
     set(CMAKE_CXX_COMPILER_LAUNCHER "${cpp_compiler_launcher}")
+endif()
+
+# Compile gate for cmake/build.sh: holds new compiles back while physical RAM
+# is short. Inert unless GODOT_BUILD_STATE is set by that script.
+if(CMAKE_HOST_UNIX AND EXISTS "/proc/meminfo")
+    get_property(_rule_launcher GLOBAL PROPERTY RULE_LAUNCH_COMPILE)
+    if(NOT _rule_launcher)
+        set_property(GLOBAL PROPERTY RULE_LAUNCH_COMPILE
+            "${GODOT_SOURCE_DIR}/cmake/memgate.sh")
+    endif()
 endif()
 
 add_library(godot_common INTERFACE)

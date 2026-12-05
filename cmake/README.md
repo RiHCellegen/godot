@@ -35,7 +35,7 @@ web/Android template packaging, custom modules, and system-library variants
 
 ```sh
 cmake --preset linux-editor
-cmake --build --preset linux-editor --parallel
+cmake/build.sh linux-editor
 ./bin/godot.linuxbsd.editor.x86_64 --version
 ```
 
@@ -43,11 +43,29 @@ Without presets:
 
 ```sh
 cmake -S . -B build/linux-editor -G Ninja -Dplatform=linuxbsd -Dtarget=editor
-cmake --build build/linux-editor --parallel
+cmake/build.sh build/linux-editor
 ```
 
 `CMakePresets.json` also contains `linux-editor-dev` and `linux-editor-clang`.
 Generator and output naming follow SCons: `bin/godot.<platform>.<target>.<arch>`.
+
+## Parallelism and memory
+
+`cmake/build.sh` builds with one job less than the CPU count. On Linux it also:
+
+- runs the build in `systemd-run --user --scope` with `MemorySwapMax=0`, so the
+  build cannot allocate onto swap. When no systemd user manager is available
+  it prints a warning and builds without the swap cap.
+- puts `cmake/memgate.sh` in front of every compile (CMake
+  `RULE_LAUNCH_COMPILE`). The gate reserves 512 MiB per compile (4.5 GiB for the
+  large generated translation unit) plus a 512 MiB floor, against
+  `MemAvailable` plus the build's own cgroup usage, so concurrency drops when
+  RAM is short and climbs back when it frees. It wraps
+  `c_compiler_launcher`/`cpp_compiler_launcher`, so ccache/sccache still work.
+
+Extra arguments pass through to `cmake --build`, so
+`cmake/build.sh linux-editor -j 2` overrides the job count. Plain
+`cmake --build` runs no gate and applies no memory limit.
 
 ## Options
 
@@ -67,7 +85,7 @@ SCons-only options are accepted for compatibility but map to CMake facilities:
 | --- | --- |
 | `ninja=yes` | `-G Ninja` |
 | `compiledb=yes` | `-Dcompiledb=ON` (sets `CMAKE_EXPORT_COMPILE_COMMANDS`) |
-| `num_jobs=N` | `cmake --build --parallel N` |
+| `num_jobs=N` | `cmake/build.sh ... -j N` |
 | `verbose=yes` | `-Dverbose=ON` (`CMAKE_VERBOSE_MAKEFILE`) |
 | `cache_path=...` | `-Dc_compiler_launcher=ccache` / `sccache` |
 | `vsproj=yes` | Visual Studio generator |

@@ -17,7 +17,7 @@ does not. Use one build directory per configuration.
 
 ```sh
 cmake --preset linux-editor
-cmake --build --preset linux-editor --parallel
+cmake/build.sh linux-editor
 ```
 
 Output: `bin/godot.linuxbsd.editor.x86_64`
@@ -28,7 +28,7 @@ Developer build: dev-only code plus debug symbols, `-O0`.
 
 ```sh
 cmake --preset linux-editor-dev
-cmake --build --preset linux-editor-dev --parallel
+cmake/build.sh linux-editor-dev
 ```
 
 Output: `bin/godot.linuxbsd.editor.dev.x86_64`
@@ -38,7 +38,7 @@ Output: `bin/godot.linuxbsd.editor.dev.x86_64`
 ```sh
 cmake -S . -B build/linux-template-debug -G Ninja \
   -Dplatform=linuxbsd -Dtarget=template_debug
-cmake --build build/linux-template-debug --parallel
+cmake/build.sh build/linux-template-debug
 ```
 
 Output: `bin/godot.linuxbsd.template_debug.x86_64`
@@ -48,7 +48,7 @@ Output: `bin/godot.linuxbsd.template_debug.x86_64`
 ```sh
 cmake -S . -B build/linux-template-release -G Ninja \
   -Dplatform=linuxbsd -Dtarget=template_release
-cmake --build build/linux-template-release --parallel
+cmake/build.sh build/linux-template-release
 ```
 
 Output: `bin/godot.linuxbsd.template_release.x86_64`
@@ -68,6 +68,5 @@ Output: `bin/godot.linuxbsd.template_release.x86_64`
   directory already exists: generated files are written into the source tree
   and their content depends on the target. Never build two configurations at
   the same time.
-- Lower `--parallel N` if the link step runs out of memory.
+- `cmake/build.sh` uses one job less than the CPU count and throttles compiles to stay in RAM. Pass `-j N` (e.g. `cmake/build.sh linux-editor -j 2`) if the link step runs out of memory. Do not call `cmake --build ... --parallel` directly, or the gate and swap cap are skipped.
 - Builds write into `build/` and `bin/`; both are git-ignored.
-- Core count used in verification: `--parallel 8` on 8 cores / 11 GB RAM.

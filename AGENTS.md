@@ -11,7 +11,7 @@ AI agents must load the `godot-cmake-build` skill (`@godot-cmake-build`) before 
 ```sh
 # CMake (preferred)
 cmake --preset linux-editor
-cmake --build --preset linux-editor --parallel
+cmake/build.sh linux-editor
 
 # SCons (reference only)
 scons platform=linuxbsd target=editor dev_build=yes
@@ -21,13 +21,14 @@ scons platform=linuxbsd target=editor dev_build=yes
 - CMake options mirror SCons (`platform`, `target`, `dev_build`, `tests`, `scu_build`, ...). Presets: `linux-editor`, `linux-editor-dev`, `linux-editor-clang`.
 - `linux-editor-dev` does not enable tests. Add `-Dtests=ON` (or `-Ddev_mode=ON`) for a test-capable binary.
 - Linux CMake requirements: Ninja, Python >= 3.10, and `wayland-scanner` (`libwayland-bin`).
+- Always build through `cmake/build.sh` (one job less than the CPU count, memory-gated, swap disabled on Linux). Do not pass `--parallel` to `cmake --build` directly.
 - CMake supports LinuxBSD, Windows/MinGW, Web (Emscripten 6.x), Android (NDK 29), and macOS arm64. It does not support MSVC, iOS, visionOS, custom modules, or `builtin_*=OFF`; web/Android template packaging is incomplete. Do not assume SCons parity.
 
 ## Tests
 
 ```sh
 cmake --preset linux-editor -Dtests=ON
-cmake --build --preset linux-editor --parallel
+cmake/build.sh linux-editor
 ./bin/godot.linuxbsd.editor.x86_64 --headless --test --force-colors
 ./bin/godot.linuxbsd.editor.x86_64 --headless --test --test-case="*<name>*"
 ```
