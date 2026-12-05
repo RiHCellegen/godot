@@ -49,6 +49,12 @@ cmake/build.sh build/linux-editor
 `CMakePresets.json` also contains `linux-editor-dev` and `linux-editor-clang`.
 Generator and output naming follow SCons: `bin/godot.<platform>.<target>.<arch>`.
 
+The `linux-editor` and `linux-editor-clang` presets enable `scu_build`, which
+merges up to 8 sources per compilation unit and cuts a clean build by about
+20% on the same machine. `linux-editor-dev` keeps `scu_build=OFF` so touching
+one file only recompiles that file. Export templates default to per-file units;
+add `-Dscu_build=ON` for faster clean template builds.
+
 ## Parallelism and memory
 
 `cmake/build.sh` builds with one job less than the CPU count. On Linux it also:

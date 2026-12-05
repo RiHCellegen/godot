@@ -13,7 +13,8 @@
       "binaryDir": "${sourceDir}/build/linux-editor",
       "cacheVariables": {
         "platform": "linuxbsd",
-        "target": "editor"
+        "target": "editor",
+        "scu_build": "ON"
       }
     },
     {
@@ -23,7 +24,8 @@
       "binaryDir": "${sourceDir}/build/linux-editor-dev",
       "cacheVariables": {
         "dev_build": "ON",
-        "debug_symbols": "ON"
+        "debug_symbols": "ON",
+        "scu_build": "OFF"
       }
     },
     {

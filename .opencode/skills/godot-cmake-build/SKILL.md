@@ -69,4 +69,5 @@ Output: `bin/godot.linuxbsd.template_release.x86_64`
   and their content depends on the target. Never build two configurations at
   the same time.
 - `cmake/build.sh` uses one job less than the CPU count and throttles compiles to stay in RAM. Pass `-j N` (e.g. `cmake/build.sh linux-editor -j 2`) if the link step runs out of memory. Do not call `cmake --build ... --parallel` directly, or the gate and swap cap are skipped.
+- The `linux-editor` and `linux-editor-clang` presets use `scu_build=ON` for faster clean builds; `linux-editor-dev` and raw template builds stay per-file. Add `-Dscu_build=OFF` to a release configure if you need per-file incremental rebuilds.
 - Builds write into `build/` and `bin/`; both are git-ignored.
