@@ -223,7 +223,12 @@ function(godot_configure_compiler)
         list(APPEND compile_options -Wall)
         if(warnings STREQUAL "extra")
             list(APPEND compile_options -Wextra -Wwrite-strings -Wno-unused-parameter -Wshadow
-                -Wno-misleading-indentation -Wenum-conversion -Wctor-dtor-privacy -Wnon-virtual-dtor)
+                -Wno-misleading-indentation -Wenum-conversion)
+            # These are C++-only warnings; passing them to C files makes cc1
+            # warn about every C translation unit.
+            list(APPEND compile_options
+                "$<$<COMPILE_LANGUAGE:CXX,OBJCXX>:-Wctor-dtor-privacy>"
+                "$<$<COMPILE_LANGUAGE:CXX,OBJCXX>:-Wnon-virtual-dtor>")
         elseif(warnings STREQUAL "all")
             list(APPEND compile_options -Wshadow -Wno-misleading-indentation -Wenum-conversion)
         elseif(warnings STREQUAL "moderate")
