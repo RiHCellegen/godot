@@ -10,8 +10,14 @@ tests, `library_type` (static/shared), SCU, double precision, sanitizers, LTO,
 feature build profiles, separate debug symbols, and ccache/compiledb. All
 default modules and bundled thirdparty are built.
 
-Not implemented yet: the other platforms, custom modules, and system-library
-variants (`builtin_*=OFF`). Those are tracked as follow-up milestones.
+Implemented for **Windows** with MinGW-w64: editor and export templates,
+cross-compiling from Linux (`x86_64-w64-mingw32-*` is selected automatically)
+or building natively. Source lists are shared with the LinuxBSD build and
+select platform files with `if(platform STREQUAL ...)`.
+
+Not implemented yet: MSVC (and therefore the Windows CI runner), macOS, iOS,
+visionOS, Android, Web, custom modules, and system-library variants
+(`builtin_*=OFF`). Those are tracked as follow-up milestones.
 
 ## Configure and build
 

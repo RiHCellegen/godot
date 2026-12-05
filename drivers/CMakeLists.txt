@@ -7,43 +7,8 @@ godot_add_object_library(godot_drivers
         ${GODOT_SOURCE_DIR}/drivers/png/resource_saver_png.cpp
         ${GODOT_SOURCE_DIR}/drivers/register_driver_types.cpp
     DEFINES
-        "RD_ENABLED"
-        "MOBILE_RD_ENABLED"
-        "FORWARD_RD_ENABLED"
-        "SOWRAP_ENABLED"
-        "TOUCH_ENABLED"
-        "FONTCONFIG_ENABLED"
-        "ALSA_ENABLED"
-        "ALSAMIDI_ENABLED"
-        "PULSEAUDIO_ENABLED"
-        "_REENTRANT"
-        "DBUS_ENABLED"
-        "SPEECHD_ENABLED"
-        "XKB_ENABLED"
-        "UDEV_ENABLED"
-        "SDL_ENABLED"
-        "LINUXBSD_ENABLED"
-        "UNIX_ENABLED"
-        "_FILE_OFFSET_BITS=64"
-        "X11_ENABLED"
-        "LIBDECOR_ENABLED"
-        "WAYLAND_ENABLED"
-        "VULKAN_ENABLED"
-        "GLES3_ENABLED"
-        "CRASH_HANDLER_ENABLED"
-        "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
-        "MINIZIP_ENABLED"
-        "BROTLI_ENABLED"
-        "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
-        "USE_VOLK"
-        "VK_USE_PLATFORM_XLIB_KHR"
-        "VK_USE_PLATFORM_WAYLAND_KHR"
-        "VMA_EXTERNAL_MEMORY_WIN32=0"
-        "GLAD_ENABLED"
-        "EGL_ENABLED"
-        "GLAD_GLES2"
     INCLUDES
         "${GODOT_SOURCE_DIR}/thirdparty/libpng"
         "${GODOT_SOURCE_DIR}/thirdparty/glad"
@@ -54,11 +19,6 @@ godot_add_object_library(godot_drivers
         "${GODOT_SOURCE_DIR}/thirdparty/zlib"
         "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/libdecor-0"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/wayland"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers"
-        "${GODOT_SOURCE_DIR}/platform/linuxbsd"
-        "${GODOT_SOURCE_DIR}/."
 )
 
 godot_add_object_library(godot_drivers_src2
@@ -158,63 +118,10 @@ godot_add_object_library(godot_drivers_src2
         ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_hidapi_zuiki.c
         ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_hidapijoystick.c
         ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_report_descriptor.c
-        ${GODOT_SOURCE_DIR}/thirdparty/sdl/core/linux/SDL_dbus.c
-        ${GODOT_SOURCE_DIR}/thirdparty/sdl/core/linux/SDL_evdev.c
-        ${GODOT_SOURCE_DIR}/thirdparty/sdl/core/linux/SDL_evdev_capabilities.c
-        ${GODOT_SOURCE_DIR}/thirdparty/sdl/core/linux/SDL_evdev_kbd.c
-        ${GODOT_SOURCE_DIR}/thirdparty/sdl/core/linux/SDL_threadprio.c
-        ${GODOT_SOURCE_DIR}/thirdparty/sdl/core/linux/SDL_udev.c
-        ${GODOT_SOURCE_DIR}/thirdparty/sdl/core/unix/SDL_appid.c
-        ${GODOT_SOURCE_DIR}/thirdparty/sdl/core/unix/SDL_poll.c
-        ${GODOT_SOURCE_DIR}/thirdparty/sdl/haptic/linux/SDL_syshaptic.c
-        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/linux/SDL_sysjoystick.c
-        ${GODOT_SOURCE_DIR}/thirdparty/sdl/loadso/dlopen/SDL_sysloadso.c
-        ${GODOT_SOURCE_DIR}/thirdparty/sdl/thread/pthread/SDL_syscond.c
-        ${GODOT_SOURCE_DIR}/thirdparty/sdl/thread/pthread/SDL_sysmutex.c
-        ${GODOT_SOURCE_DIR}/thirdparty/sdl/thread/pthread/SDL_sysrwlock.c
-        ${GODOT_SOURCE_DIR}/thirdparty/sdl/thread/pthread/SDL_syssem.c
-        ${GODOT_SOURCE_DIR}/thirdparty/sdl/thread/pthread/SDL_systhread.c
-        ${GODOT_SOURCE_DIR}/thirdparty/sdl/thread/pthread/SDL_systls.c
-        ${GODOT_SOURCE_DIR}/thirdparty/sdl/timer/unix/SDL_systimer.c
     DEFINES
         "SDL_PLATFORM_PRIVATE"
-        "RD_ENABLED"
-        "MOBILE_RD_ENABLED"
-        "FORWARD_RD_ENABLED"
-        "SOWRAP_ENABLED"
-        "TOUCH_ENABLED"
-        "FONTCONFIG_ENABLED"
-        "ALSA_ENABLED"
-        "ALSAMIDI_ENABLED"
-        "PULSEAUDIO_ENABLED"
-        "_REENTRANT"
-        "DBUS_ENABLED"
-        "SPEECHD_ENABLED"
-        "XKB_ENABLED"
-        "UDEV_ENABLED"
-        "SDL_ENABLED"
-        "LINUXBSD_ENABLED"
-        "UNIX_ENABLED"
-        "_FILE_OFFSET_BITS=64"
-        "X11_ENABLED"
-        "LIBDECOR_ENABLED"
-        "WAYLAND_ENABLED"
-        "VULKAN_ENABLED"
-        "GLES3_ENABLED"
-        "CRASH_HANDLER_ENABLED"
-        "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
-        "MINIZIP_ENABLED"
-        "BROTLI_ENABLED"
-        "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
-        "USE_VOLK"
-        "VK_USE_PLATFORM_XLIB_KHR"
-        "VK_USE_PLATFORM_WAYLAND_KHR"
-        "VMA_EXTERNAL_MEMORY_WIN32=0"
-        "GLAD_ENABLED"
-        "EGL_ENABLED"
-        "GLAD_GLES2"
     INCLUDES
         "${GODOT_SOURCE_DIR}/thirdparty/sdl/core/linux"
         "${GODOT_SOURCE_DIR}/thirdparty/sdl"
@@ -229,11 +136,6 @@ godot_add_object_library(godot_drivers_src2
         "${GODOT_SOURCE_DIR}/thirdparty/zlib"
         "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/libdecor-0"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/wayland"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers"
-        "${GODOT_SOURCE_DIR}/platform/linuxbsd"
-        "${GODOT_SOURCE_DIR}/."
     WARNINGS OFF
 )
 
@@ -261,43 +163,8 @@ godot_add_object_library(godot_drivers_src3
         ${GODOT_SOURCE_DIR}/drivers/gles3/environment/gi.cpp
         ${GODOT_SOURCE_DIR}/drivers/egl/egl_manager.cpp
     DEFINES
-        "RD_ENABLED"
-        "MOBILE_RD_ENABLED"
-        "FORWARD_RD_ENABLED"
-        "SOWRAP_ENABLED"
-        "TOUCH_ENABLED"
-        "FONTCONFIG_ENABLED"
-        "ALSA_ENABLED"
-        "ALSAMIDI_ENABLED"
-        "PULSEAUDIO_ENABLED"
-        "_REENTRANT"
-        "DBUS_ENABLED"
-        "SPEECHD_ENABLED"
-        "XKB_ENABLED"
-        "UDEV_ENABLED"
-        "SDL_ENABLED"
-        "LINUXBSD_ENABLED"
-        "UNIX_ENABLED"
-        "_FILE_OFFSET_BITS=64"
-        "X11_ENABLED"
-        "LIBDECOR_ENABLED"
-        "WAYLAND_ENABLED"
-        "VULKAN_ENABLED"
-        "GLES3_ENABLED"
-        "CRASH_HANDLER_ENABLED"
-        "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
-        "MINIZIP_ENABLED"
-        "BROTLI_ENABLED"
-        "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
-        "USE_VOLK"
-        "VK_USE_PLATFORM_XLIB_KHR"
-        "VK_USE_PLATFORM_WAYLAND_KHR"
-        "VMA_EXTERNAL_MEMORY_WIN32=0"
-        "GLAD_ENABLED"
-        "EGL_ENABLED"
-        "GLAD_GLES2"
     INCLUDES
         "${GODOT_SOURCE_DIR}/thirdparty/glad"
         "${GODOT_SOURCE_DIR}/thirdparty/volk"
@@ -307,11 +174,6 @@ godot_add_object_library(godot_drivers_src3
         "${GODOT_SOURCE_DIR}/thirdparty/zlib"
         "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/libdecor-0"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/wayland"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers"
-        "${GODOT_SOURCE_DIR}/platform/linuxbsd"
-        "${GODOT_SOURCE_DIR}/."
 )
 
 godot_add_object_library(godot_drivers_src4
@@ -330,41 +192,11 @@ godot_add_object_library(godot_drivers_src4
         ${GODOT_SOURCE_DIR}/drivers/windows/ip_windows.cpp
         ${GODOT_SOURCE_DIR}/drivers/windows/net_socket_winsock.cpp
         ${GODOT_SOURCE_DIR}/drivers/windows/thread_windows.cpp
-        ${GODOT_SOURCE_DIR}/drivers/alsa/asound-so_wrap.c
         ${GODOT_SOURCE_DIR}/drivers/alsa/audio_driver_alsa.cpp
-        ${GODOT_SOURCE_DIR}/drivers/pulseaudio/pulse-so_wrap.c
         ${GODOT_SOURCE_DIR}/drivers/pulseaudio/audio_driver_pulseaudio.cpp
         ${GODOT_SOURCE_DIR}/drivers/alsamidi/midi_driver_alsamidi.cpp
         ${GODOT_SOURCE_DIR}/drivers/winmidi/midi_driver_winmidi.cpp
     DEFINES
-        "RD_ENABLED"
-        "MOBILE_RD_ENABLED"
-        "FORWARD_RD_ENABLED"
-        "SOWRAP_ENABLED"
-        "TOUCH_ENABLED"
-        "FONTCONFIG_ENABLED"
-        "ALSA_ENABLED"
-        "ALSAMIDI_ENABLED"
-        "PULSEAUDIO_ENABLED"
-        "_REENTRANT"
-        "DBUS_ENABLED"
-        "SPEECHD_ENABLED"
-        "XKB_ENABLED"
-        "UDEV_ENABLED"
-        "SDL_ENABLED"
-        "LINUXBSD_ENABLED"
-        "UNIX_ENABLED"
-        "_FILE_OFFSET_BITS=64"
-        "X11_ENABLED"
-        "LIBDECOR_ENABLED"
-        "WAYLAND_ENABLED"
-        "VULKAN_ENABLED"
-        "GLES3_ENABLED"
-        "CRASH_HANDLER_ENABLED"
-        "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
-        "MINIZIP_ENABLED"
-        "BROTLI_ENABLED"
-        "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
     INCLUDES
@@ -372,11 +204,6 @@ godot_add_object_library(godot_drivers_src4
         "${GODOT_SOURCE_DIR}/thirdparty/zlib"
         "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/libdecor-0"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/wayland"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers"
-        "${GODOT_SOURCE_DIR}/platform/linuxbsd"
-        "${GODOT_SOURCE_DIR}/."
 )
 
 godot_add_object_library(godot_drivers_src5
@@ -397,43 +224,8 @@ godot_add_object_library(godot_drivers_src5
         ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngwtran.c
         ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngwutil.c
     DEFINES
-        "RD_ENABLED"
-        "MOBILE_RD_ENABLED"
-        "FORWARD_RD_ENABLED"
-        "SOWRAP_ENABLED"
-        "TOUCH_ENABLED"
-        "FONTCONFIG_ENABLED"
-        "ALSA_ENABLED"
-        "ALSAMIDI_ENABLED"
-        "PULSEAUDIO_ENABLED"
-        "_REENTRANT"
-        "DBUS_ENABLED"
-        "SPEECHD_ENABLED"
-        "XKB_ENABLED"
-        "UDEV_ENABLED"
-        "SDL_ENABLED"
-        "LINUXBSD_ENABLED"
-        "UNIX_ENABLED"
-        "_FILE_OFFSET_BITS=64"
-        "X11_ENABLED"
-        "LIBDECOR_ENABLED"
-        "WAYLAND_ENABLED"
-        "VULKAN_ENABLED"
-        "GLES3_ENABLED"
-        "CRASH_HANDLER_ENABLED"
-        "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
-        "MINIZIP_ENABLED"
-        "BROTLI_ENABLED"
-        "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
-        "USE_VOLK"
-        "VK_USE_PLATFORM_XLIB_KHR"
-        "VK_USE_PLATFORM_WAYLAND_KHR"
-        "VMA_EXTERNAL_MEMORY_WIN32=0"
-        "GLAD_ENABLED"
-        "EGL_ENABLED"
-        "GLAD_GLES2"
     INCLUDES
         "${GODOT_SOURCE_DIR}/thirdparty/libpng"
         "${GODOT_SOURCE_DIR}/thirdparty/glad"
@@ -444,11 +236,6 @@ godot_add_object_library(godot_drivers_src5
         "${GODOT_SOURCE_DIR}/thirdparty/zlib"
         "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/libdecor-0"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/wayland"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers"
-        "${GODOT_SOURCE_DIR}/platform/linuxbsd"
-        "${GODOT_SOURCE_DIR}/."
     WARNINGS OFF
 )
 
@@ -459,40 +246,8 @@ godot_add_object_library(godot_drivers_src6
         ${GODOT_SOURCE_DIR}/drivers/vulkan/rendering_shader_container_vulkan.cpp
         ${GODOT_SOURCE_DIR}/drivers/vulkan/vulkan_hooks.cpp
     DEFINES
-        "RD_ENABLED"
-        "MOBILE_RD_ENABLED"
-        "FORWARD_RD_ENABLED"
-        "SOWRAP_ENABLED"
-        "TOUCH_ENABLED"
-        "FONTCONFIG_ENABLED"
-        "ALSA_ENABLED"
-        "ALSAMIDI_ENABLED"
-        "PULSEAUDIO_ENABLED"
-        "_REENTRANT"
-        "DBUS_ENABLED"
-        "SPEECHD_ENABLED"
-        "XKB_ENABLED"
-        "UDEV_ENABLED"
-        "SDL_ENABLED"
-        "LINUXBSD_ENABLED"
-        "UNIX_ENABLED"
-        "_FILE_OFFSET_BITS=64"
-        "X11_ENABLED"
-        "LIBDECOR_ENABLED"
-        "WAYLAND_ENABLED"
-        "VULKAN_ENABLED"
-        "GLES3_ENABLED"
-        "CRASH_HANDLER_ENABLED"
-        "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
-        "MINIZIP_ENABLED"
-        "BROTLI_ENABLED"
-        "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
-        "USE_VOLK"
-        "VK_USE_PLATFORM_XLIB_KHR"
-        "VK_USE_PLATFORM_WAYLAND_KHR"
-        "VMA_EXTERNAL_MEMORY_WIN32=0"
     INCLUDES
         "${GODOT_SOURCE_DIR}/thirdparty/volk"
         "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
@@ -501,55 +256,14 @@ godot_add_object_library(godot_drivers_src6
         "${GODOT_SOURCE_DIR}/thirdparty/zlib"
         "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/libdecor-0"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/wayland"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers"
-        "${GODOT_SOURCE_DIR}/platform/linuxbsd"
-        "${GODOT_SOURCE_DIR}/."
 )
 
 godot_add_object_library(godot_drivers_src7
     SOURCES
         ${GODOT_SOURCE_DIR}/thirdparty/glad/gl.c
-        ${GODOT_SOURCE_DIR}/thirdparty/glad/egl.c
     DEFINES
-        "RD_ENABLED"
-        "MOBILE_RD_ENABLED"
-        "FORWARD_RD_ENABLED"
-        "SOWRAP_ENABLED"
-        "TOUCH_ENABLED"
-        "FONTCONFIG_ENABLED"
-        "ALSA_ENABLED"
-        "ALSAMIDI_ENABLED"
-        "PULSEAUDIO_ENABLED"
-        "_REENTRANT"
-        "DBUS_ENABLED"
-        "SPEECHD_ENABLED"
-        "XKB_ENABLED"
-        "UDEV_ENABLED"
-        "SDL_ENABLED"
-        "LINUXBSD_ENABLED"
-        "UNIX_ENABLED"
-        "_FILE_OFFSET_BITS=64"
-        "X11_ENABLED"
-        "LIBDECOR_ENABLED"
-        "WAYLAND_ENABLED"
-        "VULKAN_ENABLED"
-        "GLES3_ENABLED"
-        "CRASH_HANDLER_ENABLED"
-        "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
-        "MINIZIP_ENABLED"
-        "BROTLI_ENABLED"
-        "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
-        "USE_VOLK"
-        "VK_USE_PLATFORM_XLIB_KHR"
-        "VK_USE_PLATFORM_WAYLAND_KHR"
-        "VMA_EXTERNAL_MEMORY_WIN32=0"
-        "GLAD_ENABLED"
-        "EGL_ENABLED"
-        "GLAD_GLES2"
     INCLUDES
         "${GODOT_SOURCE_DIR}/thirdparty/glad"
         "${GODOT_SOURCE_DIR}/thirdparty/volk"
@@ -559,11 +273,6 @@ godot_add_object_library(godot_drivers_src7
         "${GODOT_SOURCE_DIR}/thirdparty/zlib"
         "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/libdecor-0"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/wayland"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers"
-        "${GODOT_SOURCE_DIR}/platform/linuxbsd"
-        "${GODOT_SOURCE_DIR}/."
     WARNINGS OFF
 )
 
@@ -572,43 +281,8 @@ godot_add_object_library(godot_drivers_src8
         ${GODOT_SOURCE_DIR}/thirdparty/libpng/intel/intel_init.c
         ${GODOT_SOURCE_DIR}/thirdparty/libpng/intel/filter_sse2_intrinsics.c
     DEFINES
-        "RD_ENABLED"
-        "MOBILE_RD_ENABLED"
-        "FORWARD_RD_ENABLED"
-        "SOWRAP_ENABLED"
-        "TOUCH_ENABLED"
-        "FONTCONFIG_ENABLED"
-        "ALSA_ENABLED"
-        "ALSAMIDI_ENABLED"
-        "PULSEAUDIO_ENABLED"
-        "_REENTRANT"
-        "DBUS_ENABLED"
-        "SPEECHD_ENABLED"
-        "XKB_ENABLED"
-        "UDEV_ENABLED"
-        "SDL_ENABLED"
-        "LINUXBSD_ENABLED"
-        "UNIX_ENABLED"
-        "_FILE_OFFSET_BITS=64"
-        "X11_ENABLED"
-        "LIBDECOR_ENABLED"
-        "WAYLAND_ENABLED"
-        "VULKAN_ENABLED"
-        "GLES3_ENABLED"
-        "CRASH_HANDLER_ENABLED"
-        "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
-        "MINIZIP_ENABLED"
-        "BROTLI_ENABLED"
-        "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
-        "USE_VOLK"
-        "VK_USE_PLATFORM_XLIB_KHR"
-        "VK_USE_PLATFORM_WAYLAND_KHR"
-        "VMA_EXTERNAL_MEMORY_WIN32=0"
-        "GLAD_ENABLED"
-        "EGL_ENABLED"
-        "GLAD_GLES2"
         "PNG_INTEL_SSE"
     INCLUDES
         "${GODOT_SOURCE_DIR}/thirdparty/libpng"
@@ -620,11 +294,6 @@ godot_add_object_library(godot_drivers_src8
         "${GODOT_SOURCE_DIR}/thirdparty/zlib"
         "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/libdecor-0"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/wayland"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers"
-        "${GODOT_SOURCE_DIR}/platform/linuxbsd"
-        "${GODOT_SOURCE_DIR}/."
     WARNINGS OFF
 )
 
@@ -632,40 +301,8 @@ godot_add_object_library(godot_drivers_src9
     SOURCES
         ${GODOT_SOURCE_DIR}/thirdparty/volk/volk.c
     DEFINES
-        "RD_ENABLED"
-        "MOBILE_RD_ENABLED"
-        "FORWARD_RD_ENABLED"
-        "SOWRAP_ENABLED"
-        "TOUCH_ENABLED"
-        "FONTCONFIG_ENABLED"
-        "ALSA_ENABLED"
-        "ALSAMIDI_ENABLED"
-        "PULSEAUDIO_ENABLED"
-        "_REENTRANT"
-        "DBUS_ENABLED"
-        "SPEECHD_ENABLED"
-        "XKB_ENABLED"
-        "UDEV_ENABLED"
-        "SDL_ENABLED"
-        "LINUXBSD_ENABLED"
-        "UNIX_ENABLED"
-        "_FILE_OFFSET_BITS=64"
-        "X11_ENABLED"
-        "LIBDECOR_ENABLED"
-        "WAYLAND_ENABLED"
-        "VULKAN_ENABLED"
-        "GLES3_ENABLED"
-        "CRASH_HANDLER_ENABLED"
-        "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
-        "MINIZIP_ENABLED"
-        "BROTLI_ENABLED"
-        "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
-        "USE_VOLK"
-        "VK_USE_PLATFORM_XLIB_KHR"
-        "VK_USE_PLATFORM_WAYLAND_KHR"
-        "VMA_EXTERNAL_MEMORY_WIN32=0"
     INCLUDES
         "${GODOT_SOURCE_DIR}/thirdparty/volk"
         "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
@@ -674,11 +311,6 @@ godot_add_object_library(godot_drivers_src9
         "${GODOT_SOURCE_DIR}/thirdparty/zlib"
         "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/libdecor-0"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/wayland"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers"
-        "${GODOT_SOURCE_DIR}/platform/linuxbsd"
-        "${GODOT_SOURCE_DIR}/."
     WARNINGS OFF
 )
 
@@ -686,40 +318,8 @@ godot_add_object_library(godot_drivers_src10
     SOURCES
         ${GODOT_SOURCE_DIR}/thirdparty/vulkan/vk_mem_alloc.cpp
     DEFINES
-        "RD_ENABLED"
-        "MOBILE_RD_ENABLED"
-        "FORWARD_RD_ENABLED"
-        "SOWRAP_ENABLED"
-        "TOUCH_ENABLED"
-        "FONTCONFIG_ENABLED"
-        "ALSA_ENABLED"
-        "ALSAMIDI_ENABLED"
-        "PULSEAUDIO_ENABLED"
-        "_REENTRANT"
-        "DBUS_ENABLED"
-        "SPEECHD_ENABLED"
-        "XKB_ENABLED"
-        "UDEV_ENABLED"
-        "SDL_ENABLED"
-        "LINUXBSD_ENABLED"
-        "UNIX_ENABLED"
-        "_FILE_OFFSET_BITS=64"
-        "X11_ENABLED"
-        "LIBDECOR_ENABLED"
-        "WAYLAND_ENABLED"
-        "VULKAN_ENABLED"
-        "GLES3_ENABLED"
-        "CRASH_HANDLER_ENABLED"
-        "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
-        "MINIZIP_ENABLED"
-        "BROTLI_ENABLED"
-        "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
-        "USE_VOLK"
-        "VK_USE_PLATFORM_XLIB_KHR"
-        "VK_USE_PLATFORM_WAYLAND_KHR"
-        "VMA_EXTERNAL_MEMORY_WIN32=0"
         "VMA_STATIC_VULKAN_FUNCTIONS=1"
     INCLUDES
         "${GODOT_SOURCE_DIR}/thirdparty/volk"
@@ -729,11 +329,6 @@ godot_add_object_library(godot_drivers_src10
         "${GODOT_SOURCE_DIR}/thirdparty/zlib"
         "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/libdecor-0"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/wayland"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers"
-        "${GODOT_SOURCE_DIR}/platform/linuxbsd"
-        "${GODOT_SOURCE_DIR}/."
     WARNINGS OFF
 )
 
@@ -741,40 +336,8 @@ godot_add_object_library(godot_drivers_src11
     SOURCES
         ${GODOT_SOURCE_DIR}/thirdparty/re-spirv/re-spirv.cpp
     DEFINES
-        "RD_ENABLED"
-        "MOBILE_RD_ENABLED"
-        "FORWARD_RD_ENABLED"
-        "SOWRAP_ENABLED"
-        "TOUCH_ENABLED"
-        "FONTCONFIG_ENABLED"
-        "ALSA_ENABLED"
-        "ALSAMIDI_ENABLED"
-        "PULSEAUDIO_ENABLED"
-        "_REENTRANT"
-        "DBUS_ENABLED"
-        "SPEECHD_ENABLED"
-        "XKB_ENABLED"
-        "UDEV_ENABLED"
-        "SDL_ENABLED"
-        "LINUXBSD_ENABLED"
-        "UNIX_ENABLED"
-        "_FILE_OFFSET_BITS=64"
-        "X11_ENABLED"
-        "LIBDECOR_ENABLED"
-        "WAYLAND_ENABLED"
-        "VULKAN_ENABLED"
-        "GLES3_ENABLED"
-        "CRASH_HANDLER_ENABLED"
-        "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
-        "MINIZIP_ENABLED"
-        "BROTLI_ENABLED"
-        "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
-        "USE_VOLK"
-        "VK_USE_PLATFORM_XLIB_KHR"
-        "VK_USE_PLATFORM_WAYLAND_KHR"
-        "VMA_EXTERNAL_MEMORY_WIN32=0"
     INCLUDES
         "${GODOT_SOURCE_DIR}/thirdparty/spirv-headers/include"
         "${GODOT_SOURCE_DIR}/thirdparty/volk"
@@ -784,11 +347,6 @@ godot_add_object_library(godot_drivers_src11
         "${GODOT_SOURCE_DIR}/thirdparty/zlib"
         "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/libdecor-0"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/wayland"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers"
-        "${GODOT_SOURCE_DIR}/platform/linuxbsd"
-        "${GODOT_SOURCE_DIR}/."
     WARNINGS OFF
 )
 
@@ -797,43 +355,8 @@ godot_add_object_library(godot_drivers_src12
         ${GODOT_SOURCE_DIR}/drivers/sdl/joypad_sdl.cpp
     DEFINES
         "SDL_PLATFORM_PRIVATE"
-        "RD_ENABLED"
-        "MOBILE_RD_ENABLED"
-        "FORWARD_RD_ENABLED"
-        "SOWRAP_ENABLED"
-        "TOUCH_ENABLED"
-        "FONTCONFIG_ENABLED"
-        "ALSA_ENABLED"
-        "ALSAMIDI_ENABLED"
-        "PULSEAUDIO_ENABLED"
-        "_REENTRANT"
-        "DBUS_ENABLED"
-        "SPEECHD_ENABLED"
-        "XKB_ENABLED"
-        "UDEV_ENABLED"
-        "SDL_ENABLED"
-        "LINUXBSD_ENABLED"
-        "UNIX_ENABLED"
-        "_FILE_OFFSET_BITS=64"
-        "X11_ENABLED"
-        "LIBDECOR_ENABLED"
-        "WAYLAND_ENABLED"
-        "VULKAN_ENABLED"
-        "GLES3_ENABLED"
-        "CRASH_HANDLER_ENABLED"
-        "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
-        "MINIZIP_ENABLED"
-        "BROTLI_ENABLED"
-        "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
-        "USE_VOLK"
-        "VK_USE_PLATFORM_XLIB_KHR"
-        "VK_USE_PLATFORM_WAYLAND_KHR"
-        "VMA_EXTERNAL_MEMORY_WIN32=0"
-        "GLAD_ENABLED"
-        "EGL_ENABLED"
-        "GLAD_GLES2"
     INCLUDES
         "${GODOT_SOURCE_DIR}/thirdparty/sdl/core/linux"
         "${GODOT_SOURCE_DIR}/thirdparty/sdl"
@@ -848,10 +371,171 @@ godot_add_object_library(godot_drivers_src12
         "${GODOT_SOURCE_DIR}/thirdparty/zlib"
         "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/libdecor-0"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/wayland"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers"
-        "${GODOT_SOURCE_DIR}/platform/linuxbsd"
-        "${GODOT_SOURCE_DIR}/."
 )
+
+if(platform STREQUAL "linuxbsd")
+godot_add_object_library(godot_drivers_linuxbsd
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/core/linux/SDL_dbus.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/core/linux/SDL_evdev.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/core/linux/SDL_evdev_capabilities.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/core/linux/SDL_evdev_kbd.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/core/linux/SDL_threadprio.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/core/linux/SDL_udev.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/core/unix/SDL_appid.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/core/unix/SDL_poll.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/haptic/linux/SDL_syshaptic.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/linux/SDL_sysjoystick.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/loadso/dlopen/SDL_sysloadso.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/thread/pthread/SDL_syscond.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/thread/pthread/SDL_sysmutex.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/thread/pthread/SDL_sysrwlock.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/thread/pthread/SDL_syssem.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/thread/pthread/SDL_systhread.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/thread/pthread/SDL_systls.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/timer/unix/SDL_systimer.c
+    DEFINES
+        "SDL_PLATFORM_PRIVATE"
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/sdl/core/linux"
+        "${GODOT_SOURCE_DIR}/thirdparty/sdl"
+        "${GODOT_SOURCE_DIR}/thirdparty/sdl/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/sdl/include/build_config"
+        "${GODOT_SOURCE_DIR}/drivers/sdl"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_drivers_linuxbsd_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/drivers/alsa/asound-so_wrap.c
+        ${GODOT_SOURCE_DIR}/drivers/pulseaudio/pulse-so_wrap.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+godot_add_object_library(godot_drivers_linuxbsd_src3
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/glad/egl.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+endif()
+
+if(platform STREQUAL "windows")
+godot_add_object_library(godot_drivers_windows
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/core/windows/SDL_hid.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/core/windows/SDL_immdevice.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/core/windows/SDL_windows.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/core/windows/SDL_xinput.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/core/windows/pch.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/filesystem/SDL_filesystem.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/filesystem/windows/SDL_sysfilesystem.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/filesystem/windows/SDL_sysfsops.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/haptic/windows/SDL_dinputhaptic.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/haptic/windows/SDL_windowshaptic.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/windows/SDL_dinputjoystick.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/windows/SDL_rawinputjoystick.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/windows/SDL_windows_gaming_input.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/windows/SDL_windowsjoystick.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/windows/SDL_xinputjoystick.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/thread/generic/SDL_syscond.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/thread/generic/SDL_sysrwlock.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/sensor/windows/SDL_windowssensor.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/thread/windows/SDL_syscond_cv.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/thread/windows/SDL_sysmutex.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/thread/windows/SDL_sysrwlock_srw.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/thread/windows/SDL_syssem.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/thread/windows/SDL_systhread.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/thread/windows/SDL_systls.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/time/SDL_time.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/timer/windows/SDL_systimer.c
+    DEFINES
+        "SDL_PLATFORM_PRIVATE"
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/sdl"
+        "${GODOT_SOURCE_DIR}/thirdparty/sdl/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/sdl/include/build_config"
+        "${GODOT_SOURCE_DIR}/drivers/sdl"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_drivers_windows_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/libbacktrace/atomic.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libbacktrace/dwarf.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libbacktrace/fileline.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libbacktrace/posix.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libbacktrace/print.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libbacktrace/sort.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libbacktrace/state.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libbacktrace/backtrace.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libbacktrace/simple.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libbacktrace/pecoff.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libbacktrace/read.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libbacktrace/alloc.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libbacktrace"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_drivers_windows_src3
+    SOURCES
+        ${GODOT_SOURCE_DIR}/drivers/wasapi/audio_driver_wasapi.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+endif()
 

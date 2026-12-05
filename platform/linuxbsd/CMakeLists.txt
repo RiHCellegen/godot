@@ -84,46 +84,10 @@ else()
 endif()
 
 godot_link_object_libraries(godot)
-target_link_libraries(godot PRIVATE ${GODOT_PLATFORM_LINK_LIBS})
+target_link_libraries(godot PRIVATE godot_common ${GODOT_PLATFORM_LINK_LIBS})
 target_compile_definitions(godot PRIVATE
-    "RD_ENABLED"
-    "MOBILE_RD_ENABLED"
-    "FORWARD_RD_ENABLED"
-    "SOWRAP_ENABLED"
-    "TOUCH_ENABLED"
-    "FONTCONFIG_ENABLED"
-    "ALSA_ENABLED"
-    "ALSAMIDI_ENABLED"
-    "PULSEAUDIO_ENABLED"
-    "_REENTRANT"
-    "DBUS_ENABLED"
-    "SPEECHD_ENABLED"
-    "XKB_ENABLED"
-    "UDEV_ENABLED"
-    "SDL_ENABLED"
-    "LINUXBSD_ENABLED"
-    "UNIX_ENABLED"
-    "_FILE_OFFSET_BITS=64"
-    "X11_ENABLED"
-    "LIBDECOR_ENABLED"
-    "WAYLAND_ENABLED"
-    "VULKAN_ENABLED"
-    "GLES3_ENABLED"
-    "CRASH_HANDLER_ENABLED"
-    "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
-    "MINIZIP_ENABLED"
-    "BROTLI_ENABLED"
-    "THREADS_ENABLED"
     "CLIPPER2_ENABLED"
     "ZSTD_STATIC_LINKING_ONLY"
-    "USE_VOLK"
-    "VK_USE_PLATFORM_XLIB_KHR"
-    "VK_USE_PLATFORM_WAYLAND_KHR"
-    "VMA_EXTERNAL_MEMORY_WIN32=0"
-    "GLAD_ENABLED"
-    "EGL_ENABLED"
-    "GLAD_GLES2"
-    "GLAD_GLX_NO_X11"
 )
 target_include_directories(godot PRIVATE
     "${GODOT_SOURCE_DIR}/thirdparty/freetype/include"
@@ -136,11 +100,6 @@ target_include_directories(godot PRIVATE
     "${GODOT_SOURCE_DIR}/thirdparty/zlib"
     "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
     "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
-    "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/libdecor-0"
-    "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/wayland"
-    "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers"
-    "${GODOT_SOURCE_DIR}/platform/linuxbsd"
-    "${GODOT_SOURCE_DIR}/."
 )
 set_target_properties(godot PROPERTIES
     OUTPUT_NAME godot

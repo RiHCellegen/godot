@@ -1,46 +1,12 @@
 # Generated from modules/xatlas_unwrap/SCsub. Update this file when source lists change.
 
-godot_add_object_library(godot_module_xatlas_unwrap
+if(editor_build)
+godot_add_object_library(godot_module_xatlas_unwrap_editor
     SOURCES
         ${GODOT_SOURCE_DIR}/thirdparty/xatlas/xatlas.cpp
     DEFINES
-        "RD_ENABLED"
-        "MOBILE_RD_ENABLED"
-        "FORWARD_RD_ENABLED"
-        "SOWRAP_ENABLED"
-        "TOUCH_ENABLED"
-        "FONTCONFIG_ENABLED"
-        "ALSA_ENABLED"
-        "ALSAMIDI_ENABLED"
-        "PULSEAUDIO_ENABLED"
-        "_REENTRANT"
-        "DBUS_ENABLED"
-        "SPEECHD_ENABLED"
-        "XKB_ENABLED"
-        "UDEV_ENABLED"
-        "SDL_ENABLED"
-        "LINUXBSD_ENABLED"
-        "UNIX_ENABLED"
-        "_FILE_OFFSET_BITS=64"
-        "X11_ENABLED"
-        "LIBDECOR_ENABLED"
-        "WAYLAND_ENABLED"
-        "VULKAN_ENABLED"
-        "GLES3_ENABLED"
-        "CRASH_HANDLER_ENABLED"
-        "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
-        "MINIZIP_ENABLED"
-        "BROTLI_ENABLED"
-        "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
-        "USE_VOLK"
-        "VK_USE_PLATFORM_XLIB_KHR"
-        "VK_USE_PLATFORM_WAYLAND_KHR"
-        "VMA_EXTERNAL_MEMORY_WIN32=0"
-        "GLAD_ENABLED"
-        "EGL_ENABLED"
-        "GLAD_GLES2"
         "GODOT_MODULE"
     INCLUDES
         "${GODOT_SOURCE_DIR}/thirdparty/xatlas"
@@ -53,55 +19,15 @@ godot_add_object_library(godot_module_xatlas_unwrap
         "${GODOT_SOURCE_DIR}/thirdparty/zlib"
         "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/libdecor-0"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/wayland"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers"
-        "${GODOT_SOURCE_DIR}/platform/linuxbsd"
-        "${GODOT_SOURCE_DIR}/."
     WARNINGS OFF
 )
 
-godot_add_object_library(godot_module_xatlas_unwrap_src2
+godot_add_object_library(godot_module_xatlas_unwrap_editor_src2
     SOURCES
         ${GODOT_SOURCE_DIR}/modules/xatlas_unwrap/register_types.cpp
     DEFINES
-        "RD_ENABLED"
-        "MOBILE_RD_ENABLED"
-        "FORWARD_RD_ENABLED"
-        "SOWRAP_ENABLED"
-        "TOUCH_ENABLED"
-        "FONTCONFIG_ENABLED"
-        "ALSA_ENABLED"
-        "ALSAMIDI_ENABLED"
-        "PULSEAUDIO_ENABLED"
-        "_REENTRANT"
-        "DBUS_ENABLED"
-        "SPEECHD_ENABLED"
-        "XKB_ENABLED"
-        "UDEV_ENABLED"
-        "SDL_ENABLED"
-        "LINUXBSD_ENABLED"
-        "UNIX_ENABLED"
-        "_FILE_OFFSET_BITS=64"
-        "X11_ENABLED"
-        "LIBDECOR_ENABLED"
-        "WAYLAND_ENABLED"
-        "VULKAN_ENABLED"
-        "GLES3_ENABLED"
-        "CRASH_HANDLER_ENABLED"
-        "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
-        "MINIZIP_ENABLED"
-        "BROTLI_ENABLED"
-        "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
-        "USE_VOLK"
-        "VK_USE_PLATFORM_XLIB_KHR"
-        "VK_USE_PLATFORM_WAYLAND_KHR"
-        "VMA_EXTERNAL_MEMORY_WIN32=0"
-        "GLAD_ENABLED"
-        "EGL_ENABLED"
-        "GLAD_GLES2"
         "GODOT_MODULE"
     INCLUDES
         "${GODOT_SOURCE_DIR}/thirdparty/xatlas"
@@ -114,10 +40,7 @@ godot_add_object_library(godot_module_xatlas_unwrap_src2
         "${GODOT_SOURCE_DIR}/thirdparty/zlib"
         "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/libdecor-0"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/wayland"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers"
-        "${GODOT_SOURCE_DIR}/platform/linuxbsd"
-        "${GODOT_SOURCE_DIR}/."
 )
+
+endif()
 

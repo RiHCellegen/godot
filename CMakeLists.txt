@@ -44,6 +44,10 @@ include(GodotPlatform)
 
 project(godot VERSION 4.8 LANGUAGES C CXX ASM)
 
+if(platform STREQUAL "windows")
+    enable_language(RC)
+endif()
+
 include(GodotCompiler)
 include(GodotHelpers)
 include(GodotModules)

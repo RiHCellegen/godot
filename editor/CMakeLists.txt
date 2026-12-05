@@ -1,6 +1,7 @@
 # Generated from editor/SCsub. Update this file when source lists change.
 
-godot_add_object_library(godot_editor
+if(editor_build)
+godot_add_object_library(godot_editor_editor
     SOURCES
         ${GODOT_SOURCE_DIR}/platform/android/export/android_editor_gradle_runner.cpp
         ${GODOT_SOURCE_DIR}/platform/android/export/export.cpp
@@ -339,34 +340,6 @@ godot_add_object_library(godot_editor
         ${GODOT_SOURCE_DIR}/editor/version_control/editor_vcs_interface.cpp
         ${GODOT_SOURCE_DIR}/editor/version_control/version_control_editor_plugin.cpp
     DEFINES
-        "RD_ENABLED"
-        "MOBILE_RD_ENABLED"
-        "FORWARD_RD_ENABLED"
-        "SOWRAP_ENABLED"
-        "TOUCH_ENABLED"
-        "FONTCONFIG_ENABLED"
-        "ALSA_ENABLED"
-        "ALSAMIDI_ENABLED"
-        "PULSEAUDIO_ENABLED"
-        "_REENTRANT"
-        "DBUS_ENABLED"
-        "SPEECHD_ENABLED"
-        "XKB_ENABLED"
-        "UDEV_ENABLED"
-        "SDL_ENABLED"
-        "LINUXBSD_ENABLED"
-        "UNIX_ENABLED"
-        "_FILE_OFFSET_BITS=64"
-        "X11_ENABLED"
-        "LIBDECOR_ENABLED"
-        "WAYLAND_ENABLED"
-        "VULKAN_ENABLED"
-        "GLES3_ENABLED"
-        "CRASH_HANDLER_ENABLED"
-        "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
-        "MINIZIP_ENABLED"
-        "BROTLI_ENABLED"
-        "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
     INCLUDES
@@ -374,10 +347,7 @@ godot_add_object_library(godot_editor
         "${GODOT_SOURCE_DIR}/thirdparty/zlib"
         "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/libdecor-0"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/wayland"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers"
-        "${GODOT_SOURCE_DIR}/platform/linuxbsd"
-        "${GODOT_SOURCE_DIR}/."
 )
+
+endif()
 

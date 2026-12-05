@@ -41,45 +41,9 @@ godot_add_object_library(godot_module_glslang
         ${GODOT_SOURCE_DIR}/thirdparty/glslang/SPIRV/SpvBuilder.cpp
         ${GODOT_SOURCE_DIR}/thirdparty/glslang/SPIRV/SpvPostProcess.cpp
         ${GODOT_SOURCE_DIR}/thirdparty/glslang/SPIRV/SpvTools.cpp
-        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/OSDependent/Unix/ossource.cpp
     DEFINES
-        "RD_ENABLED"
-        "MOBILE_RD_ENABLED"
-        "FORWARD_RD_ENABLED"
-        "SOWRAP_ENABLED"
-        "TOUCH_ENABLED"
-        "FONTCONFIG_ENABLED"
-        "ALSA_ENABLED"
-        "ALSAMIDI_ENABLED"
-        "PULSEAUDIO_ENABLED"
-        "_REENTRANT"
-        "DBUS_ENABLED"
-        "SPEECHD_ENABLED"
-        "XKB_ENABLED"
-        "UDEV_ENABLED"
-        "SDL_ENABLED"
-        "LINUXBSD_ENABLED"
-        "UNIX_ENABLED"
-        "_FILE_OFFSET_BITS=64"
-        "X11_ENABLED"
-        "LIBDECOR_ENABLED"
-        "WAYLAND_ENABLED"
-        "VULKAN_ENABLED"
-        "GLES3_ENABLED"
-        "CRASH_HANDLER_ENABLED"
-        "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
-        "MINIZIP_ENABLED"
-        "BROTLI_ENABLED"
-        "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
-        "USE_VOLK"
-        "VK_USE_PLATFORM_XLIB_KHR"
-        "VK_USE_PLATFORM_WAYLAND_KHR"
-        "VMA_EXTERNAL_MEMORY_WIN32=0"
-        "GLAD_ENABLED"
-        "EGL_ENABLED"
-        "GLAD_GLES2"
         "GODOT_MODULE"
         "ENABLE_OPT=0"
     INCLUDES
@@ -95,11 +59,6 @@ godot_add_object_library(godot_module_glslang
         "${GODOT_SOURCE_DIR}/thirdparty/zlib"
         "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/libdecor-0"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/wayland"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers"
-        "${GODOT_SOURCE_DIR}/platform/linuxbsd"
-        "${GODOT_SOURCE_DIR}/."
     WARNINGS OFF
 )
 
@@ -107,43 +66,8 @@ godot_add_object_library(godot_module_glslang_src2
     SOURCES
         ${GODOT_SOURCE_DIR}/modules/glslang/register_types.cpp
     DEFINES
-        "RD_ENABLED"
-        "MOBILE_RD_ENABLED"
-        "FORWARD_RD_ENABLED"
-        "SOWRAP_ENABLED"
-        "TOUCH_ENABLED"
-        "FONTCONFIG_ENABLED"
-        "ALSA_ENABLED"
-        "ALSAMIDI_ENABLED"
-        "PULSEAUDIO_ENABLED"
-        "_REENTRANT"
-        "DBUS_ENABLED"
-        "SPEECHD_ENABLED"
-        "XKB_ENABLED"
-        "UDEV_ENABLED"
-        "SDL_ENABLED"
-        "LINUXBSD_ENABLED"
-        "UNIX_ENABLED"
-        "_FILE_OFFSET_BITS=64"
-        "X11_ENABLED"
-        "LIBDECOR_ENABLED"
-        "WAYLAND_ENABLED"
-        "VULKAN_ENABLED"
-        "GLES3_ENABLED"
-        "CRASH_HANDLER_ENABLED"
-        "_LIBCPP_REMOVE_TRANSITIVE_INCLUDES"
-        "MINIZIP_ENABLED"
-        "BROTLI_ENABLED"
-        "THREADS_ENABLED"
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
-        "USE_VOLK"
-        "VK_USE_PLATFORM_XLIB_KHR"
-        "VK_USE_PLATFORM_WAYLAND_KHR"
-        "VMA_EXTERNAL_MEMORY_WIN32=0"
-        "GLAD_ENABLED"
-        "EGL_ENABLED"
-        "GLAD_GLES2"
         "GODOT_MODULE"
         "ENABLE_OPT=0"
     INCLUDES
@@ -159,10 +83,59 @@ godot_add_object_library(godot_module_glslang_src2
         "${GODOT_SOURCE_DIR}/thirdparty/zlib"
         "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/libdecor-0"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers/wayland"
-        "${GODOT_SOURCE_DIR}/thirdparty/linuxbsd_headers"
-        "${GODOT_SOURCE_DIR}/platform/linuxbsd"
-        "${GODOT_SOURCE_DIR}/."
 )
+
+if(platform STREQUAL "linuxbsd")
+godot_add_object_library(godot_module_glslang_linuxbsd
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/OSDependent/Unix/ossource.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "ENABLE_OPT=0"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/spirv-headers/include/spirv/unified1"
+        "${GODOT_SOURCE_DIR}/thirdparty/glslang"
+        "${GODOT_SOURCE_DIR}/thirdparty"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+endif()
+
+if(platform STREQUAL "windows")
+godot_add_object_library(godot_module_glslang_windows
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/glslang/glslang/OSDependent/Windows/ossource.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "ENABLE_OPT=0"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/spirv-headers/include/spirv/unified1"
+        "${GODOT_SOURCE_DIR}/thirdparty/glslang"
+        "${GODOT_SOURCE_DIR}/thirdparty"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+endif()
 
