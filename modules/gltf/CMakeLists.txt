@@ -1,6 +1,7 @@
 # Generated from modules/gltf/SCsub. Update this file when source lists change.
 
-godot_add_object_library(godot_module_gltf
+if(platform STREQUAL "linuxbsd")
+godot_add_object_library(godot_module_gltf_linuxbsd
     SOURCES
         ${GODOT_SOURCE_DIR}/modules/gltf/gltf_document.cpp
         ${GODOT_SOURCE_DIR}/modules/gltf/gltf_state.cpp
@@ -42,8 +43,8 @@ godot_add_object_library(godot_module_gltf
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
 )
 
-if(editor_build)
-godot_add_object_library(godot_module_gltf_editor
+    if(editor_build)
+godot_add_object_library(godot_module_gltf_linuxbsd_editor
     SOURCES
         ${GODOT_SOURCE_DIR}/modules/gltf/editor/editor_import_blend_runner.cpp
         ${GODOT_SOURCE_DIR}/modules/gltf/editor/editor_scene_exporter_gltf_plugin.cpp
@@ -65,6 +66,142 @@ godot_add_object_library(godot_module_gltf_editor
         "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
 )
+
+    endif()
+
+endif()
+
+if(platform STREQUAL "web")
+godot_add_object_library(godot_module_gltf_web
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/gltf/gltf_document.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/gltf_state.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/register_types.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/skin_tool.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/structures/gltf_accessor.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/structures/gltf_animation.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/structures/gltf_buffer_view.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/structures/gltf_camera.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/structures/gltf_mesh.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/structures/gltf_node.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/structures/gltf_object_model_property.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/structures/gltf_skeleton.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/structures/gltf_skin.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/structures/gltf_texture.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/structures/gltf_texture_sampler.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/extensions/gltf_document_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/extensions/gltf_document_extension_convert_importer_mesh.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/extensions/gltf_document_extension_texture_ktx.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/extensions/gltf_document_extension_texture_webp.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/extensions/gltf_light.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/extensions/gltf_spec_gloss.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/extensions/physics/gltf_document_extension_physics.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/extensions/physics/gltf_physics_body.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/extensions/physics/gltf_physics_shape.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+    if(editor_build)
+godot_add_object_library(godot_module_gltf_web_editor
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/gltf/editor/editor_import_blend_runner.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/editor/editor_scene_exporter_gltf_plugin.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/editor/editor_scene_exporter_gltf_settings.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/editor/editor_scene_importer_blend.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/editor/editor_scene_importer_gltf.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+    endif()
+
+endif()
+
+if(platform STREQUAL "windows")
+godot_add_object_library(godot_module_gltf_windows
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/gltf/gltf_document.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/gltf_state.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/register_types.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/skin_tool.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/structures/gltf_accessor.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/structures/gltf_animation.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/structures/gltf_buffer_view.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/structures/gltf_camera.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/structures/gltf_mesh.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/structures/gltf_node.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/structures/gltf_object_model_property.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/structures/gltf_skeleton.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/structures/gltf_skin.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/structures/gltf_texture.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/structures/gltf_texture_sampler.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/extensions/gltf_document_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/extensions/gltf_document_extension_convert_importer_mesh.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/extensions/gltf_document_extension_texture_ktx.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/extensions/gltf_document_extension_texture_webp.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/extensions/gltf_light.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/extensions/gltf_spec_gloss.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/extensions/physics/gltf_document_extension_physics.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/extensions/physics/gltf_physics_body.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/extensions/physics/gltf_physics_shape.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+    if(editor_build)
+godot_add_object_library(godot_module_gltf_windows_editor
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/gltf/editor/editor_import_blend_runner.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/editor/editor_scene_exporter_gltf_plugin.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/editor/editor_scene_exporter_gltf_settings.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/editor/editor_scene_importer_blend.cpp
+        ${GODOT_SOURCE_DIR}/modules/gltf/editor/editor_scene_importer_gltf.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+    endif()
 
 endif()
 

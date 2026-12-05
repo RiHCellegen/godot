@@ -42,8 +42,11 @@ endif()
 
 include(GodotPlatform)
 
-project(godot VERSION 4.8 LANGUAGES C CXX ASM)
+project(godot VERSION 4.8 LANGUAGES C CXX)
 
+if(NOT platform STREQUAL "web")
+    enable_language(ASM)
+endif()
 if(platform STREQUAL "windows")
     enable_language(RC)
 endif()

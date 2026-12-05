@@ -1,6 +1,7 @@
 # Generated from modules/jpg/SCsub. Update this file when source lists change.
 
-godot_add_object_library(godot_module_jpg
+if(platform STREQUAL "linuxbsd")
+godot_add_object_library(godot_module_jpg_linuxbsd
     SOURCES
         ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jaricom.c
         ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcapimin.c
@@ -52,7 +53,7 @@ godot_add_object_library(godot_module_jpg
     WARNINGS OFF
 )
 
-godot_add_object_library(godot_module_jpg_src2
+godot_add_object_library(godot_module_jpg_linuxbsd_src2
     SOURCES
         ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcapistd.c
         ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jccoefct.c
@@ -97,7 +98,7 @@ godot_add_object_library(godot_module_jpg_src2
     WARNINGS OFF
 )
 
-godot_add_object_library(godot_module_jpg_src3
+godot_add_object_library(godot_module_jpg_linuxbsd_src3
     SOURCES
         ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcapistd.c
         ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jccoefct.c
@@ -142,7 +143,7 @@ godot_add_object_library(godot_module_jpg_src3
     WARNINGS OFF
 )
 
-godot_add_object_library(godot_module_jpg_src4
+godot_add_object_library(godot_module_jpg_linuxbsd_src4
     SOURCES
         ${GODOT_SOURCE_DIR}/modules/jpg/image_loader_libjpeg_turbo.cpp
         ${GODOT_SOURCE_DIR}/modules/jpg/movie_writer_mjpeg.cpp
@@ -163,4 +164,324 @@ godot_add_object_library(godot_module_jpg_src4
         "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
 )
+
+endif()
+
+if(platform STREQUAL "web")
+godot_add_object_library(godot_module_jpg_web
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jaricom.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcapimin.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcarith.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jchuff.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcicc.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcinit.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcmarker.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcmaster.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcomapi.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcparam.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcphuff.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jctrans.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdapimin.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdarith.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdatadst.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdatadst-tj.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdatasrc.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdatasrc-tj.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdhuff.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdicc.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdinput.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdmarker.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdmaster.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdphuff.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdtrans.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jerror.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jfdctflt.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jmemmgr.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jmemnobs.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jpeg_nbits.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/transupp.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/turbojpeg.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_jpg_web_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcapistd.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jccoefct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jccolor.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcdctmgr.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcmainct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcprepct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcsample.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdcoefct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdcolor.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdapistd.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jddctmgr.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdmainct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdmerge.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdpostct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdsample.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jfdctfst.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jfdctint.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jidctflt.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jidctfst.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jidctint.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jidctred.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jutils.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jquant1.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jquant2.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "BITS_IN_JSAMPLE=8"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_jpg_web_src3
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcapistd.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jccoefct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jccolor.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcdctmgr.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcmainct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcprepct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcsample.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdcoefct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdcolor.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdapistd.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jddctmgr.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdmainct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdmerge.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdpostct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdsample.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jfdctfst.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jfdctint.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jidctflt.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jidctfst.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jidctint.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jidctred.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jutils.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jquant1.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jquant2.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "BITS_IN_JSAMPLE=12"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_jpg_web_src4
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/jpg/image_loader_libjpeg_turbo.cpp
+        ${GODOT_SOURCE_DIR}/modules/jpg/movie_writer_mjpeg.cpp
+        ${GODOT_SOURCE_DIR}/modules/jpg/register_types.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+endif()
+
+if(platform STREQUAL "windows")
+godot_add_object_library(godot_module_jpg_windows
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jaricom.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcapimin.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcarith.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jchuff.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcicc.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcinit.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcmarker.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcmaster.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcomapi.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcparam.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcphuff.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jctrans.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdapimin.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdarith.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdatadst.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdatadst-tj.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdatasrc.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdatasrc-tj.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdhuff.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdicc.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdinput.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdmarker.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdmaster.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdphuff.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdtrans.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jerror.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jfdctflt.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jmemmgr.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jmemnobs.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jpeg_nbits.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/transupp.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/turbojpeg.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_jpg_windows_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcapistd.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jccoefct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jccolor.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcdctmgr.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcmainct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcprepct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcsample.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdcoefct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdcolor.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdapistd.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jddctmgr.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdmainct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdmerge.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdpostct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdsample.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jfdctfst.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jfdctint.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jidctflt.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jidctfst.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jidctint.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jidctred.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jutils.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jquant1.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jquant2.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "BITS_IN_JSAMPLE=8"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_jpg_windows_src3
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcapistd.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jccoefct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jccolor.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcdctmgr.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcmainct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcprepct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jcsample.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdcoefct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdcolor.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdapistd.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jddctmgr.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdmainct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdmerge.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdpostct.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jdsample.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jfdctfst.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jfdctint.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jidctflt.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jidctfst.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jidctint.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jidctred.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jutils.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jquant1.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src/jquant2.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "BITS_IN_JSAMPLE=12"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_jpg_windows_src4
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/jpg/image_loader_libjpeg_turbo.cpp
+        ${GODOT_SOURCE_DIR}/modules/jpg/movie_writer_mjpeg.cpp
+        ${GODOT_SOURCE_DIR}/modules/jpg/register_types.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libjpeg-turbo/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+endif()
 

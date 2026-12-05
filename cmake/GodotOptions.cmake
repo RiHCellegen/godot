@@ -135,6 +135,18 @@ godot_option_string(rcflags "" "Custom Windows resource compiler flags")
 godot_option_string(c_compiler_launcher "" "C compiler launcher (e.g. ccache)")
 godot_option_string(cpp_compiler_launcher "" "C++ compiler launcher (e.g. ccache)")
 
+# Web platform options.
+godot_option_string(initial_memory 32 "Initial WASM memory (MiB)")
+godot_option_string(stack_size 5120 "WASM stack size (KiB)")
+godot_option_string(default_pthread_stack_size 2048 "WASM pthread default stack size (KiB)")
+godot_option_enum(use_assertions auto "auto;no;yes;extra" "Emscripten runtime assertions")
+godot_option_bool(use_safe_heap OFF "Use the Emscripten SAFE_HEAP sanitizer")
+godot_option_bool(javascript_eval ON "Enable the JavaScript eval interface")
+godot_option_bool(dlink_enabled OFF "Enable WebAssembly dynamic linking")
+godot_option_bool(use_closure_compiler OFF "Use the Closure compiler")
+godot_option_bool(proxy_to_pthread OFF "Run the main application in a worker thread")
+godot_option_bool(wasm_simd ON "Use WebAssembly SIMD")
+
 # Windows platform options.
 godot_option_string(mingw_prefix "" "MinGW prefix")
 godot_option_enum(windows_subsystem gui "gui;console" "Windows subsystem")

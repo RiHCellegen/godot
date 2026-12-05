@@ -95,7 +95,6 @@ godot_add_object_library(godot_editor_editor
         ${GODOT_SOURCE_DIR}/editor/export/plugin_config_apple_embedded.cpp
         ${GODOT_SOURCE_DIR}/editor/export/project_export.cpp
         ${GODOT_SOURCE_DIR}/editor/export/project_zip_packer.cpp
-        ${GODOT_SOURCE_DIR}/editor/export/shader_baker/shader_baker_export_plugin.cpp
         ${GODOT_SOURCE_DIR}/editor/file_system/dependency_editor.cpp
         ${GODOT_SOURCE_DIR}/editor/file_system/editor_file_system.cpp
         ${GODOT_SOURCE_DIR}/editor/file_system/editor_paths.cpp
@@ -320,7 +319,6 @@ godot_add_object_library(godot_editor_editor
         ${GODOT_SOURCE_DIR}/editor/shader/shader_globals_editor.cpp
         ${GODOT_SOURCE_DIR}/editor/shader/shader_text_editor.cpp
         ${GODOT_SOURCE_DIR}/editor/shader/text_shader_language_plugin.cpp
-        ${GODOT_SOURCE_DIR}/editor/shader/shader_baker/shader_baker_export_plugin_platform_vulkan.cpp
         ${GODOT_SOURCE_DIR}/editor/themes/editor_color_map.cpp
         ${GODOT_SOURCE_DIR}/editor/themes/editor_fonts.cpp
         ${GODOT_SOURCE_DIR}/editor/themes/editor_icons.cpp
@@ -348,6 +346,46 @@ godot_add_object_library(godot_editor_editor
         "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
 )
+
+endif()
+
+if(platform STREQUAL "linuxbsd")
+    if(editor_build)
+godot_add_object_library(godot_editor_linuxbsd_editor
+    SOURCES
+        ${GODOT_SOURCE_DIR}/editor/export/shader_baker/shader_baker_export_plugin.cpp
+        ${GODOT_SOURCE_DIR}/editor/shader/shader_baker/shader_baker_export_plugin_platform_vulkan.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+    endif()
+
+endif()
+
+if(platform STREQUAL "windows")
+    if(editor_build)
+godot_add_object_library(godot_editor_windows_editor
+    SOURCES
+        ${GODOT_SOURCE_DIR}/editor/export/shader_baker/shader_baker_export_plugin.cpp
+        ${GODOT_SOURCE_DIR}/editor/shader/shader_baker/shader_baker_export_plugin_platform_vulkan.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+    endif()
 
 endif()
 

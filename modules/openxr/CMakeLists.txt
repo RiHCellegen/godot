@@ -1,6 +1,7 @@
 # Generated from modules/openxr/SCsub. Update this file when source lists change.
 
-godot_add_object_library(godot_module_openxr
+if(platform STREQUAL "linuxbsd")
+godot_add_object_library(godot_module_openxr_linuxbsd
     SOURCES
         ${GODOT_SOURCE_DIR}/modules/openxr/openxr_api.cpp
         ${GODOT_SOURCE_DIR}/modules/openxr/openxr_api_extension.cpp
@@ -87,7 +88,7 @@ godot_add_object_library(godot_module_openxr
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
 )
 
-godot_add_object_library(godot_module_openxr_src2
+godot_add_object_library(godot_module_openxr_linuxbsd_src2
     SOURCES
         ${GODOT_SOURCE_DIR}/thirdparty/openxr/src/xr_generated_dispatch_table_core.c
         ${GODOT_SOURCE_DIR}/thirdparty/openxr/src/common/filesystem_utils.cpp
@@ -130,8 +131,8 @@ godot_add_object_library(godot_module_openxr_src2
     WARNINGS OFF
 )
 
-if(editor_build)
-godot_add_object_library(godot_module_openxr_editor
+    if(editor_build)
+godot_add_object_library(godot_module_openxr_linuxbsd_editor
     SOURCES
         ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_action_editor.cpp
         ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_action_map_editor.cpp
@@ -163,6 +164,177 @@ godot_add_object_library(godot_module_openxr_editor
         "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
 )
+
+    endif()
+
+endif()
+
+if(platform STREQUAL "windows")
+godot_add_object_library(godot_module_openxr_windows
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/openxr/openxr_api.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/openxr_api_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/openxr_interface.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/openxr_structure.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/openxr_util.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/register_types.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/action_map/openxr_action.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/action_map/openxr_action_map.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/action_map/openxr_action_set.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/action_map/openxr_binding_modifier.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/action_map/openxr_haptic_feedback.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/action_map/openxr_interaction_profile.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/action_map/openxr_interaction_profile_metadata.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_android_thread_settings_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_composition_layer_depth_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_composition_layer_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_debug_utils_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_dpad_binding_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_extension_wrapper.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_eye_gaze_interaction.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_fb_display_refresh_rate_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_fb_foveation_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_fb_update_swapchain_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_foveated_inset_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_frame_synthesis_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_future_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_hand_interaction_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_hand_tracking_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_htc_controller_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_htc_vive_tracker_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_huawei_controller_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_khr_generic_controller_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_local_floor_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_meta_controller_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_ml2_controller_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_mxink_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_palm_pose_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_performance_settings_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_pico_controller_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_render_model_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_user_presence_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_valve_analog_threshold_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_valve_controller_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_visibility_mask_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/openxr_wmr_controller_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/spatial_container/openxr_spatial_container_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/spatial_container/openxr_spatial_container_self_rendering_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/spatial_container/openxr_spatial_container_state.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/spatial_entities/openxr_spatial_anchor.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/spatial_entities/openxr_spatial_entities.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/spatial_entities/openxr_spatial_entity_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/spatial_entities/openxr_spatial_marker_tracking.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/spatial_entities/openxr_spatial_plane_tracking.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/platform/openxr_vulkan_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/extensions/platform/openxr_opengl_extension.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/scene/openxr_composition_layer.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/scene/openxr_composition_layer_cylinder.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/scene/openxr_composition_layer_equirect.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/scene/openxr_composition_layer_quad.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/scene/openxr_foveated_inset_viewport.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/scene/openxr_hand.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/scene/openxr_render_model.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/scene/openxr_render_model_manager.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/scene/openxr_visibility_mask.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/openxr"
+        "${GODOT_SOURCE_DIR}/thirdparty/openxr/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/openxr/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/openxr/src/common"
+        "${GODOT_SOURCE_DIR}/thirdparty/openxr/src/external/jsoncpp/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+godot_add_object_library(godot_module_openxr_windows_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/openxr/src/xr_generated_dispatch_table_core.c
+        ${GODOT_SOURCE_DIR}/thirdparty/openxr/src/common/filesystem_utils.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/openxr/src/common/object_info.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/openxr/src/loader/api_layer_interface.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/openxr/src/loader/loader_core.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/openxr/src/loader/loader_init_data.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/openxr/src/loader/loader_instance.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/openxr/src/loader/loader_logger_recorders.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/openxr/src/loader/loader_logger.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/openxr/src/loader/loader_properties.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/openxr/src/loader/manifest_file.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/openxr/src/loader/runtime_interface.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/openxr/src/external/jsoncpp/src/lib_json/json_reader.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/openxr/src/external/jsoncpp/src/lib_json/json_value.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/openxr/src/external/jsoncpp/src/lib_json/json_writer.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "DISABLE_STD_FILESYSTEM"
+        "XRLOADER_DISABLE_EXCEPTION_HANDLING"
+        "JSON_USE_EXCEPTION=0"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/openxr"
+        "${GODOT_SOURCE_DIR}/thirdparty/openxr/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/openxr/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/openxr/src/common"
+        "${GODOT_SOURCE_DIR}/thirdparty/openxr/src/external/jsoncpp/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/openxr/src/loader"
+    WARNINGS OFF
+)
+
+    if(editor_build)
+godot_add_object_library(godot_module_openxr_windows_editor
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_action_editor.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_action_map_editor.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_action_set_editor.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_binding_modifier_editor.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_binding_modifiers_dialog.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_editor_plugin.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_interaction_profile_editor.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_select_action_dialog.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_select_interaction_profile_dialog.cpp
+        ${GODOT_SOURCE_DIR}/modules/openxr/editor/openxr_select_runtime.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/openxr"
+        "${GODOT_SOURCE_DIR}/thirdparty/openxr/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/openxr/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/openxr/src/common"
+        "${GODOT_SOURCE_DIR}/thirdparty/openxr/src/external/jsoncpp/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+    endif()
 
 endif()
 

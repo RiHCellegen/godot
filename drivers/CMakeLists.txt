@@ -2,26 +2,36 @@
 
 godot_add_object_library(godot_drivers
     SOURCES
-        ${GODOT_SOURCE_DIR}/drivers/png/image_loader_png.cpp
-        ${GODOT_SOURCE_DIR}/drivers/png/png_driver_common.cpp
-        ${GODOT_SOURCE_DIR}/drivers/png/resource_saver_png.cpp
-        ${GODOT_SOURCE_DIR}/drivers/register_driver_types.cpp
+        ${GODOT_SOURCE_DIR}/drivers/unix/dir_access_unix.cpp
+        ${GODOT_SOURCE_DIR}/drivers/unix/file_access_unix.cpp
+        ${GODOT_SOURCE_DIR}/drivers/unix/file_access_unix_pipe.cpp
+        ${GODOT_SOURCE_DIR}/drivers/unix/ip_unix.cpp
+        ${GODOT_SOURCE_DIR}/drivers/unix/net_socket_unix.cpp
+        ${GODOT_SOURCE_DIR}/drivers/unix/os_unix.cpp
+        ${GODOT_SOURCE_DIR}/drivers/unix/syslog_logger.cpp
+        ${GODOT_SOURCE_DIR}/drivers/unix/thread_posix.cpp
+        ${GODOT_SOURCE_DIR}/drivers/windows/dir_access_windows.cpp
+        ${GODOT_SOURCE_DIR}/drivers/windows/file_access_windows.cpp
+        ${GODOT_SOURCE_DIR}/drivers/windows/file_access_windows_pipe.cpp
+        ${GODOT_SOURCE_DIR}/drivers/windows/ip_windows.cpp
+        ${GODOT_SOURCE_DIR}/drivers/windows/net_socket_winsock.cpp
+        ${GODOT_SOURCE_DIR}/drivers/windows/thread_windows.cpp
+        ${GODOT_SOURCE_DIR}/drivers/alsa/audio_driver_alsa.cpp
+        ${GODOT_SOURCE_DIR}/drivers/pulseaudio/audio_driver_pulseaudio.cpp
+        ${GODOT_SOURCE_DIR}/drivers/alsamidi/midi_driver_alsamidi.cpp
+        ${GODOT_SOURCE_DIR}/drivers/winmidi/midi_driver_winmidi.cpp
     DEFINES
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
     INCLUDES
-        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
-        "${GODOT_SOURCE_DIR}/thirdparty/glad"
-        "${GODOT_SOURCE_DIR}/thirdparty/volk"
-        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
-        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
         "${GODOT_SOURCE_DIR}/thirdparty/zstd"
         "${GODOT_SOURCE_DIR}/thirdparty/zlib"
         "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
 )
 
-godot_add_object_library(godot_drivers_src2
+if(platform STREQUAL "linuxbsd")
+godot_add_object_library(godot_drivers_linuxbsd
     SOURCES
         ${GODOT_SOURCE_DIR}/thirdparty/sdl/SDL.c
         ${GODOT_SOURCE_DIR}/thirdparty/sdl/SDL_assert.c
@@ -118,264 +128,6 @@ godot_add_object_library(godot_drivers_src2
         ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_hidapi_zuiki.c
         ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_hidapijoystick.c
         ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_report_descriptor.c
-    DEFINES
-        "SDL_PLATFORM_PRIVATE"
-        "CLIPPER2_ENABLED"
-        "ZSTD_STATIC_LINKING_ONLY"
-    INCLUDES
-        "${GODOT_SOURCE_DIR}/thirdparty/sdl/core/linux"
-        "${GODOT_SOURCE_DIR}/thirdparty/sdl"
-        "${GODOT_SOURCE_DIR}/thirdparty/sdl/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/sdl/include/build_config"
-        "${GODOT_SOURCE_DIR}/drivers/sdl"
-        "${GODOT_SOURCE_DIR}/thirdparty/glad"
-        "${GODOT_SOURCE_DIR}/thirdparty/volk"
-        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
-        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
-        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
-        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
-    WARNINGS OFF
-)
-
-godot_add_object_library(godot_drivers_src3
-    SOURCES
-        ${GODOT_SOURCE_DIR}/drivers/gles3/rasterizer_canvas_gles3.cpp
-        ${GODOT_SOURCE_DIR}/drivers/gles3/rasterizer_gles3.cpp
-        ${GODOT_SOURCE_DIR}/drivers/gles3/rasterizer_scene_gles3.cpp
-        ${GODOT_SOURCE_DIR}/drivers/gles3/rasterizer_util_gles3.cpp
-        ${GODOT_SOURCE_DIR}/drivers/gles3/shader_gles3.cpp
-        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/config.cpp
-        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/light_storage.cpp
-        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/material_storage.cpp
-        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/mesh_storage.cpp
-        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/particles_storage.cpp
-        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/render_scene_buffers_gles3.cpp
-        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/texture_storage.cpp
-        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/utilities.cpp
-        ${GODOT_SOURCE_DIR}/drivers/gles3/effects/copy_effects.cpp
-        ${GODOT_SOURCE_DIR}/drivers/gles3/effects/cubemap_filter.cpp
-        ${GODOT_SOURCE_DIR}/drivers/gles3/effects/feed_effects.cpp
-        ${GODOT_SOURCE_DIR}/drivers/gles3/effects/glow.cpp
-        ${GODOT_SOURCE_DIR}/drivers/gles3/effects/post_effects.cpp
-        ${GODOT_SOURCE_DIR}/drivers/gles3/environment/fog.cpp
-        ${GODOT_SOURCE_DIR}/drivers/gles3/environment/gi.cpp
-        ${GODOT_SOURCE_DIR}/drivers/egl/egl_manager.cpp
-    DEFINES
-        "CLIPPER2_ENABLED"
-        "ZSTD_STATIC_LINKING_ONLY"
-    INCLUDES
-        "${GODOT_SOURCE_DIR}/thirdparty/glad"
-        "${GODOT_SOURCE_DIR}/thirdparty/volk"
-        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
-        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
-        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
-        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
-)
-
-godot_add_object_library(godot_drivers_src4
-    SOURCES
-        ${GODOT_SOURCE_DIR}/drivers/unix/dir_access_unix.cpp
-        ${GODOT_SOURCE_DIR}/drivers/unix/file_access_unix.cpp
-        ${GODOT_SOURCE_DIR}/drivers/unix/file_access_unix_pipe.cpp
-        ${GODOT_SOURCE_DIR}/drivers/unix/ip_unix.cpp
-        ${GODOT_SOURCE_DIR}/drivers/unix/net_socket_unix.cpp
-        ${GODOT_SOURCE_DIR}/drivers/unix/os_unix.cpp
-        ${GODOT_SOURCE_DIR}/drivers/unix/syslog_logger.cpp
-        ${GODOT_SOURCE_DIR}/drivers/unix/thread_posix.cpp
-        ${GODOT_SOURCE_DIR}/drivers/windows/dir_access_windows.cpp
-        ${GODOT_SOURCE_DIR}/drivers/windows/file_access_windows.cpp
-        ${GODOT_SOURCE_DIR}/drivers/windows/file_access_windows_pipe.cpp
-        ${GODOT_SOURCE_DIR}/drivers/windows/ip_windows.cpp
-        ${GODOT_SOURCE_DIR}/drivers/windows/net_socket_winsock.cpp
-        ${GODOT_SOURCE_DIR}/drivers/windows/thread_windows.cpp
-        ${GODOT_SOURCE_DIR}/drivers/alsa/audio_driver_alsa.cpp
-        ${GODOT_SOURCE_DIR}/drivers/pulseaudio/audio_driver_pulseaudio.cpp
-        ${GODOT_SOURCE_DIR}/drivers/alsamidi/midi_driver_alsamidi.cpp
-        ${GODOT_SOURCE_DIR}/drivers/winmidi/midi_driver_winmidi.cpp
-    DEFINES
-        "CLIPPER2_ENABLED"
-        "ZSTD_STATIC_LINKING_ONLY"
-    INCLUDES
-        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
-        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
-        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
-)
-
-godot_add_object_library(godot_drivers_src5
-    SOURCES
-        ${GODOT_SOURCE_DIR}/thirdparty/libpng/png.c
-        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngerror.c
-        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngget.c
-        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngmem.c
-        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngpread.c
-        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngread.c
-        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngrio.c
-        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngrtran.c
-        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngrutil.c
-        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngset.c
-        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngtrans.c
-        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngwio.c
-        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngwrite.c
-        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngwtran.c
-        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngwutil.c
-    DEFINES
-        "CLIPPER2_ENABLED"
-        "ZSTD_STATIC_LINKING_ONLY"
-    INCLUDES
-        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
-        "${GODOT_SOURCE_DIR}/thirdparty/glad"
-        "${GODOT_SOURCE_DIR}/thirdparty/volk"
-        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
-        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
-        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
-        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
-    WARNINGS OFF
-)
-
-godot_add_object_library(godot_drivers_src6
-    SOURCES
-        ${GODOT_SOURCE_DIR}/drivers/vulkan/rendering_context_driver_vulkan.cpp
-        ${GODOT_SOURCE_DIR}/drivers/vulkan/rendering_device_driver_vulkan.cpp
-        ${GODOT_SOURCE_DIR}/drivers/vulkan/rendering_shader_container_vulkan.cpp
-        ${GODOT_SOURCE_DIR}/drivers/vulkan/vulkan_hooks.cpp
-    DEFINES
-        "CLIPPER2_ENABLED"
-        "ZSTD_STATIC_LINKING_ONLY"
-    INCLUDES
-        "${GODOT_SOURCE_DIR}/thirdparty/volk"
-        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
-        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
-        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
-        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
-)
-
-godot_add_object_library(godot_drivers_src7
-    SOURCES
-        ${GODOT_SOURCE_DIR}/thirdparty/glad/gl.c
-    DEFINES
-        "CLIPPER2_ENABLED"
-        "ZSTD_STATIC_LINKING_ONLY"
-    INCLUDES
-        "${GODOT_SOURCE_DIR}/thirdparty/glad"
-        "${GODOT_SOURCE_DIR}/thirdparty/volk"
-        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
-        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
-        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
-        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
-    WARNINGS OFF
-)
-
-godot_add_object_library(godot_drivers_src8
-    SOURCES
-        ${GODOT_SOURCE_DIR}/thirdparty/libpng/intel/intel_init.c
-        ${GODOT_SOURCE_DIR}/thirdparty/libpng/intel/filter_sse2_intrinsics.c
-    DEFINES
-        "CLIPPER2_ENABLED"
-        "ZSTD_STATIC_LINKING_ONLY"
-        "PNG_INTEL_SSE"
-    INCLUDES
-        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
-        "${GODOT_SOURCE_DIR}/thirdparty/glad"
-        "${GODOT_SOURCE_DIR}/thirdparty/volk"
-        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
-        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
-        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
-        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
-    WARNINGS OFF
-)
-
-godot_add_object_library(godot_drivers_src9
-    SOURCES
-        ${GODOT_SOURCE_DIR}/thirdparty/volk/volk.c
-    DEFINES
-        "CLIPPER2_ENABLED"
-        "ZSTD_STATIC_LINKING_ONLY"
-    INCLUDES
-        "${GODOT_SOURCE_DIR}/thirdparty/volk"
-        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
-        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
-        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
-        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
-    WARNINGS OFF
-)
-
-godot_add_object_library(godot_drivers_src10
-    SOURCES
-        ${GODOT_SOURCE_DIR}/thirdparty/vulkan/vk_mem_alloc.cpp
-    DEFINES
-        "CLIPPER2_ENABLED"
-        "ZSTD_STATIC_LINKING_ONLY"
-        "VMA_STATIC_VULKAN_FUNCTIONS=1"
-    INCLUDES
-        "${GODOT_SOURCE_DIR}/thirdparty/volk"
-        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
-        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
-        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
-        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
-    WARNINGS OFF
-)
-
-godot_add_object_library(godot_drivers_src11
-    SOURCES
-        ${GODOT_SOURCE_DIR}/thirdparty/re-spirv/re-spirv.cpp
-    DEFINES
-        "CLIPPER2_ENABLED"
-        "ZSTD_STATIC_LINKING_ONLY"
-    INCLUDES
-        "${GODOT_SOURCE_DIR}/thirdparty/spirv-headers/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/volk"
-        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
-        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
-        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
-        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
-    WARNINGS OFF
-)
-
-godot_add_object_library(godot_drivers_src12
-    SOURCES
-        ${GODOT_SOURCE_DIR}/drivers/sdl/joypad_sdl.cpp
-    DEFINES
-        "SDL_PLATFORM_PRIVATE"
-        "CLIPPER2_ENABLED"
-        "ZSTD_STATIC_LINKING_ONLY"
-    INCLUDES
-        "${GODOT_SOURCE_DIR}/thirdparty/sdl/core/linux"
-        "${GODOT_SOURCE_DIR}/thirdparty/sdl"
-        "${GODOT_SOURCE_DIR}/thirdparty/sdl/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/sdl/include/build_config"
-        "${GODOT_SOURCE_DIR}/drivers/sdl"
-        "${GODOT_SOURCE_DIR}/thirdparty/glad"
-        "${GODOT_SOURCE_DIR}/thirdparty/volk"
-        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
-        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
-        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
-        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
-)
-
-if(platform STREQUAL "linuxbsd")
-godot_add_object_library(godot_drivers_linuxbsd
-    SOURCES
         ${GODOT_SOURCE_DIR}/thirdparty/sdl/core/linux/SDL_dbus.c
         ${GODOT_SOURCE_DIR}/thirdparty/sdl/core/linux/SDL_evdev.c
         ${GODOT_SOURCE_DIR}/thirdparty/sdl/core/linux/SDL_evdev_capabilities.c
@@ -417,6 +169,116 @@ godot_add_object_library(godot_drivers_linuxbsd
 
 godot_add_object_library(godot_drivers_linuxbsd_src2
     SOURCES
+        ${GODOT_SOURCE_DIR}/drivers/gles3/rasterizer_canvas_gles3.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/rasterizer_gles3.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/rasterizer_scene_gles3.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/rasterizer_util_gles3.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/shader_gles3.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/config.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/light_storage.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/material_storage.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/mesh_storage.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/particles_storage.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/render_scene_buffers_gles3.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/texture_storage.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/utilities.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/effects/copy_effects.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/effects/cubemap_filter.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/effects/feed_effects.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/effects/glow.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/effects/post_effects.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/environment/fog.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/environment/gi.cpp
+        ${GODOT_SOURCE_DIR}/drivers/egl/egl_manager.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+godot_add_object_library(godot_drivers_linuxbsd_src3
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/png.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngerror.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngget.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngmem.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngpread.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngread.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngrio.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngrtran.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngrutil.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngset.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngtrans.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngwio.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngwrite.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngwtran.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngwutil.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_drivers_linuxbsd_src4
+    SOURCES
+        ${GODOT_SOURCE_DIR}/drivers/vulkan/rendering_context_driver_vulkan.cpp
+        ${GODOT_SOURCE_DIR}/drivers/vulkan/rendering_device_driver_vulkan.cpp
+        ${GODOT_SOURCE_DIR}/drivers/vulkan/rendering_shader_container_vulkan.cpp
+        ${GODOT_SOURCE_DIR}/drivers/vulkan/vulkan_hooks.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+godot_add_object_library(godot_drivers_linuxbsd_src5
+    SOURCES
+        ${GODOT_SOURCE_DIR}/drivers/png/image_loader_png.cpp
+        ${GODOT_SOURCE_DIR}/drivers/png/png_driver_common.cpp
+        ${GODOT_SOURCE_DIR}/drivers/png/resource_saver_png.cpp
+        ${GODOT_SOURCE_DIR}/drivers/register_driver_types.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+godot_add_object_library(godot_drivers_linuxbsd_src6
+    SOURCES
         ${GODOT_SOURCE_DIR}/drivers/alsa/asound-so_wrap.c
         ${GODOT_SOURCE_DIR}/drivers/pulseaudio/pulse-so_wrap.c
     DEFINES
@@ -429,8 +291,9 @@ godot_add_object_library(godot_drivers_linuxbsd_src2
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
 )
 
-godot_add_object_library(godot_drivers_linuxbsd_src3
+godot_add_object_library(godot_drivers_linuxbsd_src7
     SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/glad/gl.c
         ${GODOT_SOURCE_DIR}/thirdparty/glad/egl.c
     DEFINES
         "CLIPPER2_ENABLED"
@@ -447,11 +310,285 @@ godot_add_object_library(godot_drivers_linuxbsd_src3
     WARNINGS OFF
 )
 
+godot_add_object_library(godot_drivers_linuxbsd_src8
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/intel/intel_init.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/intel/filter_sse2_intrinsics.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "PNG_INTEL_SSE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_drivers_linuxbsd_src9
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/volk/volk.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_drivers_linuxbsd_src10
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/vulkan/vk_mem_alloc.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "VMA_STATIC_VULKAN_FUNCTIONS=1"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_drivers_linuxbsd_src11
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/re-spirv/re-spirv.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/spirv-headers/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_drivers_linuxbsd_src12
+    SOURCES
+        ${GODOT_SOURCE_DIR}/drivers/sdl/joypad_sdl.cpp
+    DEFINES
+        "SDL_PLATFORM_PRIVATE"
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/sdl/core/linux"
+        "${GODOT_SOURCE_DIR}/thirdparty/sdl"
+        "${GODOT_SOURCE_DIR}/thirdparty/sdl/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/sdl/include/build_config"
+        "${GODOT_SOURCE_DIR}/drivers/sdl"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+endif()
+
+if(platform STREQUAL "web")
+godot_add_object_library(godot_drivers_web
+    SOURCES
+        ${GODOT_SOURCE_DIR}/drivers/gles3/rasterizer_canvas_gles3.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/rasterizer_gles3.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/rasterizer_scene_gles3.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/rasterizer_util_gles3.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/shader_gles3.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/config.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/light_storage.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/material_storage.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/mesh_storage.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/particles_storage.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/render_scene_buffers_gles3.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/texture_storage.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/utilities.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/effects/copy_effects.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/effects/cubemap_filter.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/effects/feed_effects.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/effects/glow.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/effects/post_effects.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/environment/fog.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/environment/gi.cpp
+        ${GODOT_SOURCE_DIR}/drivers/egl/egl_manager.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+godot_add_object_library(godot_drivers_web_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/png.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngerror.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngget.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngmem.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngpread.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngread.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngrio.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngrtran.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngrutil.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngset.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngtrans.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngwio.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngwrite.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngwtran.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngwutil.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_drivers_web_src3
+    SOURCES
+        ${GODOT_SOURCE_DIR}/drivers/png/image_loader_png.cpp
+        ${GODOT_SOURCE_DIR}/drivers/png/png_driver_common.cpp
+        ${GODOT_SOURCE_DIR}/drivers/png/resource_saver_png.cpp
+        ${GODOT_SOURCE_DIR}/drivers/register_driver_types.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
 endif()
 
 if(platform STREQUAL "windows")
 godot_add_object_library(godot_drivers_windows
     SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/SDL.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/SDL_assert.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/SDL_error.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/SDL_guid.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/SDL_hashtable.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/SDL_hints.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/SDL_list.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/SDL_log.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/SDL_properties.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/SDL_utils.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/atomic/SDL_atomic.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/atomic/SDL_spinlock.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/events/SDL_events.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/events/SDL_eventwatch.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/haptic/SDL_haptic.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/io/SDL_iostream.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/SDL_gamepad.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/SDL_joystick.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/SDL_steam_virtual_gamepad.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/controller_type.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/libm/e_atan2.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/libm/e_exp.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/libm/e_fmod.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/libm/e_log.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/libm/e_log10.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/libm/e_pow.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/libm/e_rem_pio2.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/libm/e_sqrt.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/libm/k_cos.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/libm/k_rem_pio2.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/libm/k_sin.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/libm/k_tan.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/libm/s_atan.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/libm/s_copysign.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/libm/s_cos.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/libm/s_fabs.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/libm/s_floor.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/libm/s_isinf.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/libm/s_isinff.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/libm/s_isnan.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/libm/s_isnanf.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/libm/s_modf.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/libm/s_scalbn.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/libm/s_sin.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/libm/s_tan.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/misc/SDL_libusb.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/sensor/SDL_sensor.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/sensor/dummy/SDL_dummysensor.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/stdlib/SDL_crc16.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/stdlib/SDL_crc32.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/stdlib/SDL_getenv.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/stdlib/SDL_iconv.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/stdlib/SDL_malloc.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/stdlib/SDL_memcpy.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/stdlib/SDL_memmove.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/stdlib/SDL_memset.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/stdlib/SDL_mslibc.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/stdlib/SDL_murmur3.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/stdlib/SDL_qsort.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/stdlib/SDL_random.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/stdlib/SDL_stdlib.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/stdlib/SDL_string.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/stdlib/SDL_strtokr.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/thread/SDL_thread.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/timer/SDL_timer.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/haptic/hidapi/SDL_hidapihaptic_lg4ff.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/haptic/hidapi/SDL_hidapihaptic.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/hidapi/SDL_hidapi.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_hidapi_8bitdo.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_hidapi_combined.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_hidapi_flydigi.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_hidapi_gamecube.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_hidapi_gip.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_hidapi_lg4ff.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_hidapi_luna.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_hidapi_ps3.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_hidapi_ps4.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_hidapi_ps5.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_hidapi_rumble.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_hidapi_shield.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_hidapi_sinput.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_hidapi_stadia.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_hidapi_steam.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_hidapi_steamdeck.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_hidapi_steam_hori.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_hidapi_steam_triton.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_hidapi_switch.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_hidapi_switch2.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_hidapi_wii.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_hidapi_xbox360.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_hidapi_xbox360w.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_hidapi_xboxone.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_hidapi_zuiki.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_hidapijoystick.c
+        ${GODOT_SOURCE_DIR}/thirdparty/sdl/joystick/hidapi/SDL_report_descriptor.c
         ${GODOT_SOURCE_DIR}/thirdparty/sdl/core/windows/SDL_hid.c
         ${GODOT_SOURCE_DIR}/thirdparty/sdl/core/windows/SDL_immdevice.c
         ${GODOT_SOURCE_DIR}/thirdparty/sdl/core/windows/SDL_windows.c
@@ -500,6 +637,76 @@ godot_add_object_library(godot_drivers_windows
 
 godot_add_object_library(godot_drivers_windows_src2
     SOURCES
+        ${GODOT_SOURCE_DIR}/drivers/gles3/rasterizer_canvas_gles3.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/rasterizer_gles3.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/rasterizer_scene_gles3.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/rasterizer_util_gles3.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/shader_gles3.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/config.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/light_storage.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/material_storage.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/mesh_storage.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/particles_storage.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/render_scene_buffers_gles3.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/texture_storage.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/storage/utilities.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/effects/copy_effects.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/effects/cubemap_filter.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/effects/feed_effects.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/effects/glow.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/effects/post_effects.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/environment/fog.cpp
+        ${GODOT_SOURCE_DIR}/drivers/gles3/environment/gi.cpp
+        ${GODOT_SOURCE_DIR}/drivers/egl/egl_manager.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+godot_add_object_library(godot_drivers_windows_src3
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/png.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngerror.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngget.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngmem.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngpread.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngread.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngrio.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngrtran.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngrutil.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngset.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngtrans.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngwio.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngwrite.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngwtran.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/pngwutil.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_drivers_windows_src4
+    SOURCES
         ${GODOT_SOURCE_DIR}/thirdparty/libbacktrace/atomic.c
         ${GODOT_SOURCE_DIR}/thirdparty/libbacktrace/dwarf.c
         ${GODOT_SOURCE_DIR}/thirdparty/libbacktrace/fileline.c
@@ -524,13 +731,167 @@ godot_add_object_library(godot_drivers_windows_src2
     WARNINGS OFF
 )
 
-godot_add_object_library(godot_drivers_windows_src3
+godot_add_object_library(godot_drivers_windows_src5
+    SOURCES
+        ${GODOT_SOURCE_DIR}/drivers/vulkan/rendering_context_driver_vulkan.cpp
+        ${GODOT_SOURCE_DIR}/drivers/vulkan/rendering_device_driver_vulkan.cpp
+        ${GODOT_SOURCE_DIR}/drivers/vulkan/rendering_shader_container_vulkan.cpp
+        ${GODOT_SOURCE_DIR}/drivers/vulkan/vulkan_hooks.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+godot_add_object_library(godot_drivers_windows_src6
+    SOURCES
+        ${GODOT_SOURCE_DIR}/drivers/png/image_loader_png.cpp
+        ${GODOT_SOURCE_DIR}/drivers/png/png_driver_common.cpp
+        ${GODOT_SOURCE_DIR}/drivers/png/resource_saver_png.cpp
+        ${GODOT_SOURCE_DIR}/drivers/register_driver_types.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+godot_add_object_library(godot_drivers_windows_src7
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/intel/intel_init.c
+        ${GODOT_SOURCE_DIR}/thirdparty/libpng/intel/filter_sse2_intrinsics.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "PNG_INTEL_SSE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_drivers_windows_src8
     SOURCES
         ${GODOT_SOURCE_DIR}/drivers/wasapi/audio_driver_wasapi.cpp
     DEFINES
         "CLIPPER2_ENABLED"
         "ZSTD_STATIC_LINKING_ONLY"
     INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+godot_add_object_library(godot_drivers_windows_src9
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/volk/volk.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_drivers_windows_src10
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/vulkan/vk_mem_alloc.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "VMA_STATIC_VULKAN_FUNCTIONS=1"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_drivers_windows_src11
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/re-spirv/re-spirv.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/spirv-headers/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_drivers_windows_src12
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/glad/gl.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_drivers_windows_src13
+    SOURCES
+        ${GODOT_SOURCE_DIR}/drivers/sdl/joypad_sdl.cpp
+    DEFINES
+        "SDL_PLATFORM_PRIVATE"
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/sdl"
+        "${GODOT_SOURCE_DIR}/thirdparty/sdl/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/sdl/include/build_config"
+        "${GODOT_SOURCE_DIR}/drivers/sdl"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
         "${GODOT_SOURCE_DIR}/thirdparty/zstd"
         "${GODOT_SOURCE_DIR}/thirdparty/zlib"
         "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"

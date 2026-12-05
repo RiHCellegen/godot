@@ -1,6 +1,7 @@
 # Generated from modules/navigation_3d/SCsub. Update this file when source lists change.
 
-godot_add_object_library(godot_module_navigation_3d
+if(platform STREQUAL "linuxbsd")
+godot_add_object_library(godot_module_navigation_3d_linuxbsd
     SOURCES
         ${GODOT_SOURCE_DIR}/modules/navigation_3d/nav_agent_3d.cpp
         ${GODOT_SOURCE_DIR}/modules/navigation_3d/nav_link_3d.cpp
@@ -33,7 +34,7 @@ godot_add_object_library(godot_module_navigation_3d
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
 )
 
-godot_add_object_library(godot_module_navigation_3d_src2
+godot_add_object_library(godot_module_navigation_3d_linuxbsd_src2
     SOURCES
         ${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Source/Recast.cpp
         ${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Source/RecastAlloc.cpp
@@ -64,7 +65,7 @@ godot_add_object_library(godot_module_navigation_3d_src2
     WARNINGS OFF
 )
 
-godot_add_object_library(godot_module_navigation_3d_src3
+godot_add_object_library(godot_module_navigation_3d_linuxbsd_src3
     SOURCES
         ${GODOT_SOURCE_DIR}/thirdparty/rvo2/rvo2_3d/Agent3d.cpp
         ${GODOT_SOURCE_DIR}/thirdparty/rvo2/rvo2_3d/KdTree3d.cpp
@@ -89,8 +90,8 @@ godot_add_object_library(godot_module_navigation_3d_src3
     WARNINGS OFF
 )
 
-if(editor_build)
-godot_add_object_library(godot_module_navigation_3d_editor
+    if(editor_build)
+godot_add_object_library(godot_module_navigation_3d_linuxbsd_editor
     SOURCES
         ${GODOT_SOURCE_DIR}/modules/navigation_3d/editor/navigation_link_3d_editor_plugin.cpp
         ${GODOT_SOURCE_DIR}/modules/navigation_3d/editor/navigation_link_3d_gizmo_plugin.cpp
@@ -115,6 +116,234 @@ godot_add_object_library(godot_module_navigation_3d_editor
         "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
 )
+
+    endif()
+
+endif()
+
+if(platform STREQUAL "web")
+godot_add_object_library(godot_module_navigation_3d_web
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/nav_agent_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/nav_link_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/nav_map_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/nav_obstacle_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/nav_region_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/register_types.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/3d/godot_navigation_server_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/3d/nav_map_builder_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/3d/nav_mesh_generator_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/3d/nav_mesh_queries_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/3d/nav_region_builder_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/3d/navigation_mesh_generator.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/rvo2/rvo2_3d"
+        "${GODOT_SOURCE_DIR}/thirdparty/rvo2/rvo2_2d"
+        "${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Include"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+godot_add_object_library(godot_module_navigation_3d_web_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Source/Recast.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Source/RecastAlloc.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Source/RecastArea.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Source/RecastAssert.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Source/RecastContour.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Source/RecastFilter.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Source/RecastLayers.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Source/RecastMesh.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Source/RecastMeshDetail.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Source/RecastRasterization.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Source/RecastRegion.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Include"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_navigation_3d_web_src3
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/rvo2/rvo2_3d/Agent3d.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/rvo2/rvo2_3d/KdTree3d.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/rvo2/rvo2_3d/RVOSimulator3d.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/rvo2/rvo2_3d"
+        "${GODOT_SOURCE_DIR}/thirdparty/rvo2/rvo2_2d"
+        "${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Include"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+    if(editor_build)
+godot_add_object_library(godot_module_navigation_3d_web_editor
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/editor/navigation_link_3d_editor_plugin.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/editor/navigation_link_3d_gizmo_plugin.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/editor/navigation_obstacle_3d_editor_plugin.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/editor/navigation_region_3d_editor_plugin.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/editor/navigation_region_3d_gizmo_plugin.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/rvo2/rvo2_3d"
+        "${GODOT_SOURCE_DIR}/thirdparty/rvo2/rvo2_2d"
+        "${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Include"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+    endif()
+
+endif()
+
+if(platform STREQUAL "windows")
+godot_add_object_library(godot_module_navigation_3d_windows
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/nav_agent_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/nav_link_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/nav_map_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/nav_obstacle_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/nav_region_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/register_types.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/3d/godot_navigation_server_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/3d/nav_map_builder_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/3d/nav_mesh_generator_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/3d/nav_mesh_queries_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/3d/nav_region_builder_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/3d/navigation_mesh_generator.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/rvo2/rvo2_3d"
+        "${GODOT_SOURCE_DIR}/thirdparty/rvo2/rvo2_2d"
+        "${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Include"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+godot_add_object_library(godot_module_navigation_3d_windows_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Source/Recast.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Source/RecastAlloc.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Source/RecastArea.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Source/RecastAssert.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Source/RecastContour.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Source/RecastFilter.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Source/RecastLayers.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Source/RecastMesh.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Source/RecastMeshDetail.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Source/RecastRasterization.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Source/RecastRegion.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Include"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_navigation_3d_windows_src3
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/rvo2/rvo2_3d/Agent3d.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/rvo2/rvo2_3d/KdTree3d.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/rvo2/rvo2_3d/RVOSimulator3d.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/rvo2/rvo2_3d"
+        "${GODOT_SOURCE_DIR}/thirdparty/rvo2/rvo2_2d"
+        "${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Include"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+    if(editor_build)
+godot_add_object_library(godot_module_navigation_3d_windows_editor
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/editor/navigation_link_3d_editor_plugin.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/editor/navigation_link_3d_gizmo_plugin.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/editor/navigation_obstacle_3d_editor_plugin.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/editor/navigation_region_3d_editor_plugin.cpp
+        ${GODOT_SOURCE_DIR}/modules/navigation_3d/editor/navigation_region_3d_gizmo_plugin.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/rvo2/rvo2_3d"
+        "${GODOT_SOURCE_DIR}/thirdparty/rvo2/rvo2_2d"
+        "${GODOT_SOURCE_DIR}/thirdparty/recastnavigation/Recast/Include"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+    endif()
 
 endif()
 

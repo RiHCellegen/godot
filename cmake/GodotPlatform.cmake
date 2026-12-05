@@ -31,6 +31,10 @@ elseif(platform STREQUAL "javascript")
     set(platform web CACHE STRING "Target platform" FORCE)
 endif()
 
+if(platform STREQUAL "web")
+    set(arch wasm32 CACHE STRING "CPU architecture" FORCE)
+endif()
+
 if(arch STREQUAL "auto")
     string(TOLOWER "${CMAKE_HOST_SYSTEM_PROCESSOR}" host_arch)
     if(host_arch MATCHES "^(x86_64|amd64|x64)$")
@@ -53,6 +57,26 @@ endif()
 set(GODOT_SUPPORTED_ARCHITECTURES x86_32 x86_64 arm32 arm64 rv64 ppc64 wasm32 loongarch64)
 if(NOT arch IN_LIST GODOT_SUPPORTED_ARCHITECTURES)
     message(FATAL_ERROR "Unsupported CPU architecture '${arch}'. Supported: ${GODOT_SUPPORTED_ARCHITECTURES}")
+endif()
+
+# Emscripten toolchain for Web builds.
+if(platform STREQUAL "web" AND NOT CMAKE_SYSTEM_NAME STREQUAL "Emscripten")
+    set(_emscripten_toolchain "")
+    if(DEFINED ENV{EMSDK})
+        set(_emscripten_toolchain
+            "$ENV{EMSDK}/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake")
+    else()
+        find_program(GODOT_EMCC emcc)
+        if(GODOT_EMCC)
+            get_filename_component(GODOT_EMCC_REAL "${GODOT_EMCC}" REALPATH)
+            set(_emscripten_toolchain
+                "${GODOT_EMCC_REAL}/../cmake/Modules/Platform/Emscripten.cmake")
+        endif()
+    endif()
+    if(NOT EXISTS "${_emscripten_toolchain}")
+        message(FATAL_ERROR "Emscripten was not found. Set EMSDK or put emcc in PATH.")
+    endif()
+    set(CMAKE_TOOLCHAIN_FILE "${_emscripten_toolchain}" CACHE FILEPATH "" FORCE)
 endif()
 
 # Cross-compiling Windows with MinGW-w64 from a Unix host.
@@ -179,6 +203,90 @@ if(platform STREQUAL "linuxbsd")
     if(arch MATCHES "^(x86_32|x86_64)$")
         list(APPEND GODOT_PLATFORM_DEFINES OC_X86_ASM)
     endif()
+elseif(platform STREQUAL "web")
+    set(rendering_device OFF CACHE BOOL "" FORCE)
+    set(builtin_pcre2_with_jit OFF CACHE BOOL "" FORCE)
+    set(module_raycast_enabled OFF CACHE BOOL "" FORCE)
+    if(target STREQUAL "editor" AND initial_memory LESS 64)
+        set(initial_memory 64 CACHE STRING "" FORCE)
+    endif()
+    list(APPEND GODOT_PLATFORM_DEFINES WEB_ENABLED UNIX_ENABLED UNIX_SOCKET_UNAVAILABLE
+        GDSCRIPT_NO_LSP)
+    if(opengl3)
+        list(APPEND GODOT_PLATFORM_DEFINES GLES3_ENABLED)
+    endif()
+    if(javascript_eval)
+        list(APPEND GODOT_PLATFORM_DEFINES JAVASCRIPT_EVAL_ENABLED)
+    endif()
+    if(dlink_enabled)
+        list(APPEND GODOT_PLATFORM_DEFINES WEB_DLINK_ENABLED)
+    endif()
+    if(proxy_to_pthread)
+        list(APPEND GODOT_PLATFORM_DEFINES PROXY_TO_PTHREAD_ENABLED)
+    endif()
+    if(threads)
+        list(APPEND GODOT_PLATFORM_DEFINES PTHREAD_NO_RENAME)
+        list(APPEND GODOT_PLATFORM_COMPILE_OPTIONS -pthread)
+        list(APPEND GODOT_PLATFORM_LINK_OPTIONS -pthread
+            "-sDEFAULT_PTHREAD_STACK_SIZE=${default_pthread_stack_size}KB"
+            "-sPTHREAD_POOL_SIZE=Module['emscriptenPoolSize']||8"
+            "-sMAXIMUM_MEMORY=2048MB")
+    endif()
+    if(proxy_to_pthread)
+        list(APPEND GODOT_PLATFORM_LINK_OPTIONS -sPROXY_TO_PTHREAD=1)
+    endif()
+    if(use_assertions STREQUAL "auto")
+        if(debug_features)
+            set(use_assertions yes)
+        else()
+            set(use_assertions no)
+        endif()
+    endif()
+    if(use_assertions STREQUAL "yes")
+        list(APPEND GODOT_PLATFORM_LINK_OPTIONS -sASSERTIONS=1)
+    elseif(use_assertions STREQUAL "extra")
+        list(APPEND GODOT_PLATFORM_LINK_OPTIONS -sASSERTIONS=2)
+    endif()
+    if(use_closure_compiler)
+        list(APPEND GODOT_PLATFORM_LINK_OPTIONS --closure 1)
+    endif()
+    if(use_safe_heap)
+        list(APPEND GODOT_PLATFORM_LINK_OPTIONS -sSAFE_HEAP=1)
+    endif()
+    if(wasm_simd)
+        list(APPEND GODOT_PLATFORM_COMPILE_OPTIONS -msimd128)
+    endif()
+    if(dlink_enabled)
+        list(APPEND GODOT_PLATFORM_COMPILE_OPTIONS -sSIDE_MODULE=2 -fvisibility=hidden)
+        list(APPEND GODOT_PLATFORM_LINK_OPTIONS -sSIDE_MODULE=2 -fvisibility=hidden)
+    endif()
+
+    list(APPEND GODOT_PLATFORM_COMPILE_OPTIONS -sSUPPORT_LONGJMP='wasm')
+    list(APPEND GODOT_PLATFORM_LINK_OPTIONS
+        -lidbfs.js
+        "-sINITIAL_MEMORY=${initial_memory}MB"
+        "-sSTACK_SIZE=${stack_size}KB"
+        -sALLOW_MEMORY_GROWTH=1
+        -sINVOKE_RUN=0
+        -sEXIT_RUNTIME=1
+        "-sENVIRONMENT=web,worker"
+        "-sSUPPORT_LONGJMP='wasm'"
+        -sMODULARIZE=1
+        "-sEXPORT_NAME='Godot'"
+    )
+    if(opengl3)
+        list(APPEND GODOT_PLATFORM_LINK_OPTIONS
+            -sMAX_WEBGL_VERSION=2
+            -sOFFSCREEN_FRAMEBUFFER=1
+            -sGL_ENABLE_GET_PROC_ADDRESS=0
+        )
+    endif()
+    list(APPEND GODOT_PLATFORM_LINK_OPTIONS
+        "-sEXPORTED_FUNCTIONS=['_main','_malloc','_free']"
+        "-sEXPORTED_RUNTIME_METHODS=['callMain','cwrap','HEAP8','HEAPU8','HEAP16','HEAPU16','HEAP32','HEAPU32','HEAP64','HEAPU64','HEAPF32','HEAPF64']"
+    )
+
+    list(APPEND GODOT_PLATFORM_INCLUDE_DIRS "${GODOT_SOURCE_DIR}/platform/web")
 elseif(platform STREQUAL "windows")
     list(APPEND GODOT_PLATFORM_DEFINES WINDOWS_ENABLED WASAPI_ENABLED WINMIDI_ENABLED)
     list(APPEND GODOT_PLATFORM_DEFINES WINVER=0x0A00 _WIN32_WINNT=0x0A00 NOMINMAX)

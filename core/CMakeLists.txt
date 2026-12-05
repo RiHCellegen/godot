@@ -189,6 +189,61 @@ godot_add_object_library(godot_core
 
 godot_add_object_library(godot_core_src2
     SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/brotli/common/constants.c
+        ${GODOT_SOURCE_DIR}/thirdparty/brotli/common/context.c
+        ${GODOT_SOURCE_DIR}/thirdparty/brotli/common/dictionary.c
+        ${GODOT_SOURCE_DIR}/thirdparty/brotli/common/platform.c
+        ${GODOT_SOURCE_DIR}/thirdparty/brotli/common/shared_dictionary.c
+        ${GODOT_SOURCE_DIR}/thirdparty/brotli/common/transform.c
+        ${GODOT_SOURCE_DIR}/thirdparty/brotli/dec/bit_reader.c
+        ${GODOT_SOURCE_DIR}/thirdparty/brotli/dec/decode.c
+        ${GODOT_SOURCE_DIR}/thirdparty/brotli/dec/huffman.c
+        ${GODOT_SOURCE_DIR}/thirdparty/brotli/dec/prefix.c
+        ${GODOT_SOURCE_DIR}/thirdparty/brotli/dec/state.c
+        ${GODOT_SOURCE_DIR}/thirdparty/brotli/dec/static_init.c
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_core_src3
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/misc/fastlz.c
+        ${GODOT_SOURCE_DIR}/thirdparty/misc/r128.c
+        ${GODOT_SOURCE_DIR}/thirdparty/misc/smaz.c
+        ${GODOT_SOURCE_DIR}/thirdparty/misc/pcg.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/misc/polypartition.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/misc/smolv.cpp
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_core_src4
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/mbedtls/godot/godot_mbedtls_platform.cpp
+        ${GODOT_SOURCE_DIR}/core/crypto/aes_context.cpp
+        ${GODOT_SOURCE_DIR}/core/crypto/crypto.cpp
+        ${GODOT_SOURCE_DIR}/core/crypto/crypto_core.cpp
+        ${GODOT_SOURCE_DIR}/core/crypto/crypto_resource_format.cpp
+        ${GODOT_SOURCE_DIR}/core/crypto/hashing_context.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "TF_PSA_CRYPTO_CONFIG_FILE=\"godot_psa_config.h\""
+        "MBEDTLS_CONFIG_FILE=\"godot_mbedtls_config.h\""
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/mbedtls/godot"
+        "${GODOT_SOURCE_DIR}/thirdparty/mbedtls/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/mbedtls/tf-psa-crypto/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/mbedtls/tf-psa-crypto/drivers/builtin/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+if(platform STREQUAL "linuxbsd")
+godot_add_object_library(godot_core_linuxbsd
+    SOURCES
         ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_auto_possess.c
         ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_chartables.c
         ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_chkdint.c
@@ -232,7 +287,7 @@ godot_add_object_library(godot_core_src2
     WARNINGS OFF
 )
 
-godot_add_object_library(godot_core_src3
+godot_add_object_library(godot_core_linuxbsd_src2
     SOURCES
         ${GODOT_SOURCE_DIR}/thirdparty/zstd/common/debug.c
         ${GODOT_SOURCE_DIR}/thirdparty/zstd/common/entropy_common.c
@@ -279,7 +334,7 @@ godot_add_object_library(godot_core_src3
     WARNINGS OFF
 )
 
-godot_add_object_library(godot_core_src4
+godot_add_object_library(godot_core_linuxbsd_src3
     SOURCES
         ${GODOT_SOURCE_DIR}/thirdparty/zlib/adler32.c
         ${GODOT_SOURCE_DIR}/thirdparty/zlib/compress.c
@@ -309,61 +364,7 @@ godot_add_object_library(godot_core_src4
     WARNINGS OFF
 )
 
-godot_add_object_library(godot_core_src5
-    SOURCES
-        ${GODOT_SOURCE_DIR}/thirdparty/brotli/common/constants.c
-        ${GODOT_SOURCE_DIR}/thirdparty/brotli/common/context.c
-        ${GODOT_SOURCE_DIR}/thirdparty/brotli/common/dictionary.c
-        ${GODOT_SOURCE_DIR}/thirdparty/brotli/common/platform.c
-        ${GODOT_SOURCE_DIR}/thirdparty/brotli/common/shared_dictionary.c
-        ${GODOT_SOURCE_DIR}/thirdparty/brotli/common/transform.c
-        ${GODOT_SOURCE_DIR}/thirdparty/brotli/dec/bit_reader.c
-        ${GODOT_SOURCE_DIR}/thirdparty/brotli/dec/decode.c
-        ${GODOT_SOURCE_DIR}/thirdparty/brotli/dec/huffman.c
-        ${GODOT_SOURCE_DIR}/thirdparty/brotli/dec/prefix.c
-        ${GODOT_SOURCE_DIR}/thirdparty/brotli/dec/state.c
-        ${GODOT_SOURCE_DIR}/thirdparty/brotli/dec/static_init.c
-    INCLUDES
-        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
-    WARNINGS OFF
-)
-
-godot_add_object_library(godot_core_src6
-    SOURCES
-        ${GODOT_SOURCE_DIR}/thirdparty/misc/fastlz.c
-        ${GODOT_SOURCE_DIR}/thirdparty/misc/r128.c
-        ${GODOT_SOURCE_DIR}/thirdparty/misc/smaz.c
-        ${GODOT_SOURCE_DIR}/thirdparty/misc/pcg.cpp
-        ${GODOT_SOURCE_DIR}/thirdparty/misc/polypartition.cpp
-        ${GODOT_SOURCE_DIR}/thirdparty/misc/smolv.cpp
-    WARNINGS OFF
-)
-
-godot_add_object_library(godot_core_src7
-    SOURCES
-        ${GODOT_SOURCE_DIR}/thirdparty/mbedtls/godot/godot_mbedtls_platform.cpp
-        ${GODOT_SOURCE_DIR}/core/crypto/aes_context.cpp
-        ${GODOT_SOURCE_DIR}/core/crypto/crypto.cpp
-        ${GODOT_SOURCE_DIR}/core/crypto/crypto_core.cpp
-        ${GODOT_SOURCE_DIR}/core/crypto/crypto_resource_format.cpp
-        ${GODOT_SOURCE_DIR}/core/crypto/hashing_context.cpp
-    DEFINES
-        "CLIPPER2_ENABLED"
-        "ZSTD_STATIC_LINKING_ONLY"
-        "TF_PSA_CRYPTO_CONFIG_FILE=\"godot_psa_config.h\""
-        "MBEDTLS_CONFIG_FILE=\"godot_mbedtls_config.h\""
-    INCLUDES
-        "${GODOT_SOURCE_DIR}/thirdparty/mbedtls/godot"
-        "${GODOT_SOURCE_DIR}/thirdparty/mbedtls/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/mbedtls/tf-psa-crypto/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/mbedtls/tf-psa-crypto/drivers/builtin/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
-        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
-        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
-        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
-)
-
-godot_add_object_library(godot_core_src8
+godot_add_object_library(godot_core_linuxbsd_src4
     SOURCES
         ${GODOT_SOURCE_DIR}/thirdparty/clipper2/src/clipper.engine.cpp
         ${GODOT_SOURCE_DIR}/thirdparty/clipper2/src/clipper.offset.cpp
@@ -381,4 +382,289 @@ godot_add_object_library(godot_core_src8
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
     WARNINGS OFF
 )
+
+endif()
+
+if(platform STREQUAL "web")
+godot_add_object_library(godot_core_web
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_auto_possess.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_chartables.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_chkdint.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_compile.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_compile_cgroup.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_compile_class.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_config.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_context.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_convert.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_dfa_match.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_error.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_extuni.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_find_bracket.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_jit_compile.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_maketables.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_match.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_match_data.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_match_next.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_newline.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_ord2utf.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_pattern_info.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_script_run.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_serialize.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_string_utils.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_study.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_substitute.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_substring.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_tables.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_ucd.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_valid_utf.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_xclass.c
+    DEFINES
+        "PCRE2_STATIC"
+        "HAVE_CONFIG_H"
+        "SUPPORT_UNICODE"
+        "PCRE2_CODE_UNIT_WIDTH=32"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/pcre2/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_core_web_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/common/debug.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/common/entropy_common.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/common/error_private.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/common/fse_decompress.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/common/pool.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/common/threading.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/common/xxhash.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/common/zstd_common.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/compress/fse_compress.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/compress/hist.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/compress/huf_compress.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/compress/zstd_compress.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/compress/zstd_double_fast.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/compress/zstd_fast.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/compress/zstd_lazy.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/compress/zstd_ldm.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/compress/zstd_opt.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/compress/zstd_preSplit.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/compress/zstdmt_compress.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/compress/zstd_compress_literals.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/compress/zstd_compress_sequences.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/compress/zstd_compress_superblock.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/decompress/huf_decompress.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/decompress/zstd_ddict.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/decompress/zstd_decompress_block.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/decompress/zstd_decompress.c
+    DEFINES
+        "PCRE2_STATIC"
+        "HAVE_CONFIG_H"
+        "SUPPORT_UNICODE"
+        "PCRE2_CODE_UNIT_WIDTH=32"
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd/common"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/pcre2/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_core_web_src3
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/zlib/adler32.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zlib/compress.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zlib/crc32.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zlib/deflate.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zlib/inffast.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zlib/inflate.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zlib/inftrees.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zlib/trees.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zlib/uncompr.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zlib/zutil.c
+        ${GODOT_SOURCE_DIR}/thirdparty/minizip/ioapi.c
+        ${GODOT_SOURCE_DIR}/thirdparty/minizip/unzip.c
+        ${GODOT_SOURCE_DIR}/thirdparty/minizip/zip.c
+    DEFINES
+        "PCRE2_STATIC"
+        "HAVE_CONFIG_H"
+        "SUPPORT_UNICODE"
+        "PCRE2_CODE_UNIT_WIDTH=32"
+        "CLIPPER2_ENABLED"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/pcre2/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_core_web_src4
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/clipper2/src/clipper.engine.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/clipper2/src/clipper.offset.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/clipper2/src/clipper.rectclip.cpp
+    DEFINES
+        "PCRE2_STATIC"
+        "HAVE_CONFIG_H"
+        "SUPPORT_UNICODE"
+        "PCRE2_CODE_UNIT_WIDTH=32"
+        "CLIPPER2_ENABLED"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/pcre2/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+endif()
+
+if(platform STREQUAL "windows")
+godot_add_object_library(godot_core_windows
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_auto_possess.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_chartables.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_chkdint.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_compile.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_compile_cgroup.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_compile_class.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_config.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_context.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_convert.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_dfa_match.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_error.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_extuni.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_find_bracket.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_jit_compile.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_maketables.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_match.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_match_data.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_match_next.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_newline.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_ord2utf.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_pattern_info.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_script_run.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_serialize.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_string_utils.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_study.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_substitute.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_substring.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_tables.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_ucd.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_valid_utf.c
+        ${GODOT_SOURCE_DIR}/thirdparty/pcre2/src/pcre2_xclass.c
+    DEFINES
+        "PCRE2_STATIC"
+        "HAVE_CONFIG_H"
+        "SUPPORT_UNICODE"
+        "PCRE2_CODE_UNIT_WIDTH=32"
+        "SUPPORT_JIT"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/pcre2/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_core_windows_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/common/debug.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/common/entropy_common.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/common/error_private.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/common/fse_decompress.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/common/pool.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/common/threading.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/common/xxhash.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/common/zstd_common.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/compress/fse_compress.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/compress/hist.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/compress/huf_compress.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/compress/zstd_compress.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/compress/zstd_double_fast.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/compress/zstd_fast.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/compress/zstd_lazy.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/compress/zstd_ldm.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/compress/zstd_opt.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/compress/zstd_preSplit.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/compress/zstdmt_compress.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/compress/zstd_compress_literals.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/compress/zstd_compress_sequences.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/compress/zstd_compress_superblock.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/decompress/huf_decompress.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/decompress/zstd_ddict.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/decompress/zstd_decompress_block.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/decompress/zstd_decompress.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zstd/decompress/huf_decompress_amd64.S
+    DEFINES
+        "PCRE2_STATIC"
+        "HAVE_CONFIG_H"
+        "SUPPORT_UNICODE"
+        "PCRE2_CODE_UNIT_WIDTH=32"
+        "SUPPORT_JIT"
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd/common"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/pcre2/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_core_windows_src3
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/zlib/adler32.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zlib/compress.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zlib/crc32.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zlib/deflate.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zlib/inffast.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zlib/inflate.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zlib/inftrees.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zlib/trees.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zlib/uncompr.c
+        ${GODOT_SOURCE_DIR}/thirdparty/zlib/zutil.c
+        ${GODOT_SOURCE_DIR}/thirdparty/minizip/ioapi.c
+        ${GODOT_SOURCE_DIR}/thirdparty/minizip/unzip.c
+        ${GODOT_SOURCE_DIR}/thirdparty/minizip/zip.c
+    DEFINES
+        "PCRE2_STATIC"
+        "HAVE_CONFIG_H"
+        "SUPPORT_UNICODE"
+        "PCRE2_CODE_UNIT_WIDTH=32"
+        "SUPPORT_JIT"
+        "CLIPPER2_ENABLED"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/pcre2/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_core_windows_src4
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/clipper2/src/clipper.engine.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/clipper2/src/clipper.offset.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/clipper2/src/clipper.rectclip.cpp
+    DEFINES
+        "PCRE2_STATIC"
+        "HAVE_CONFIG_H"
+        "SUPPORT_UNICODE"
+        "PCRE2_CODE_UNIT_WIDTH=32"
+        "SUPPORT_JIT"
+        "CLIPPER2_ENABLED"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/pcre2/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+endif()
 

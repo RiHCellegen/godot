@@ -1,6 +1,7 @@
 # Generated from modules/freetype/SCsub. Update this file when source lists change.
 
-godot_add_object_library(godot_freetype_builtin
+if(platform STREQUAL "linuxbsd")
+godot_add_object_library(godot_freetype_builtin_linuxbsd
     SOURCES
         ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/autofit/autofit.c
         ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftbase.c
@@ -71,4 +72,152 @@ godot_add_object_library(godot_freetype_builtin
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
     WARNINGS OFF
 )
+
+endif()
+
+if(platform STREQUAL "web")
+godot_add_object_library(godot_freetype_builtin_web
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/autofit/autofit.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftbase.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftbbox.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftbdf.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftbitmap.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftcid.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftdebug.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftfstype.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftgasp.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftglyph.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftgxval.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftinit.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftmm.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftotval.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftpatent.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftpfr.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftstroke.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftsynth.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftsystem.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/fttype1.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftwinfnt.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/bdf/bdf.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/bzip2/ftbzip2.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/cache/ftcache.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/cff/cff.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/cid/type1cid.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/gxvalid/gxvalid.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/gzip/ftgzip.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/hvf/hvf.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/lzw/ftlzw.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/otvalid/otvalid.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/pcf/pcf.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/pfr/pfr.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/psaux/psaux.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/pshinter/pshinter.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/psnames/psnames.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/raster/raster.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/sdf/sdf.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/svg/svg.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/smooth/smooth.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/truetype/truetype.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/type1/type1.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/type42/type42.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/winfonts/winfnt.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/sfnt/sfnt.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "FT_CONFIG_OPTION_USE_BROTLI"
+        "FT_CONFIG_OPTION_ERROR_STRINGS"
+        "FT2_BUILD_LIBRARY"
+        "FT_CONFIG_OPTION_USE_PNG"
+        "FT_CONFIG_OPTION_SYSTEM_ZLIB"
+        "FT_CONFIG_OPTION_USE_HARFBUZZ"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/harfbuzz/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/freetype/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+endif()
+
+if(platform STREQUAL "windows")
+godot_add_object_library(godot_freetype_builtin_windows
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/autofit/autofit.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftbase.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftbbox.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftbdf.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftbitmap.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftcid.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftdebug.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftfstype.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftgasp.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftglyph.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftgxval.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftinit.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftmm.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftotval.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftpatent.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftpfr.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftstroke.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftsynth.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftsystem.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/fttype1.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/base/ftwinfnt.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/bdf/bdf.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/bzip2/ftbzip2.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/cache/ftcache.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/cff/cff.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/cid/type1cid.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/gxvalid/gxvalid.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/gzip/ftgzip.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/hvf/hvf.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/lzw/ftlzw.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/otvalid/otvalid.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/pcf/pcf.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/pfr/pfr.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/psaux/psaux.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/pshinter/pshinter.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/psnames/psnames.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/raster/raster.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/sdf/sdf.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/svg/svg.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/smooth/smooth.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/truetype/truetype.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/type1/type1.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/type42/type42.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/winfonts/winfnt.c
+        ${GODOT_SOURCE_DIR}/thirdparty/freetype/src/sfnt/sfnt.c
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "FT_CONFIG_OPTION_USE_BROTLI"
+        "FT_CONFIG_OPTION_ERROR_STRINGS"
+        "FT2_BUILD_LIBRARY"
+        "FT_CONFIG_OPTION_USE_PNG"
+        "FT_CONFIG_OPTION_SYSTEM_ZLIB"
+        "FT_CONFIG_OPTION_USE_HARFBUZZ"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/harfbuzz/src"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/freetype/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+endif()
 

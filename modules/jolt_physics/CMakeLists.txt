@@ -1,6 +1,11 @@
 # Generated from modules/jolt_physics/SCsub. Update this file when source lists change.
 
-godot_add_object_library(godot_module_jolt_physics
+if(platform STREQUAL "web" AND wasm_simd)
+    add_compile_options(-msse4.2)
+endif()
+
+if(platform STREQUAL "linuxbsd")
+godot_add_object_library(godot_module_jolt_physics_linuxbsd
     SOURCES
         ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/RegisterTypes.cpp
         ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/AABBTree/AABBTreeBuilder.cpp
@@ -146,7 +151,7 @@ godot_add_object_library(godot_module_jolt_physics
     WARNINGS OFF
 )
 
-godot_add_object_library(godot_module_jolt_physics_src2
+godot_add_object_library(godot_module_jolt_physics_linuxbsd_src2
     SOURCES
         ${GODOT_SOURCE_DIR}/modules/jolt_physics/jolt_globals.cpp
         ${GODOT_SOURCE_DIR}/modules/jolt_physics/jolt_physics_server_3d.cpp
@@ -206,4 +211,418 @@ godot_add_object_library(godot_module_jolt_physics_src2
         "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
         "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
 )
+
+endif()
+
+if(platform STREQUAL "web")
+godot_add_object_library(godot_module_jolt_physics_web
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/RegisterTypes.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/AABBTree/AABBTreeBuilder.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Core/Color.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Core/Factory.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Core/IssueReporting.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Core/JobSystemSingleThreaded.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Core/JobSystemThreadPool.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Core/JobSystemWithBarrier.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Core/LinearCurve.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Core/Memory.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Core/Profiler.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Core/RTTI.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Core/Semaphore.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Core/StringTools.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Core/TickCounter.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Geometry/ConvexHullBuilder.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Geometry/ConvexHullBuilder2D.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Geometry/Indexify.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Geometry/OrientedBox.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Math/Vec3.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/ObjectStream/SerializableObject.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/DeterminismLog.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/IslandBuilder.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/LargeIslandSplitter.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/PhysicsScene.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/PhysicsSystem.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/PhysicsUpdateContext.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/StateRecorderImpl.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Body/Body.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Body/BodyCreationSettings.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Body/BodyInterface.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Body/BodyManager.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Body/MassProperties.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Body/MotionProperties.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Character/Character.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Character/CharacterBase.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Character/CharacterVirtual.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/CastConvexVsTriangles.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/CastSphereVsTriangles.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/CollideConvexVsTriangles.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/CollideSphereVsTriangles.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/CollisionDispatch.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/CollisionGroup.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/EstimateCollisionResponse.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/GroupFilter.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/GroupFilterTable.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/ManifoldBetweenTwoFaces.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/NarrowPhaseQuery.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/NarrowPhaseStats.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/PhysicsMaterial.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/PhysicsMaterialSimple.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/TransformedShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/BroadPhase/BroadPhase.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/BroadPhase/BroadPhaseBruteForce.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/BroadPhase/BroadPhaseQuadTree.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/BroadPhase/QuadTree.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/BoxShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/CapsuleShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/CompoundShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/ConvexHullShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/ConvexShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/CylinderShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/DecoratedShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/EmptyShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/HeightFieldShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/MeshShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/MutableCompoundShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/OffsetCenterOfMassShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/PlaneShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/RotatedTranslatedShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/ScaledShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/Shape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/SphereShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/StaticCompoundShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/TaperedCapsuleShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/TaperedCylinderShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/TriangleShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/ConeConstraint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/Constraint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/ConstraintManager.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/ContactConstraintManager.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/DistanceConstraint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/FixedConstraint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/GearConstraint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/HingeConstraint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/MotorSettings.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/PathConstraint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/PathConstraintPath.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/PathConstraintPathHermite.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/PointConstraint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/PulleyConstraint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/RackAndPinionConstraint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/SixDOFConstraint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/SliderConstraint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/SpringSettings.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/SwingTwistConstraint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/TwoBodyConstraint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Ragdoll/Ragdoll.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/SoftBody/SoftBodyCreationSettings.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/SoftBody/SoftBodyMotionProperties.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/SoftBody/SoftBodyShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/SoftBody/SoftBodySharedSettings.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Vehicle/MotorcycleController.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Vehicle/TrackedVehicleController.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Vehicle/VehicleAntiRollBar.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Vehicle/VehicleCollisionTester.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Vehicle/VehicleConstraint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Vehicle/VehicleController.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Vehicle/VehicleDifferential.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Vehicle/VehicleEngine.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Vehicle/VehicleTrack.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Vehicle/VehicleTransmission.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Vehicle/Wheel.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Vehicle/WheeledVehicleController.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Renderer/DebugRenderer.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Renderer/DebugRendererPlayback.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Renderer/DebugRendererRecorder.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Renderer/DebugRendererSimple.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Skeleton/SkeletalAnimation.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Skeleton/Skeleton.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Skeleton/SkeletonMapper.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Skeleton/SkeletonPose.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/TriangleSplitter/TriangleSplitter.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/TriangleSplitter/TriangleSplitterBinning.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/TriangleSplitter/TriangleSplitterMean.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "$<$<BOOL:${editor_build}>:JPH_DEBUG_RENDERER>"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/jolt_physics"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_jolt_physics_web_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/jolt_globals.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/jolt_physics_server_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/jolt_project_settings.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/register_types.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/joints/jolt_cone_twist_joint_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/joints/jolt_generic_6dof_joint_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/joints/jolt_hinge_joint_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/joints/jolt_joint_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/joints/jolt_pin_joint_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/joints/jolt_slider_joint_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/misc/jolt_math_funcs.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/objects/jolt_area_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/objects/jolt_body_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/objects/jolt_group_filter.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/objects/jolt_object_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/objects/jolt_physics_direct_body_state_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/objects/jolt_shaped_object_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/objects/jolt_soft_body_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/shapes/jolt_box_shape_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/shapes/jolt_capsule_shape_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/shapes/jolt_concave_polygon_shape_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/shapes/jolt_convex_polygon_shape_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/shapes/jolt_custom_instance_overrides_shape.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/shapes/jolt_custom_motion_shape.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/shapes/jolt_custom_ray_shape.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/shapes/jolt_cylinder_shape_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/shapes/jolt_height_map_shape_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/shapes/jolt_separation_ray_shape_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/shapes/jolt_shape_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/shapes/jolt_shape_instance_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/shapes/jolt_sphere_shape_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/shapes/jolt_world_boundary_shape_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/spaces/jolt_body_activation_listener_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/spaces/jolt_contact_listener_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/spaces/jolt_job_system.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/spaces/jolt_layers.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/spaces/jolt_motion_filter_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/spaces/jolt_physics_direct_space_state_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/spaces/jolt_query_filter_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/spaces/jolt_space_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/spaces/jolt_temp_allocator.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "$<$<BOOL:${editor_build}>:JPH_DEBUG_RENDERER>"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/jolt_physics"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+endif()
+
+if(platform STREQUAL "windows")
+godot_add_object_library(godot_module_jolt_physics_windows
+    SOURCES
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/RegisterTypes.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/AABBTree/AABBTreeBuilder.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Core/Color.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Core/Factory.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Core/IssueReporting.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Core/JobSystemSingleThreaded.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Core/JobSystemThreadPool.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Core/JobSystemWithBarrier.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Core/LinearCurve.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Core/Memory.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Core/Profiler.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Core/RTTI.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Core/Semaphore.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Core/StringTools.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Core/TickCounter.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Geometry/ConvexHullBuilder.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Geometry/ConvexHullBuilder2D.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Geometry/Indexify.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Geometry/OrientedBox.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Math/Vec3.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/ObjectStream/SerializableObject.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/DeterminismLog.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/IslandBuilder.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/LargeIslandSplitter.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/PhysicsScene.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/PhysicsSystem.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/PhysicsUpdateContext.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/StateRecorderImpl.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Body/Body.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Body/BodyCreationSettings.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Body/BodyInterface.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Body/BodyManager.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Body/MassProperties.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Body/MotionProperties.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Character/Character.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Character/CharacterBase.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Character/CharacterVirtual.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/CastConvexVsTriangles.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/CastSphereVsTriangles.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/CollideConvexVsTriangles.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/CollideSphereVsTriangles.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/CollisionDispatch.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/CollisionGroup.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/EstimateCollisionResponse.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/GroupFilter.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/GroupFilterTable.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/ManifoldBetweenTwoFaces.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/NarrowPhaseQuery.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/NarrowPhaseStats.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/PhysicsMaterial.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/PhysicsMaterialSimple.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/TransformedShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/BroadPhase/BroadPhase.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/BroadPhase/BroadPhaseBruteForce.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/BroadPhase/BroadPhaseQuadTree.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/BroadPhase/QuadTree.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/BoxShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/CapsuleShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/CompoundShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/ConvexHullShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/ConvexShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/CylinderShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/DecoratedShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/EmptyShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/HeightFieldShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/MeshShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/MutableCompoundShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/OffsetCenterOfMassShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/PlaneShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/RotatedTranslatedShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/ScaledShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/Shape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/SphereShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/StaticCompoundShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/TaperedCapsuleShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/TaperedCylinderShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Collision/Shape/TriangleShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/ConeConstraint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/Constraint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/ConstraintManager.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/ContactConstraintManager.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/DistanceConstraint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/FixedConstraint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/GearConstraint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/HingeConstraint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/MotorSettings.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/PathConstraint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/PathConstraintPath.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/PathConstraintPathHermite.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/PointConstraint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/PulleyConstraint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/RackAndPinionConstraint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/SixDOFConstraint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/SliderConstraint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/SpringSettings.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/SwingTwistConstraint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Constraints/TwoBodyConstraint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Ragdoll/Ragdoll.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/SoftBody/SoftBodyCreationSettings.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/SoftBody/SoftBodyMotionProperties.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/SoftBody/SoftBodyShape.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/SoftBody/SoftBodySharedSettings.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Vehicle/MotorcycleController.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Vehicle/TrackedVehicleController.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Vehicle/VehicleAntiRollBar.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Vehicle/VehicleCollisionTester.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Vehicle/VehicleConstraint.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Vehicle/VehicleController.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Vehicle/VehicleDifferential.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Vehicle/VehicleEngine.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Vehicle/VehicleTrack.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Vehicle/VehicleTransmission.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Vehicle/Wheel.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Physics/Vehicle/WheeledVehicleController.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Renderer/DebugRenderer.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Renderer/DebugRendererPlayback.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Renderer/DebugRendererRecorder.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Renderer/DebugRendererSimple.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Skeleton/SkeletalAnimation.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Skeleton/Skeleton.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Skeleton/SkeletonMapper.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/Skeleton/SkeletonPose.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/TriangleSplitter/TriangleSplitter.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/TriangleSplitter/TriangleSplitterBinning.cpp
+        ${GODOT_SOURCE_DIR}/thirdparty/jolt_physics/Jolt/TriangleSplitter/TriangleSplitterMean.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "$<$<BOOL:${editor_build}>:JPH_DEBUG_RENDERER>"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/jolt_physics"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+    WARNINGS OFF
+)
+
+godot_add_object_library(godot_module_jolt_physics_windows_src2
+    SOURCES
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/jolt_globals.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/jolt_physics_server_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/jolt_project_settings.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/register_types.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/joints/jolt_cone_twist_joint_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/joints/jolt_generic_6dof_joint_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/joints/jolt_hinge_joint_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/joints/jolt_joint_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/joints/jolt_pin_joint_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/joints/jolt_slider_joint_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/misc/jolt_math_funcs.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/objects/jolt_area_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/objects/jolt_body_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/objects/jolt_group_filter.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/objects/jolt_object_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/objects/jolt_physics_direct_body_state_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/objects/jolt_shaped_object_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/objects/jolt_soft_body_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/shapes/jolt_box_shape_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/shapes/jolt_capsule_shape_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/shapes/jolt_concave_polygon_shape_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/shapes/jolt_convex_polygon_shape_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/shapes/jolt_custom_instance_overrides_shape.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/shapes/jolt_custom_motion_shape.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/shapes/jolt_custom_ray_shape.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/shapes/jolt_cylinder_shape_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/shapes/jolt_height_map_shape_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/shapes/jolt_separation_ray_shape_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/shapes/jolt_shape_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/shapes/jolt_shape_instance_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/shapes/jolt_sphere_shape_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/shapes/jolt_world_boundary_shape_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/spaces/jolt_body_activation_listener_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/spaces/jolt_contact_listener_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/spaces/jolt_job_system.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/spaces/jolt_layers.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/spaces/jolt_motion_filter_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/spaces/jolt_physics_direct_space_state_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/spaces/jolt_query_filter_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/spaces/jolt_space_3d.cpp
+        ${GODOT_SOURCE_DIR}/modules/jolt_physics/spaces/jolt_temp_allocator.cpp
+    DEFINES
+        "CLIPPER2_ENABLED"
+        "ZSTD_STATIC_LINKING_ONLY"
+        "GODOT_MODULE"
+        "$<$<BOOL:${editor_build}>:JPH_DEBUG_RENDERER>"
+    INCLUDES
+        "${GODOT_SOURCE_DIR}/thirdparty/jolt_physics"
+        "${GODOT_SOURCE_DIR}/thirdparty/libpng"
+        "${GODOT_SOURCE_DIR}/thirdparty/glad"
+        "${GODOT_SOURCE_DIR}/thirdparty/volk"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan"
+        "${GODOT_SOURCE_DIR}/thirdparty/vulkan/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/zstd"
+        "${GODOT_SOURCE_DIR}/thirdparty/zlib"
+        "${GODOT_SOURCE_DIR}/thirdparty/clipper2/include"
+        "${GODOT_SOURCE_DIR}/thirdparty/brotli/include"
+)
+
+endif()
 

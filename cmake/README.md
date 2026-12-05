@@ -15,9 +15,14 @@ cross-compiling from Linux (`x86_64-w64-mingw32-*` is selected automatically)
 or building natively. Source lists are shared with the LinuxBSD build and
 select platform files with `if(platform STREQUAL ...)`.
 
+Implemented for **Web** with Emscripten 6.x: editor, `template_debug`, and
+`template_release`. `EMSDK` or `emcc` in `PATH` selects the toolchain
+automatically. The build produces `.js` and `.wasm`; web template zips and the
+engine JS wrapper are not generated yet.
+
 Not implemented yet: MSVC (and therefore the Windows CI runner), macOS, iOS,
-visionOS, Android, Web, custom modules, and system-library variants
-(`builtin_*=OFF`). Those are tracked as follow-up milestones.
+visionOS, Android, web template packaging, custom modules, and system-library
+variants (`builtin_*=OFF`). Those are tracked as follow-up milestones.
 
 ## Configure and build
 
